@@ -1,0 +1,47 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+// Configuración del generador y la fuente de datos con soporte para adaptadores (Prisma 7)
+generator client {
+  provider = "prisma-client-js"
+  output   = "./generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  // url      = env("DATABASE_URL")
+}
+
+// Modelo de Usuario (Base para autenticación y perfil del jugador en Europa/Suiza)
+model User {
+  id           String    @id @default(uuid())
+  email        String    @unique
+  passwordHash String
+  fullName     String?
+  isVerified   Boolean   @default(false) // Requisito KYC europeo
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  // Relación uno a uno con la billetera transaccional
+  wallet       Wallet?
+
+  @@map("users")
+}
+
+// Modelo de Billetera (ACID-compliant para manejo de saldo y transacciones)
+model Wallet {
+  id        String   @id @default(uuid())
+  userId    String   @unique // Relación uno a uno estricta con User
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  // Usamos Decimal (Float en JS/TS) para precisión monetaria exacta en transacciones de casino y apuestas
+  balance   Decimal  @default(0.00) @db.Decimal(12, 2)
+  currency  String   @default("EUR") // Moneda base (EUR para Europa/Suiza)
+  
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("wallets")
+}

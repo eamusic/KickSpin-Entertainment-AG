@@ -1,0 +1,10 @@
+{
+  "scripts": {
+    "dev:server": "cd backend && npm run start:dev",
+    "dev:client": "cd frontend && npm run dev",
+    "start": "concurrently \"npm run dev:server\" \"npm run dev:client\""
+  },
+  "dependencies": {
+    "concurrently": "^10.0.7"
+  }
+}
