@@ -44,6 +44,7 @@ model Wallet {
   updatedAt DateTime @updatedAt
 
   transactions Transaction[]
+  bets Bet[]
 
   @@map("wallets")
 }
@@ -73,5 +74,57 @@ enum TransactionStatus {
   PENDING
   COMPLETED
   FAILED
+  CANCELLED
+}
+
+model SportEvent {
+  id          String      @id @default(uuid())
+  homeTeam    String
+  awayTeam    String
+  league      String
+  status      EventStatus @default(PENDING) // PENDING, LIVE, FINISHED
+  startTime   DateTime
+  odds        Odd[]
+  bets        Bet[]
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+}
+
+model Odd {
+  id           String     @id @default(uuid())
+  eventId      String
+  market       String     // Ej: "1X2", "OVER_UNDER"
+  selection    String     // Ej: "HOME", "DRAW", "AWAY"
+  value        Decimal    @db.Decimal(5, 2) // Ej: 1.95
+  event        SportEvent @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  bets         Bet[]
+}
+
+model Bet {
+  id           String      @id @default(uuid())
+  userId       String
+  walletId     String
+  eventId      String
+  oddId        String
+  stake        Decimal     @db.Decimal(12, 2) // Monto apostado
+  potentialWin Decimal     @db.Decimal(12, 2) // Ganancia potencial
+  status       BetStatus   @default(PENDING)  // PENDING, WON, LOST, CANCELLED
+  createdAt    DateTime    @default(now())
+
+  wallet       Wallet      @relation(fields: [walletId], references: [id])
+  event        SportEvent  @relation(fields: [eventId], references: [id])
+  odd          Odd         @relation(fields: [oddId], references: [id])
+}
+
+enum EventStatus {
+  PENDING
+  LIVE
+  FINISHED
+}
+
+enum BetStatus {
+  PENDING
+  WON
+  LOST
   CANCELLED
 }

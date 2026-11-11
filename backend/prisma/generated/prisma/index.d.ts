@@ -28,6 +28,21 @@ export type Wallet = $Result.DefaultSelection<Prisma.$WalletPayload>
  * 
  */
 export type Transaction = $Result.DefaultSelection<Prisma.$TransactionPayload>
+/**
+ * Model SportEvent
+ * 
+ */
+export type SportEvent = $Result.DefaultSelection<Prisma.$SportEventPayload>
+/**
+ * Model Odd
+ * 
+ */
+export type Odd = $Result.DefaultSelection<Prisma.$OddPayload>
+/**
+ * Model Bet
+ * 
+ */
+export type Bet = $Result.DefaultSelection<Prisma.$BetPayload>
 
 /**
  * Enums
@@ -52,6 +67,25 @@ export const TransactionStatus: {
 
 export type TransactionStatus = (typeof TransactionStatus)[keyof typeof TransactionStatus]
 
+
+export const EventStatus: {
+  PENDING: 'PENDING',
+  LIVE: 'LIVE',
+  FINISHED: 'FINISHED'
+};
+
+export type EventStatus = (typeof EventStatus)[keyof typeof EventStatus]
+
+
+export const BetStatus: {
+  PENDING: 'PENDING',
+  WON: 'WON',
+  LOST: 'LOST',
+  CANCELLED: 'CANCELLED'
+};
+
+export type BetStatus = (typeof BetStatus)[keyof typeof BetStatus]
+
 }
 
 export type TransactionType = $Enums.TransactionType
@@ -61,6 +95,14 @@ export const TransactionType: typeof $Enums.TransactionType
 export type TransactionStatus = $Enums.TransactionStatus
 
 export const TransactionStatus: typeof $Enums.TransactionStatus
+
+export type EventStatus = $Enums.EventStatus
+
+export const EventStatus: typeof $Enums.EventStatus
+
+export type BetStatus = $Enums.BetStatus
+
+export const BetStatus: typeof $Enums.BetStatus
 
 /**
  * ##  Prisma Client ʲˢ
@@ -212,6 +254,36 @@ export class PrismaClient<
     * ```
     */
   get transaction(): Prisma.TransactionDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.sportEvent`: Exposes CRUD operations for the **SportEvent** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more SportEvents
+    * const sportEvents = await prisma.sportEvent.findMany()
+    * ```
+    */
+  get sportEvent(): Prisma.SportEventDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.odd`: Exposes CRUD operations for the **Odd** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Odds
+    * const odds = await prisma.odd.findMany()
+    * ```
+    */
+  get odd(): Prisma.OddDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.bet`: Exposes CRUD operations for the **Bet** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Bets
+    * const bets = await prisma.bet.findMany()
+    * ```
+    */
+  get bet(): Prisma.BetDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -661,7 +733,10 @@ export namespace Prisma {
   export const ModelName: {
     User: 'User',
     Wallet: 'Wallet',
-    Transaction: 'Transaction'
+    Transaction: 'Transaction',
+    SportEvent: 'SportEvent',
+    Odd: 'Odd',
+    Bet: 'Bet'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -677,7 +752,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "wallet" | "transaction"
+      modelProps: "user" | "wallet" | "transaction" | "sportEvent" | "odd" | "bet"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -903,6 +978,228 @@ export namespace Prisma {
           }
         }
       }
+      SportEvent: {
+        payload: Prisma.$SportEventPayload<ExtArgs>
+        fields: Prisma.SportEventFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.SportEventFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SportEventPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.SportEventFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SportEventPayload>
+          }
+          findFirst: {
+            args: Prisma.SportEventFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SportEventPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.SportEventFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SportEventPayload>
+          }
+          findMany: {
+            args: Prisma.SportEventFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SportEventPayload>[]
+          }
+          create: {
+            args: Prisma.SportEventCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SportEventPayload>
+          }
+          createMany: {
+            args: Prisma.SportEventCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.SportEventCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SportEventPayload>[]
+          }
+          delete: {
+            args: Prisma.SportEventDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SportEventPayload>
+          }
+          update: {
+            args: Prisma.SportEventUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SportEventPayload>
+          }
+          deleteMany: {
+            args: Prisma.SportEventDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.SportEventUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.SportEventUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SportEventPayload>[]
+          }
+          upsert: {
+            args: Prisma.SportEventUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SportEventPayload>
+          }
+          aggregate: {
+            args: Prisma.SportEventAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateSportEvent>
+          }
+          groupBy: {
+            args: Prisma.SportEventGroupByArgs<ExtArgs>
+            result: $Utils.Optional<SportEventGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.SportEventCountArgs<ExtArgs>
+            result: $Utils.Optional<SportEventCountAggregateOutputType> | number
+          }
+        }
+      }
+      Odd: {
+        payload: Prisma.$OddPayload<ExtArgs>
+        fields: Prisma.OddFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.OddFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OddPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.OddFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OddPayload>
+          }
+          findFirst: {
+            args: Prisma.OddFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OddPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.OddFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OddPayload>
+          }
+          findMany: {
+            args: Prisma.OddFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OddPayload>[]
+          }
+          create: {
+            args: Prisma.OddCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OddPayload>
+          }
+          createMany: {
+            args: Prisma.OddCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.OddCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OddPayload>[]
+          }
+          delete: {
+            args: Prisma.OddDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OddPayload>
+          }
+          update: {
+            args: Prisma.OddUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OddPayload>
+          }
+          deleteMany: {
+            args: Prisma.OddDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.OddUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.OddUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OddPayload>[]
+          }
+          upsert: {
+            args: Prisma.OddUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OddPayload>
+          }
+          aggregate: {
+            args: Prisma.OddAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateOdd>
+          }
+          groupBy: {
+            args: Prisma.OddGroupByArgs<ExtArgs>
+            result: $Utils.Optional<OddGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.OddCountArgs<ExtArgs>
+            result: $Utils.Optional<OddCountAggregateOutputType> | number
+          }
+        }
+      }
+      Bet: {
+        payload: Prisma.$BetPayload<ExtArgs>
+        fields: Prisma.BetFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.BetFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BetPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.BetFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BetPayload>
+          }
+          findFirst: {
+            args: Prisma.BetFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BetPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.BetFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BetPayload>
+          }
+          findMany: {
+            args: Prisma.BetFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BetPayload>[]
+          }
+          create: {
+            args: Prisma.BetCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BetPayload>
+          }
+          createMany: {
+            args: Prisma.BetCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.BetCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BetPayload>[]
+          }
+          delete: {
+            args: Prisma.BetDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BetPayload>
+          }
+          update: {
+            args: Prisma.BetUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BetPayload>
+          }
+          deleteMany: {
+            args: Prisma.BetDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.BetUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.BetUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BetPayload>[]
+          }
+          upsert: {
+            args: Prisma.BetUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BetPayload>
+          }
+          aggregate: {
+            args: Prisma.BetAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateBet>
+          }
+          groupBy: {
+            args: Prisma.BetGroupByArgs<ExtArgs>
+            result: $Utils.Optional<BetGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.BetCountArgs<ExtArgs>
+            result: $Utils.Optional<BetCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -1029,6 +1326,9 @@ export namespace Prisma {
     user?: UserOmit
     wallet?: WalletOmit
     transaction?: TransactionOmit
+    sportEvent?: SportEventOmit
+    odd?: OddOmit
+    bet?: BetOmit
   }
 
   /* Types for Logging */
@@ -1110,10 +1410,12 @@ export namespace Prisma {
 
   export type WalletCountOutputType = {
     transactions: number
+    bets: number
   }
 
   export type WalletCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     transactions?: boolean | WalletCountOutputTypeCountTransactionsArgs
+    bets?: boolean | WalletCountOutputTypeCountBetsArgs
   }
 
   // Custom InputTypes
@@ -1132,6 +1434,84 @@ export namespace Prisma {
    */
   export type WalletCountOutputTypeCountTransactionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: TransactionWhereInput
+  }
+
+  /**
+   * WalletCountOutputType without action
+   */
+  export type WalletCountOutputTypeCountBetsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: BetWhereInput
+  }
+
+
+  /**
+   * Count Type SportEventCountOutputType
+   */
+
+  export type SportEventCountOutputType = {
+    odds: number
+    bets: number
+  }
+
+  export type SportEventCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    odds?: boolean | SportEventCountOutputTypeCountOddsArgs
+    bets?: boolean | SportEventCountOutputTypeCountBetsArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * SportEventCountOutputType without action
+   */
+  export type SportEventCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SportEventCountOutputType
+     */
+    select?: SportEventCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * SportEventCountOutputType without action
+   */
+  export type SportEventCountOutputTypeCountOddsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: OddWhereInput
+  }
+
+  /**
+   * SportEventCountOutputType without action
+   */
+  export type SportEventCountOutputTypeCountBetsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: BetWhereInput
+  }
+
+
+  /**
+   * Count Type OddCountOutputType
+   */
+
+  export type OddCountOutputType = {
+    bets: number
+  }
+
+  export type OddCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    bets?: boolean | OddCountOutputTypeCountBetsArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * OddCountOutputType without action
+   */
+  export type OddCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OddCountOutputType
+     */
+    select?: OddCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * OddCountOutputType without action
+   */
+  export type OddCountOutputTypeCountBetsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: BetWhereInput
   }
 
 
@@ -2441,6 +2821,7 @@ export namespace Prisma {
     updatedAt?: boolean
     user?: boolean | UserDefaultArgs<ExtArgs>
     transactions?: boolean | Wallet$transactionsArgs<ExtArgs>
+    bets?: boolean | Wallet$betsArgs<ExtArgs>
     _count?: boolean | WalletCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["wallet"]>
 
@@ -2477,6 +2858,7 @@ export namespace Prisma {
   export type WalletInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     user?: boolean | UserDefaultArgs<ExtArgs>
     transactions?: boolean | Wallet$transactionsArgs<ExtArgs>
+    bets?: boolean | Wallet$betsArgs<ExtArgs>
     _count?: boolean | WalletCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type WalletIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -2491,6 +2873,7 @@ export namespace Prisma {
     objects: {
       user: Prisma.$UserPayload<ExtArgs>
       transactions: Prisma.$TransactionPayload<ExtArgs>[]
+      bets: Prisma.$BetPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -2895,6 +3278,7 @@ export namespace Prisma {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     transactions<T extends Wallet$transactionsArgs<ExtArgs> = {}>(args?: Subset<T, Wallet$transactionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TransactionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    bets<T extends Wallet$betsArgs<ExtArgs> = {}>(args?: Subset<T, Wallet$betsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BetPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -3352,6 +3736,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: TransactionScalarFieldEnum | TransactionScalarFieldEnum[]
+  }
+
+  /**
+   * Wallet.bets
+   */
+  export type Wallet$betsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Bet
+     */
+    select?: BetSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Bet
+     */
+    omit?: BetOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BetInclude<ExtArgs> | null
+    where?: BetWhereInput
+    orderBy?: BetOrderByWithRelationInput | BetOrderByWithRelationInput[]
+    cursor?: BetWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: BetScalarFieldEnum | BetScalarFieldEnum[]
   }
 
   /**
@@ -4523,6 +4931,3444 @@ export namespace Prisma {
 
 
   /**
+   * Model SportEvent
+   */
+
+  export type AggregateSportEvent = {
+    _count: SportEventCountAggregateOutputType | null
+    _min: SportEventMinAggregateOutputType | null
+    _max: SportEventMaxAggregateOutputType | null
+  }
+
+  export type SportEventMinAggregateOutputType = {
+    id: string | null
+    homeTeam: string | null
+    awayTeam: string | null
+    league: string | null
+    status: $Enums.EventStatus | null
+    startTime: Date | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type SportEventMaxAggregateOutputType = {
+    id: string | null
+    homeTeam: string | null
+    awayTeam: string | null
+    league: string | null
+    status: $Enums.EventStatus | null
+    startTime: Date | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type SportEventCountAggregateOutputType = {
+    id: number
+    homeTeam: number
+    awayTeam: number
+    league: number
+    status: number
+    startTime: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type SportEventMinAggregateInputType = {
+    id?: true
+    homeTeam?: true
+    awayTeam?: true
+    league?: true
+    status?: true
+    startTime?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type SportEventMaxAggregateInputType = {
+    id?: true
+    homeTeam?: true
+    awayTeam?: true
+    league?: true
+    status?: true
+    startTime?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type SportEventCountAggregateInputType = {
+    id?: true
+    homeTeam?: true
+    awayTeam?: true
+    league?: true
+    status?: true
+    startTime?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type SportEventAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which SportEvent to aggregate.
+     */
+    where?: SportEventWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SportEvents to fetch.
+     */
+    orderBy?: SportEventOrderByWithRelationInput | SportEventOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: SportEventWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SportEvents from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SportEvents.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned SportEvents
+    **/
+    _count?: true | SportEventCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: SportEventMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: SportEventMaxAggregateInputType
+  }
+
+  export type GetSportEventAggregateType<T extends SportEventAggregateArgs> = {
+        [P in keyof T & keyof AggregateSportEvent]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateSportEvent[P]>
+      : GetScalarType<T[P], AggregateSportEvent[P]>
+  }
+
+
+
+
+  export type SportEventGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: SportEventWhereInput
+    orderBy?: SportEventOrderByWithAggregationInput | SportEventOrderByWithAggregationInput[]
+    by: SportEventScalarFieldEnum[] | SportEventScalarFieldEnum
+    having?: SportEventScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: SportEventCountAggregateInputType | true
+    _min?: SportEventMinAggregateInputType
+    _max?: SportEventMaxAggregateInputType
+  }
+
+  export type SportEventGroupByOutputType = {
+    id: string
+    homeTeam: string
+    awayTeam: string
+    league: string
+    status: $Enums.EventStatus
+    startTime: Date
+    createdAt: Date
+    updatedAt: Date
+    _count: SportEventCountAggregateOutputType | null
+    _min: SportEventMinAggregateOutputType | null
+    _max: SportEventMaxAggregateOutputType | null
+  }
+
+  type GetSportEventGroupByPayload<T extends SportEventGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<SportEventGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof SportEventGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], SportEventGroupByOutputType[P]>
+            : GetScalarType<T[P], SportEventGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type SportEventSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    homeTeam?: boolean
+    awayTeam?: boolean
+    league?: boolean
+    status?: boolean
+    startTime?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    odds?: boolean | SportEvent$oddsArgs<ExtArgs>
+    bets?: boolean | SportEvent$betsArgs<ExtArgs>
+    _count?: boolean | SportEventCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["sportEvent"]>
+
+  export type SportEventSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    homeTeam?: boolean
+    awayTeam?: boolean
+    league?: boolean
+    status?: boolean
+    startTime?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["sportEvent"]>
+
+  export type SportEventSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    homeTeam?: boolean
+    awayTeam?: boolean
+    league?: boolean
+    status?: boolean
+    startTime?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["sportEvent"]>
+
+  export type SportEventSelectScalar = {
+    id?: boolean
+    homeTeam?: boolean
+    awayTeam?: boolean
+    league?: boolean
+    status?: boolean
+    startTime?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type SportEventOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "homeTeam" | "awayTeam" | "league" | "status" | "startTime" | "createdAt" | "updatedAt", ExtArgs["result"]["sportEvent"]>
+  export type SportEventInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    odds?: boolean | SportEvent$oddsArgs<ExtArgs>
+    bets?: boolean | SportEvent$betsArgs<ExtArgs>
+    _count?: boolean | SportEventCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type SportEventIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+  export type SportEventIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+
+  export type $SportEventPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "SportEvent"
+    objects: {
+      odds: Prisma.$OddPayload<ExtArgs>[]
+      bets: Prisma.$BetPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      homeTeam: string
+      awayTeam: string
+      league: string
+      status: $Enums.EventStatus
+      startTime: Date
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["sportEvent"]>
+    composites: {}
+  }
+
+  type SportEventGetPayload<S extends boolean | null | undefined | SportEventDefaultArgs> = $Result.GetResult<Prisma.$SportEventPayload, S>
+
+  type SportEventCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<SportEventFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: SportEventCountAggregateInputType | true
+    }
+
+  export interface SportEventDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['SportEvent'], meta: { name: 'SportEvent' } }
+    /**
+     * Find zero or one SportEvent that matches the filter.
+     * @param {SportEventFindUniqueArgs} args - Arguments to find a SportEvent
+     * @example
+     * // Get one SportEvent
+     * const sportEvent = await prisma.sportEvent.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends SportEventFindUniqueArgs>(args: SelectSubset<T, SportEventFindUniqueArgs<ExtArgs>>): Prisma__SportEventClient<$Result.GetResult<Prisma.$SportEventPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one SportEvent that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {SportEventFindUniqueOrThrowArgs} args - Arguments to find a SportEvent
+     * @example
+     * // Get one SportEvent
+     * const sportEvent = await prisma.sportEvent.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends SportEventFindUniqueOrThrowArgs>(args: SelectSubset<T, SportEventFindUniqueOrThrowArgs<ExtArgs>>): Prisma__SportEventClient<$Result.GetResult<Prisma.$SportEventPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first SportEvent that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SportEventFindFirstArgs} args - Arguments to find a SportEvent
+     * @example
+     * // Get one SportEvent
+     * const sportEvent = await prisma.sportEvent.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends SportEventFindFirstArgs>(args?: SelectSubset<T, SportEventFindFirstArgs<ExtArgs>>): Prisma__SportEventClient<$Result.GetResult<Prisma.$SportEventPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first SportEvent that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SportEventFindFirstOrThrowArgs} args - Arguments to find a SportEvent
+     * @example
+     * // Get one SportEvent
+     * const sportEvent = await prisma.sportEvent.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends SportEventFindFirstOrThrowArgs>(args?: SelectSubset<T, SportEventFindFirstOrThrowArgs<ExtArgs>>): Prisma__SportEventClient<$Result.GetResult<Prisma.$SportEventPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more SportEvents that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SportEventFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all SportEvents
+     * const sportEvents = await prisma.sportEvent.findMany()
+     * 
+     * // Get first 10 SportEvents
+     * const sportEvents = await prisma.sportEvent.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const sportEventWithIdOnly = await prisma.sportEvent.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends SportEventFindManyArgs>(args?: SelectSubset<T, SportEventFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SportEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a SportEvent.
+     * @param {SportEventCreateArgs} args - Arguments to create a SportEvent.
+     * @example
+     * // Create one SportEvent
+     * const SportEvent = await prisma.sportEvent.create({
+     *   data: {
+     *     // ... data to create a SportEvent
+     *   }
+     * })
+     * 
+     */
+    create<T extends SportEventCreateArgs>(args: SelectSubset<T, SportEventCreateArgs<ExtArgs>>): Prisma__SportEventClient<$Result.GetResult<Prisma.$SportEventPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many SportEvents.
+     * @param {SportEventCreateManyArgs} args - Arguments to create many SportEvents.
+     * @example
+     * // Create many SportEvents
+     * const sportEvent = await prisma.sportEvent.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends SportEventCreateManyArgs>(args?: SelectSubset<T, SportEventCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many SportEvents and returns the data saved in the database.
+     * @param {SportEventCreateManyAndReturnArgs} args - Arguments to create many SportEvents.
+     * @example
+     * // Create many SportEvents
+     * const sportEvent = await prisma.sportEvent.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many SportEvents and only return the `id`
+     * const sportEventWithIdOnly = await prisma.sportEvent.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends SportEventCreateManyAndReturnArgs>(args?: SelectSubset<T, SportEventCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SportEventPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a SportEvent.
+     * @param {SportEventDeleteArgs} args - Arguments to delete one SportEvent.
+     * @example
+     * // Delete one SportEvent
+     * const SportEvent = await prisma.sportEvent.delete({
+     *   where: {
+     *     // ... filter to delete one SportEvent
+     *   }
+     * })
+     * 
+     */
+    delete<T extends SportEventDeleteArgs>(args: SelectSubset<T, SportEventDeleteArgs<ExtArgs>>): Prisma__SportEventClient<$Result.GetResult<Prisma.$SportEventPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one SportEvent.
+     * @param {SportEventUpdateArgs} args - Arguments to update one SportEvent.
+     * @example
+     * // Update one SportEvent
+     * const sportEvent = await prisma.sportEvent.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends SportEventUpdateArgs>(args: SelectSubset<T, SportEventUpdateArgs<ExtArgs>>): Prisma__SportEventClient<$Result.GetResult<Prisma.$SportEventPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more SportEvents.
+     * @param {SportEventDeleteManyArgs} args - Arguments to filter SportEvents to delete.
+     * @example
+     * // Delete a few SportEvents
+     * const { count } = await prisma.sportEvent.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends SportEventDeleteManyArgs>(args?: SelectSubset<T, SportEventDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more SportEvents.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SportEventUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many SportEvents
+     * const sportEvent = await prisma.sportEvent.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends SportEventUpdateManyArgs>(args: SelectSubset<T, SportEventUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more SportEvents and returns the data updated in the database.
+     * @param {SportEventUpdateManyAndReturnArgs} args - Arguments to update many SportEvents.
+     * @example
+     * // Update many SportEvents
+     * const sportEvent = await prisma.sportEvent.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more SportEvents and only return the `id`
+     * const sportEventWithIdOnly = await prisma.sportEvent.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends SportEventUpdateManyAndReturnArgs>(args: SelectSubset<T, SportEventUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SportEventPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one SportEvent.
+     * @param {SportEventUpsertArgs} args - Arguments to update or create a SportEvent.
+     * @example
+     * // Update or create a SportEvent
+     * const sportEvent = await prisma.sportEvent.upsert({
+     *   create: {
+     *     // ... data to create a SportEvent
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the SportEvent we want to update
+     *   }
+     * })
+     */
+    upsert<T extends SportEventUpsertArgs>(args: SelectSubset<T, SportEventUpsertArgs<ExtArgs>>): Prisma__SportEventClient<$Result.GetResult<Prisma.$SportEventPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of SportEvents.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SportEventCountArgs} args - Arguments to filter SportEvents to count.
+     * @example
+     * // Count the number of SportEvents
+     * const count = await prisma.sportEvent.count({
+     *   where: {
+     *     // ... the filter for the SportEvents we want to count
+     *   }
+     * })
+    **/
+    count<T extends SportEventCountArgs>(
+      args?: Subset<T, SportEventCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], SportEventCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a SportEvent.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SportEventAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends SportEventAggregateArgs>(args: Subset<T, SportEventAggregateArgs>): Prisma.PrismaPromise<GetSportEventAggregateType<T>>
+
+    /**
+     * Group by SportEvent.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SportEventGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends SportEventGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: SportEventGroupByArgs['orderBy'] }
+        : { orderBy?: SportEventGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, SportEventGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetSportEventGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the SportEvent model
+   */
+  readonly fields: SportEventFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for SportEvent.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__SportEventClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    odds<T extends SportEvent$oddsArgs<ExtArgs> = {}>(args?: Subset<T, SportEvent$oddsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OddPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    bets<T extends SportEvent$betsArgs<ExtArgs> = {}>(args?: Subset<T, SportEvent$betsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BetPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the SportEvent model
+   */
+  interface SportEventFieldRefs {
+    readonly id: FieldRef<"SportEvent", 'String'>
+    readonly homeTeam: FieldRef<"SportEvent", 'String'>
+    readonly awayTeam: FieldRef<"SportEvent", 'String'>
+    readonly league: FieldRef<"SportEvent", 'String'>
+    readonly status: FieldRef<"SportEvent", 'EventStatus'>
+    readonly startTime: FieldRef<"SportEvent", 'DateTime'>
+    readonly createdAt: FieldRef<"SportEvent", 'DateTime'>
+    readonly updatedAt: FieldRef<"SportEvent", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * SportEvent findUnique
+   */
+  export type SportEventFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SportEvent
+     */
+    select?: SportEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SportEvent
+     */
+    omit?: SportEventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SportEventInclude<ExtArgs> | null
+    /**
+     * Filter, which SportEvent to fetch.
+     */
+    where: SportEventWhereUniqueInput
+  }
+
+  /**
+   * SportEvent findUniqueOrThrow
+   */
+  export type SportEventFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SportEvent
+     */
+    select?: SportEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SportEvent
+     */
+    omit?: SportEventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SportEventInclude<ExtArgs> | null
+    /**
+     * Filter, which SportEvent to fetch.
+     */
+    where: SportEventWhereUniqueInput
+  }
+
+  /**
+   * SportEvent findFirst
+   */
+  export type SportEventFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SportEvent
+     */
+    select?: SportEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SportEvent
+     */
+    omit?: SportEventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SportEventInclude<ExtArgs> | null
+    /**
+     * Filter, which SportEvent to fetch.
+     */
+    where?: SportEventWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SportEvents to fetch.
+     */
+    orderBy?: SportEventOrderByWithRelationInput | SportEventOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for SportEvents.
+     */
+    cursor?: SportEventWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SportEvents from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SportEvents.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of SportEvents.
+     */
+    distinct?: SportEventScalarFieldEnum | SportEventScalarFieldEnum[]
+  }
+
+  /**
+   * SportEvent findFirstOrThrow
+   */
+  export type SportEventFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SportEvent
+     */
+    select?: SportEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SportEvent
+     */
+    omit?: SportEventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SportEventInclude<ExtArgs> | null
+    /**
+     * Filter, which SportEvent to fetch.
+     */
+    where?: SportEventWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SportEvents to fetch.
+     */
+    orderBy?: SportEventOrderByWithRelationInput | SportEventOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for SportEvents.
+     */
+    cursor?: SportEventWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SportEvents from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SportEvents.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of SportEvents.
+     */
+    distinct?: SportEventScalarFieldEnum | SportEventScalarFieldEnum[]
+  }
+
+  /**
+   * SportEvent findMany
+   */
+  export type SportEventFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SportEvent
+     */
+    select?: SportEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SportEvent
+     */
+    omit?: SportEventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SportEventInclude<ExtArgs> | null
+    /**
+     * Filter, which SportEvents to fetch.
+     */
+    where?: SportEventWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SportEvents to fetch.
+     */
+    orderBy?: SportEventOrderByWithRelationInput | SportEventOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing SportEvents.
+     */
+    cursor?: SportEventWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SportEvents from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SportEvents.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of SportEvents.
+     */
+    distinct?: SportEventScalarFieldEnum | SportEventScalarFieldEnum[]
+  }
+
+  /**
+   * SportEvent create
+   */
+  export type SportEventCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SportEvent
+     */
+    select?: SportEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SportEvent
+     */
+    omit?: SportEventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SportEventInclude<ExtArgs> | null
+    /**
+     * The data needed to create a SportEvent.
+     */
+    data: XOR<SportEventCreateInput, SportEventUncheckedCreateInput>
+  }
+
+  /**
+   * SportEvent createMany
+   */
+  export type SportEventCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many SportEvents.
+     */
+    data: SportEventCreateManyInput | SportEventCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * SportEvent createManyAndReturn
+   */
+  export type SportEventCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SportEvent
+     */
+    select?: SportEventSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the SportEvent
+     */
+    omit?: SportEventOmit<ExtArgs> | null
+    /**
+     * The data used to create many SportEvents.
+     */
+    data: SportEventCreateManyInput | SportEventCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * SportEvent update
+   */
+  export type SportEventUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SportEvent
+     */
+    select?: SportEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SportEvent
+     */
+    omit?: SportEventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SportEventInclude<ExtArgs> | null
+    /**
+     * The data needed to update a SportEvent.
+     */
+    data: XOR<SportEventUpdateInput, SportEventUncheckedUpdateInput>
+    /**
+     * Choose, which SportEvent to update.
+     */
+    where: SportEventWhereUniqueInput
+  }
+
+  /**
+   * SportEvent updateMany
+   */
+  export type SportEventUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update SportEvents.
+     */
+    data: XOR<SportEventUpdateManyMutationInput, SportEventUncheckedUpdateManyInput>
+    /**
+     * Filter which SportEvents to update
+     */
+    where?: SportEventWhereInput
+    /**
+     * Limit how many SportEvents to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * SportEvent updateManyAndReturn
+   */
+  export type SportEventUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SportEvent
+     */
+    select?: SportEventSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the SportEvent
+     */
+    omit?: SportEventOmit<ExtArgs> | null
+    /**
+     * The data used to update SportEvents.
+     */
+    data: XOR<SportEventUpdateManyMutationInput, SportEventUncheckedUpdateManyInput>
+    /**
+     * Filter which SportEvents to update
+     */
+    where?: SportEventWhereInput
+    /**
+     * Limit how many SportEvents to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * SportEvent upsert
+   */
+  export type SportEventUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SportEvent
+     */
+    select?: SportEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SportEvent
+     */
+    omit?: SportEventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SportEventInclude<ExtArgs> | null
+    /**
+     * The filter to search for the SportEvent to update in case it exists.
+     */
+    where: SportEventWhereUniqueInput
+    /**
+     * In case the SportEvent found by the `where` argument doesn't exist, create a new SportEvent with this data.
+     */
+    create: XOR<SportEventCreateInput, SportEventUncheckedCreateInput>
+    /**
+     * In case the SportEvent was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<SportEventUpdateInput, SportEventUncheckedUpdateInput>
+  }
+
+  /**
+   * SportEvent delete
+   */
+  export type SportEventDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SportEvent
+     */
+    select?: SportEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SportEvent
+     */
+    omit?: SportEventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SportEventInclude<ExtArgs> | null
+    /**
+     * Filter which SportEvent to delete.
+     */
+    where: SportEventWhereUniqueInput
+  }
+
+  /**
+   * SportEvent deleteMany
+   */
+  export type SportEventDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which SportEvents to delete
+     */
+    where?: SportEventWhereInput
+    /**
+     * Limit how many SportEvents to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * SportEvent.odds
+   */
+  export type SportEvent$oddsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Odd
+     */
+    select?: OddSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Odd
+     */
+    omit?: OddOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OddInclude<ExtArgs> | null
+    where?: OddWhereInput
+    orderBy?: OddOrderByWithRelationInput | OddOrderByWithRelationInput[]
+    cursor?: OddWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: OddScalarFieldEnum | OddScalarFieldEnum[]
+  }
+
+  /**
+   * SportEvent.bets
+   */
+  export type SportEvent$betsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Bet
+     */
+    select?: BetSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Bet
+     */
+    omit?: BetOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BetInclude<ExtArgs> | null
+    where?: BetWhereInput
+    orderBy?: BetOrderByWithRelationInput | BetOrderByWithRelationInput[]
+    cursor?: BetWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: BetScalarFieldEnum | BetScalarFieldEnum[]
+  }
+
+  /**
+   * SportEvent without action
+   */
+  export type SportEventDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SportEvent
+     */
+    select?: SportEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SportEvent
+     */
+    omit?: SportEventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SportEventInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model Odd
+   */
+
+  export type AggregateOdd = {
+    _count: OddCountAggregateOutputType | null
+    _avg: OddAvgAggregateOutputType | null
+    _sum: OddSumAggregateOutputType | null
+    _min: OddMinAggregateOutputType | null
+    _max: OddMaxAggregateOutputType | null
+  }
+
+  export type OddAvgAggregateOutputType = {
+    value: Decimal | null
+  }
+
+  export type OddSumAggregateOutputType = {
+    value: Decimal | null
+  }
+
+  export type OddMinAggregateOutputType = {
+    id: string | null
+    eventId: string | null
+    market: string | null
+    selection: string | null
+    value: Decimal | null
+  }
+
+  export type OddMaxAggregateOutputType = {
+    id: string | null
+    eventId: string | null
+    market: string | null
+    selection: string | null
+    value: Decimal | null
+  }
+
+  export type OddCountAggregateOutputType = {
+    id: number
+    eventId: number
+    market: number
+    selection: number
+    value: number
+    _all: number
+  }
+
+
+  export type OddAvgAggregateInputType = {
+    value?: true
+  }
+
+  export type OddSumAggregateInputType = {
+    value?: true
+  }
+
+  export type OddMinAggregateInputType = {
+    id?: true
+    eventId?: true
+    market?: true
+    selection?: true
+    value?: true
+  }
+
+  export type OddMaxAggregateInputType = {
+    id?: true
+    eventId?: true
+    market?: true
+    selection?: true
+    value?: true
+  }
+
+  export type OddCountAggregateInputType = {
+    id?: true
+    eventId?: true
+    market?: true
+    selection?: true
+    value?: true
+    _all?: true
+  }
+
+  export type OddAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Odd to aggregate.
+     */
+    where?: OddWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Odds to fetch.
+     */
+    orderBy?: OddOrderByWithRelationInput | OddOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: OddWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Odds from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Odds.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned Odds
+    **/
+    _count?: true | OddCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: OddAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: OddSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: OddMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: OddMaxAggregateInputType
+  }
+
+  export type GetOddAggregateType<T extends OddAggregateArgs> = {
+        [P in keyof T & keyof AggregateOdd]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateOdd[P]>
+      : GetScalarType<T[P], AggregateOdd[P]>
+  }
+
+
+
+
+  export type OddGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: OddWhereInput
+    orderBy?: OddOrderByWithAggregationInput | OddOrderByWithAggregationInput[]
+    by: OddScalarFieldEnum[] | OddScalarFieldEnum
+    having?: OddScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: OddCountAggregateInputType | true
+    _avg?: OddAvgAggregateInputType
+    _sum?: OddSumAggregateInputType
+    _min?: OddMinAggregateInputType
+    _max?: OddMaxAggregateInputType
+  }
+
+  export type OddGroupByOutputType = {
+    id: string
+    eventId: string
+    market: string
+    selection: string
+    value: Decimal
+    _count: OddCountAggregateOutputType | null
+    _avg: OddAvgAggregateOutputType | null
+    _sum: OddSumAggregateOutputType | null
+    _min: OddMinAggregateOutputType | null
+    _max: OddMaxAggregateOutputType | null
+  }
+
+  type GetOddGroupByPayload<T extends OddGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<OddGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof OddGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], OddGroupByOutputType[P]>
+            : GetScalarType<T[P], OddGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type OddSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    eventId?: boolean
+    market?: boolean
+    selection?: boolean
+    value?: boolean
+    event?: boolean | SportEventDefaultArgs<ExtArgs>
+    bets?: boolean | Odd$betsArgs<ExtArgs>
+    _count?: boolean | OddCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["odd"]>
+
+  export type OddSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    eventId?: boolean
+    market?: boolean
+    selection?: boolean
+    value?: boolean
+    event?: boolean | SportEventDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["odd"]>
+
+  export type OddSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    eventId?: boolean
+    market?: boolean
+    selection?: boolean
+    value?: boolean
+    event?: boolean | SportEventDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["odd"]>
+
+  export type OddSelectScalar = {
+    id?: boolean
+    eventId?: boolean
+    market?: boolean
+    selection?: boolean
+    value?: boolean
+  }
+
+  export type OddOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "eventId" | "market" | "selection" | "value", ExtArgs["result"]["odd"]>
+  export type OddInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    event?: boolean | SportEventDefaultArgs<ExtArgs>
+    bets?: boolean | Odd$betsArgs<ExtArgs>
+    _count?: boolean | OddCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type OddIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    event?: boolean | SportEventDefaultArgs<ExtArgs>
+  }
+  export type OddIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    event?: boolean | SportEventDefaultArgs<ExtArgs>
+  }
+
+  export type $OddPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "Odd"
+    objects: {
+      event: Prisma.$SportEventPayload<ExtArgs>
+      bets: Prisma.$BetPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      eventId: string
+      market: string
+      selection: string
+      value: Prisma.Decimal
+    }, ExtArgs["result"]["odd"]>
+    composites: {}
+  }
+
+  type OddGetPayload<S extends boolean | null | undefined | OddDefaultArgs> = $Result.GetResult<Prisma.$OddPayload, S>
+
+  type OddCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<OddFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: OddCountAggregateInputType | true
+    }
+
+  export interface OddDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Odd'], meta: { name: 'Odd' } }
+    /**
+     * Find zero or one Odd that matches the filter.
+     * @param {OddFindUniqueArgs} args - Arguments to find a Odd
+     * @example
+     * // Get one Odd
+     * const odd = await prisma.odd.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends OddFindUniqueArgs>(args: SelectSubset<T, OddFindUniqueArgs<ExtArgs>>): Prisma__OddClient<$Result.GetResult<Prisma.$OddPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one Odd that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {OddFindUniqueOrThrowArgs} args - Arguments to find a Odd
+     * @example
+     * // Get one Odd
+     * const odd = await prisma.odd.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends OddFindUniqueOrThrowArgs>(args: SelectSubset<T, OddFindUniqueOrThrowArgs<ExtArgs>>): Prisma__OddClient<$Result.GetResult<Prisma.$OddPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Odd that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OddFindFirstArgs} args - Arguments to find a Odd
+     * @example
+     * // Get one Odd
+     * const odd = await prisma.odd.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends OddFindFirstArgs>(args?: SelectSubset<T, OddFindFirstArgs<ExtArgs>>): Prisma__OddClient<$Result.GetResult<Prisma.$OddPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Odd that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OddFindFirstOrThrowArgs} args - Arguments to find a Odd
+     * @example
+     * // Get one Odd
+     * const odd = await prisma.odd.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends OddFindFirstOrThrowArgs>(args?: SelectSubset<T, OddFindFirstOrThrowArgs<ExtArgs>>): Prisma__OddClient<$Result.GetResult<Prisma.$OddPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more Odds that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OddFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Odds
+     * const odds = await prisma.odd.findMany()
+     * 
+     * // Get first 10 Odds
+     * const odds = await prisma.odd.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const oddWithIdOnly = await prisma.odd.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends OddFindManyArgs>(args?: SelectSubset<T, OddFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OddPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a Odd.
+     * @param {OddCreateArgs} args - Arguments to create a Odd.
+     * @example
+     * // Create one Odd
+     * const Odd = await prisma.odd.create({
+     *   data: {
+     *     // ... data to create a Odd
+     *   }
+     * })
+     * 
+     */
+    create<T extends OddCreateArgs>(args: SelectSubset<T, OddCreateArgs<ExtArgs>>): Prisma__OddClient<$Result.GetResult<Prisma.$OddPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many Odds.
+     * @param {OddCreateManyArgs} args - Arguments to create many Odds.
+     * @example
+     * // Create many Odds
+     * const odd = await prisma.odd.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends OddCreateManyArgs>(args?: SelectSubset<T, OddCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many Odds and returns the data saved in the database.
+     * @param {OddCreateManyAndReturnArgs} args - Arguments to create many Odds.
+     * @example
+     * // Create many Odds
+     * const odd = await prisma.odd.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many Odds and only return the `id`
+     * const oddWithIdOnly = await prisma.odd.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends OddCreateManyAndReturnArgs>(args?: SelectSubset<T, OddCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OddPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a Odd.
+     * @param {OddDeleteArgs} args - Arguments to delete one Odd.
+     * @example
+     * // Delete one Odd
+     * const Odd = await prisma.odd.delete({
+     *   where: {
+     *     // ... filter to delete one Odd
+     *   }
+     * })
+     * 
+     */
+    delete<T extends OddDeleteArgs>(args: SelectSubset<T, OddDeleteArgs<ExtArgs>>): Prisma__OddClient<$Result.GetResult<Prisma.$OddPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one Odd.
+     * @param {OddUpdateArgs} args - Arguments to update one Odd.
+     * @example
+     * // Update one Odd
+     * const odd = await prisma.odd.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends OddUpdateArgs>(args: SelectSubset<T, OddUpdateArgs<ExtArgs>>): Prisma__OddClient<$Result.GetResult<Prisma.$OddPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more Odds.
+     * @param {OddDeleteManyArgs} args - Arguments to filter Odds to delete.
+     * @example
+     * // Delete a few Odds
+     * const { count } = await prisma.odd.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends OddDeleteManyArgs>(args?: SelectSubset<T, OddDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Odds.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OddUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Odds
+     * const odd = await prisma.odd.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends OddUpdateManyArgs>(args: SelectSubset<T, OddUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Odds and returns the data updated in the database.
+     * @param {OddUpdateManyAndReturnArgs} args - Arguments to update many Odds.
+     * @example
+     * // Update many Odds
+     * const odd = await prisma.odd.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more Odds and only return the `id`
+     * const oddWithIdOnly = await prisma.odd.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends OddUpdateManyAndReturnArgs>(args: SelectSubset<T, OddUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OddPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one Odd.
+     * @param {OddUpsertArgs} args - Arguments to update or create a Odd.
+     * @example
+     * // Update or create a Odd
+     * const odd = await prisma.odd.upsert({
+     *   create: {
+     *     // ... data to create a Odd
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Odd we want to update
+     *   }
+     * })
+     */
+    upsert<T extends OddUpsertArgs>(args: SelectSubset<T, OddUpsertArgs<ExtArgs>>): Prisma__OddClient<$Result.GetResult<Prisma.$OddPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of Odds.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OddCountArgs} args - Arguments to filter Odds to count.
+     * @example
+     * // Count the number of Odds
+     * const count = await prisma.odd.count({
+     *   where: {
+     *     // ... the filter for the Odds we want to count
+     *   }
+     * })
+    **/
+    count<T extends OddCountArgs>(
+      args?: Subset<T, OddCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], OddCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Odd.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OddAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends OddAggregateArgs>(args: Subset<T, OddAggregateArgs>): Prisma.PrismaPromise<GetOddAggregateType<T>>
+
+    /**
+     * Group by Odd.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OddGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends OddGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: OddGroupByArgs['orderBy'] }
+        : { orderBy?: OddGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, OddGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetOddGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the Odd model
+   */
+  readonly fields: OddFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for Odd.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__OddClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    event<T extends SportEventDefaultArgs<ExtArgs> = {}>(args?: Subset<T, SportEventDefaultArgs<ExtArgs>>): Prisma__SportEventClient<$Result.GetResult<Prisma.$SportEventPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    bets<T extends Odd$betsArgs<ExtArgs> = {}>(args?: Subset<T, Odd$betsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BetPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the Odd model
+   */
+  interface OddFieldRefs {
+    readonly id: FieldRef<"Odd", 'String'>
+    readonly eventId: FieldRef<"Odd", 'String'>
+    readonly market: FieldRef<"Odd", 'String'>
+    readonly selection: FieldRef<"Odd", 'String'>
+    readonly value: FieldRef<"Odd", 'Decimal'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * Odd findUnique
+   */
+  export type OddFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Odd
+     */
+    select?: OddSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Odd
+     */
+    omit?: OddOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OddInclude<ExtArgs> | null
+    /**
+     * Filter, which Odd to fetch.
+     */
+    where: OddWhereUniqueInput
+  }
+
+  /**
+   * Odd findUniqueOrThrow
+   */
+  export type OddFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Odd
+     */
+    select?: OddSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Odd
+     */
+    omit?: OddOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OddInclude<ExtArgs> | null
+    /**
+     * Filter, which Odd to fetch.
+     */
+    where: OddWhereUniqueInput
+  }
+
+  /**
+   * Odd findFirst
+   */
+  export type OddFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Odd
+     */
+    select?: OddSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Odd
+     */
+    omit?: OddOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OddInclude<ExtArgs> | null
+    /**
+     * Filter, which Odd to fetch.
+     */
+    where?: OddWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Odds to fetch.
+     */
+    orderBy?: OddOrderByWithRelationInput | OddOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Odds.
+     */
+    cursor?: OddWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Odds from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Odds.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Odds.
+     */
+    distinct?: OddScalarFieldEnum | OddScalarFieldEnum[]
+  }
+
+  /**
+   * Odd findFirstOrThrow
+   */
+  export type OddFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Odd
+     */
+    select?: OddSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Odd
+     */
+    omit?: OddOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OddInclude<ExtArgs> | null
+    /**
+     * Filter, which Odd to fetch.
+     */
+    where?: OddWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Odds to fetch.
+     */
+    orderBy?: OddOrderByWithRelationInput | OddOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Odds.
+     */
+    cursor?: OddWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Odds from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Odds.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Odds.
+     */
+    distinct?: OddScalarFieldEnum | OddScalarFieldEnum[]
+  }
+
+  /**
+   * Odd findMany
+   */
+  export type OddFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Odd
+     */
+    select?: OddSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Odd
+     */
+    omit?: OddOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OddInclude<ExtArgs> | null
+    /**
+     * Filter, which Odds to fetch.
+     */
+    where?: OddWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Odds to fetch.
+     */
+    orderBy?: OddOrderByWithRelationInput | OddOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing Odds.
+     */
+    cursor?: OddWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Odds from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Odds.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Odds.
+     */
+    distinct?: OddScalarFieldEnum | OddScalarFieldEnum[]
+  }
+
+  /**
+   * Odd create
+   */
+  export type OddCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Odd
+     */
+    select?: OddSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Odd
+     */
+    omit?: OddOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OddInclude<ExtArgs> | null
+    /**
+     * The data needed to create a Odd.
+     */
+    data: XOR<OddCreateInput, OddUncheckedCreateInput>
+  }
+
+  /**
+   * Odd createMany
+   */
+  export type OddCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many Odds.
+     */
+    data: OddCreateManyInput | OddCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * Odd createManyAndReturn
+   */
+  export type OddCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Odd
+     */
+    select?: OddSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Odd
+     */
+    omit?: OddOmit<ExtArgs> | null
+    /**
+     * The data used to create many Odds.
+     */
+    data: OddCreateManyInput | OddCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OddIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Odd update
+   */
+  export type OddUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Odd
+     */
+    select?: OddSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Odd
+     */
+    omit?: OddOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OddInclude<ExtArgs> | null
+    /**
+     * The data needed to update a Odd.
+     */
+    data: XOR<OddUpdateInput, OddUncheckedUpdateInput>
+    /**
+     * Choose, which Odd to update.
+     */
+    where: OddWhereUniqueInput
+  }
+
+  /**
+   * Odd updateMany
+   */
+  export type OddUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update Odds.
+     */
+    data: XOR<OddUpdateManyMutationInput, OddUncheckedUpdateManyInput>
+    /**
+     * Filter which Odds to update
+     */
+    where?: OddWhereInput
+    /**
+     * Limit how many Odds to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * Odd updateManyAndReturn
+   */
+  export type OddUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Odd
+     */
+    select?: OddSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Odd
+     */
+    omit?: OddOmit<ExtArgs> | null
+    /**
+     * The data used to update Odds.
+     */
+    data: XOR<OddUpdateManyMutationInput, OddUncheckedUpdateManyInput>
+    /**
+     * Filter which Odds to update
+     */
+    where?: OddWhereInput
+    /**
+     * Limit how many Odds to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OddIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Odd upsert
+   */
+  export type OddUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Odd
+     */
+    select?: OddSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Odd
+     */
+    omit?: OddOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OddInclude<ExtArgs> | null
+    /**
+     * The filter to search for the Odd to update in case it exists.
+     */
+    where: OddWhereUniqueInput
+    /**
+     * In case the Odd found by the `where` argument doesn't exist, create a new Odd with this data.
+     */
+    create: XOR<OddCreateInput, OddUncheckedCreateInput>
+    /**
+     * In case the Odd was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<OddUpdateInput, OddUncheckedUpdateInput>
+  }
+
+  /**
+   * Odd delete
+   */
+  export type OddDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Odd
+     */
+    select?: OddSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Odd
+     */
+    omit?: OddOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OddInclude<ExtArgs> | null
+    /**
+     * Filter which Odd to delete.
+     */
+    where: OddWhereUniqueInput
+  }
+
+  /**
+   * Odd deleteMany
+   */
+  export type OddDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Odds to delete
+     */
+    where?: OddWhereInput
+    /**
+     * Limit how many Odds to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * Odd.bets
+   */
+  export type Odd$betsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Bet
+     */
+    select?: BetSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Bet
+     */
+    omit?: BetOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BetInclude<ExtArgs> | null
+    where?: BetWhereInput
+    orderBy?: BetOrderByWithRelationInput | BetOrderByWithRelationInput[]
+    cursor?: BetWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: BetScalarFieldEnum | BetScalarFieldEnum[]
+  }
+
+  /**
+   * Odd without action
+   */
+  export type OddDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Odd
+     */
+    select?: OddSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Odd
+     */
+    omit?: OddOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: OddInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model Bet
+   */
+
+  export type AggregateBet = {
+    _count: BetCountAggregateOutputType | null
+    _avg: BetAvgAggregateOutputType | null
+    _sum: BetSumAggregateOutputType | null
+    _min: BetMinAggregateOutputType | null
+    _max: BetMaxAggregateOutputType | null
+  }
+
+  export type BetAvgAggregateOutputType = {
+    stake: Decimal | null
+    potentialWin: Decimal | null
+  }
+
+  export type BetSumAggregateOutputType = {
+    stake: Decimal | null
+    potentialWin: Decimal | null
+  }
+
+  export type BetMinAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    walletId: string | null
+    eventId: string | null
+    oddId: string | null
+    stake: Decimal | null
+    potentialWin: Decimal | null
+    status: $Enums.BetStatus | null
+    createdAt: Date | null
+  }
+
+  export type BetMaxAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    walletId: string | null
+    eventId: string | null
+    oddId: string | null
+    stake: Decimal | null
+    potentialWin: Decimal | null
+    status: $Enums.BetStatus | null
+    createdAt: Date | null
+  }
+
+  export type BetCountAggregateOutputType = {
+    id: number
+    userId: number
+    walletId: number
+    eventId: number
+    oddId: number
+    stake: number
+    potentialWin: number
+    status: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type BetAvgAggregateInputType = {
+    stake?: true
+    potentialWin?: true
+  }
+
+  export type BetSumAggregateInputType = {
+    stake?: true
+    potentialWin?: true
+  }
+
+  export type BetMinAggregateInputType = {
+    id?: true
+    userId?: true
+    walletId?: true
+    eventId?: true
+    oddId?: true
+    stake?: true
+    potentialWin?: true
+    status?: true
+    createdAt?: true
+  }
+
+  export type BetMaxAggregateInputType = {
+    id?: true
+    userId?: true
+    walletId?: true
+    eventId?: true
+    oddId?: true
+    stake?: true
+    potentialWin?: true
+    status?: true
+    createdAt?: true
+  }
+
+  export type BetCountAggregateInputType = {
+    id?: true
+    userId?: true
+    walletId?: true
+    eventId?: true
+    oddId?: true
+    stake?: true
+    potentialWin?: true
+    status?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type BetAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Bet to aggregate.
+     */
+    where?: BetWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Bets to fetch.
+     */
+    orderBy?: BetOrderByWithRelationInput | BetOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: BetWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Bets from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Bets.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned Bets
+    **/
+    _count?: true | BetCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: BetAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: BetSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: BetMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: BetMaxAggregateInputType
+  }
+
+  export type GetBetAggregateType<T extends BetAggregateArgs> = {
+        [P in keyof T & keyof AggregateBet]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateBet[P]>
+      : GetScalarType<T[P], AggregateBet[P]>
+  }
+
+
+
+
+  export type BetGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: BetWhereInput
+    orderBy?: BetOrderByWithAggregationInput | BetOrderByWithAggregationInput[]
+    by: BetScalarFieldEnum[] | BetScalarFieldEnum
+    having?: BetScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: BetCountAggregateInputType | true
+    _avg?: BetAvgAggregateInputType
+    _sum?: BetSumAggregateInputType
+    _min?: BetMinAggregateInputType
+    _max?: BetMaxAggregateInputType
+  }
+
+  export type BetGroupByOutputType = {
+    id: string
+    userId: string
+    walletId: string
+    eventId: string
+    oddId: string
+    stake: Decimal
+    potentialWin: Decimal
+    status: $Enums.BetStatus
+    createdAt: Date
+    _count: BetCountAggregateOutputType | null
+    _avg: BetAvgAggregateOutputType | null
+    _sum: BetSumAggregateOutputType | null
+    _min: BetMinAggregateOutputType | null
+    _max: BetMaxAggregateOutputType | null
+  }
+
+  type GetBetGroupByPayload<T extends BetGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<BetGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof BetGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], BetGroupByOutputType[P]>
+            : GetScalarType<T[P], BetGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type BetSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    walletId?: boolean
+    eventId?: boolean
+    oddId?: boolean
+    stake?: boolean
+    potentialWin?: boolean
+    status?: boolean
+    createdAt?: boolean
+    wallet?: boolean | WalletDefaultArgs<ExtArgs>
+    event?: boolean | SportEventDefaultArgs<ExtArgs>
+    odd?: boolean | OddDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["bet"]>
+
+  export type BetSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    walletId?: boolean
+    eventId?: boolean
+    oddId?: boolean
+    stake?: boolean
+    potentialWin?: boolean
+    status?: boolean
+    createdAt?: boolean
+    wallet?: boolean | WalletDefaultArgs<ExtArgs>
+    event?: boolean | SportEventDefaultArgs<ExtArgs>
+    odd?: boolean | OddDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["bet"]>
+
+  export type BetSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    walletId?: boolean
+    eventId?: boolean
+    oddId?: boolean
+    stake?: boolean
+    potentialWin?: boolean
+    status?: boolean
+    createdAt?: boolean
+    wallet?: boolean | WalletDefaultArgs<ExtArgs>
+    event?: boolean | SportEventDefaultArgs<ExtArgs>
+    odd?: boolean | OddDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["bet"]>
+
+  export type BetSelectScalar = {
+    id?: boolean
+    userId?: boolean
+    walletId?: boolean
+    eventId?: boolean
+    oddId?: boolean
+    stake?: boolean
+    potentialWin?: boolean
+    status?: boolean
+    createdAt?: boolean
+  }
+
+  export type BetOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "walletId" | "eventId" | "oddId" | "stake" | "potentialWin" | "status" | "createdAt", ExtArgs["result"]["bet"]>
+  export type BetInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    wallet?: boolean | WalletDefaultArgs<ExtArgs>
+    event?: boolean | SportEventDefaultArgs<ExtArgs>
+    odd?: boolean | OddDefaultArgs<ExtArgs>
+  }
+  export type BetIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    wallet?: boolean | WalletDefaultArgs<ExtArgs>
+    event?: boolean | SportEventDefaultArgs<ExtArgs>
+    odd?: boolean | OddDefaultArgs<ExtArgs>
+  }
+  export type BetIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    wallet?: boolean | WalletDefaultArgs<ExtArgs>
+    event?: boolean | SportEventDefaultArgs<ExtArgs>
+    odd?: boolean | OddDefaultArgs<ExtArgs>
+  }
+
+  export type $BetPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "Bet"
+    objects: {
+      wallet: Prisma.$WalletPayload<ExtArgs>
+      event: Prisma.$SportEventPayload<ExtArgs>
+      odd: Prisma.$OddPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      userId: string
+      walletId: string
+      eventId: string
+      oddId: string
+      stake: Prisma.Decimal
+      potentialWin: Prisma.Decimal
+      status: $Enums.BetStatus
+      createdAt: Date
+    }, ExtArgs["result"]["bet"]>
+    composites: {}
+  }
+
+  type BetGetPayload<S extends boolean | null | undefined | BetDefaultArgs> = $Result.GetResult<Prisma.$BetPayload, S>
+
+  type BetCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<BetFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: BetCountAggregateInputType | true
+    }
+
+  export interface BetDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Bet'], meta: { name: 'Bet' } }
+    /**
+     * Find zero or one Bet that matches the filter.
+     * @param {BetFindUniqueArgs} args - Arguments to find a Bet
+     * @example
+     * // Get one Bet
+     * const bet = await prisma.bet.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends BetFindUniqueArgs>(args: SelectSubset<T, BetFindUniqueArgs<ExtArgs>>): Prisma__BetClient<$Result.GetResult<Prisma.$BetPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one Bet that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {BetFindUniqueOrThrowArgs} args - Arguments to find a Bet
+     * @example
+     * // Get one Bet
+     * const bet = await prisma.bet.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends BetFindUniqueOrThrowArgs>(args: SelectSubset<T, BetFindUniqueOrThrowArgs<ExtArgs>>): Prisma__BetClient<$Result.GetResult<Prisma.$BetPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Bet that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BetFindFirstArgs} args - Arguments to find a Bet
+     * @example
+     * // Get one Bet
+     * const bet = await prisma.bet.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends BetFindFirstArgs>(args?: SelectSubset<T, BetFindFirstArgs<ExtArgs>>): Prisma__BetClient<$Result.GetResult<Prisma.$BetPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Bet that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BetFindFirstOrThrowArgs} args - Arguments to find a Bet
+     * @example
+     * // Get one Bet
+     * const bet = await prisma.bet.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends BetFindFirstOrThrowArgs>(args?: SelectSubset<T, BetFindFirstOrThrowArgs<ExtArgs>>): Prisma__BetClient<$Result.GetResult<Prisma.$BetPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more Bets that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BetFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Bets
+     * const bets = await prisma.bet.findMany()
+     * 
+     * // Get first 10 Bets
+     * const bets = await prisma.bet.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const betWithIdOnly = await prisma.bet.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends BetFindManyArgs>(args?: SelectSubset<T, BetFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BetPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a Bet.
+     * @param {BetCreateArgs} args - Arguments to create a Bet.
+     * @example
+     * // Create one Bet
+     * const Bet = await prisma.bet.create({
+     *   data: {
+     *     // ... data to create a Bet
+     *   }
+     * })
+     * 
+     */
+    create<T extends BetCreateArgs>(args: SelectSubset<T, BetCreateArgs<ExtArgs>>): Prisma__BetClient<$Result.GetResult<Prisma.$BetPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many Bets.
+     * @param {BetCreateManyArgs} args - Arguments to create many Bets.
+     * @example
+     * // Create many Bets
+     * const bet = await prisma.bet.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends BetCreateManyArgs>(args?: SelectSubset<T, BetCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many Bets and returns the data saved in the database.
+     * @param {BetCreateManyAndReturnArgs} args - Arguments to create many Bets.
+     * @example
+     * // Create many Bets
+     * const bet = await prisma.bet.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many Bets and only return the `id`
+     * const betWithIdOnly = await prisma.bet.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends BetCreateManyAndReturnArgs>(args?: SelectSubset<T, BetCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BetPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a Bet.
+     * @param {BetDeleteArgs} args - Arguments to delete one Bet.
+     * @example
+     * // Delete one Bet
+     * const Bet = await prisma.bet.delete({
+     *   where: {
+     *     // ... filter to delete one Bet
+     *   }
+     * })
+     * 
+     */
+    delete<T extends BetDeleteArgs>(args: SelectSubset<T, BetDeleteArgs<ExtArgs>>): Prisma__BetClient<$Result.GetResult<Prisma.$BetPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one Bet.
+     * @param {BetUpdateArgs} args - Arguments to update one Bet.
+     * @example
+     * // Update one Bet
+     * const bet = await prisma.bet.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends BetUpdateArgs>(args: SelectSubset<T, BetUpdateArgs<ExtArgs>>): Prisma__BetClient<$Result.GetResult<Prisma.$BetPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more Bets.
+     * @param {BetDeleteManyArgs} args - Arguments to filter Bets to delete.
+     * @example
+     * // Delete a few Bets
+     * const { count } = await prisma.bet.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends BetDeleteManyArgs>(args?: SelectSubset<T, BetDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Bets.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BetUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Bets
+     * const bet = await prisma.bet.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends BetUpdateManyArgs>(args: SelectSubset<T, BetUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Bets and returns the data updated in the database.
+     * @param {BetUpdateManyAndReturnArgs} args - Arguments to update many Bets.
+     * @example
+     * // Update many Bets
+     * const bet = await prisma.bet.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more Bets and only return the `id`
+     * const betWithIdOnly = await prisma.bet.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends BetUpdateManyAndReturnArgs>(args: SelectSubset<T, BetUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BetPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one Bet.
+     * @param {BetUpsertArgs} args - Arguments to update or create a Bet.
+     * @example
+     * // Update or create a Bet
+     * const bet = await prisma.bet.upsert({
+     *   create: {
+     *     // ... data to create a Bet
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Bet we want to update
+     *   }
+     * })
+     */
+    upsert<T extends BetUpsertArgs>(args: SelectSubset<T, BetUpsertArgs<ExtArgs>>): Prisma__BetClient<$Result.GetResult<Prisma.$BetPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of Bets.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BetCountArgs} args - Arguments to filter Bets to count.
+     * @example
+     * // Count the number of Bets
+     * const count = await prisma.bet.count({
+     *   where: {
+     *     // ... the filter for the Bets we want to count
+     *   }
+     * })
+    **/
+    count<T extends BetCountArgs>(
+      args?: Subset<T, BetCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], BetCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Bet.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BetAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends BetAggregateArgs>(args: Subset<T, BetAggregateArgs>): Prisma.PrismaPromise<GetBetAggregateType<T>>
+
+    /**
+     * Group by Bet.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BetGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends BetGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: BetGroupByArgs['orderBy'] }
+        : { orderBy?: BetGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, BetGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetBetGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the Bet model
+   */
+  readonly fields: BetFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for Bet.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__BetClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    wallet<T extends WalletDefaultArgs<ExtArgs> = {}>(args?: Subset<T, WalletDefaultArgs<ExtArgs>>): Prisma__WalletClient<$Result.GetResult<Prisma.$WalletPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    event<T extends SportEventDefaultArgs<ExtArgs> = {}>(args?: Subset<T, SportEventDefaultArgs<ExtArgs>>): Prisma__SportEventClient<$Result.GetResult<Prisma.$SportEventPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    odd<T extends OddDefaultArgs<ExtArgs> = {}>(args?: Subset<T, OddDefaultArgs<ExtArgs>>): Prisma__OddClient<$Result.GetResult<Prisma.$OddPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the Bet model
+   */
+  interface BetFieldRefs {
+    readonly id: FieldRef<"Bet", 'String'>
+    readonly userId: FieldRef<"Bet", 'String'>
+    readonly walletId: FieldRef<"Bet", 'String'>
+    readonly eventId: FieldRef<"Bet", 'String'>
+    readonly oddId: FieldRef<"Bet", 'String'>
+    readonly stake: FieldRef<"Bet", 'Decimal'>
+    readonly potentialWin: FieldRef<"Bet", 'Decimal'>
+    readonly status: FieldRef<"Bet", 'BetStatus'>
+    readonly createdAt: FieldRef<"Bet", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * Bet findUnique
+   */
+  export type BetFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Bet
+     */
+    select?: BetSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Bet
+     */
+    omit?: BetOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BetInclude<ExtArgs> | null
+    /**
+     * Filter, which Bet to fetch.
+     */
+    where: BetWhereUniqueInput
+  }
+
+  /**
+   * Bet findUniqueOrThrow
+   */
+  export type BetFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Bet
+     */
+    select?: BetSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Bet
+     */
+    omit?: BetOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BetInclude<ExtArgs> | null
+    /**
+     * Filter, which Bet to fetch.
+     */
+    where: BetWhereUniqueInput
+  }
+
+  /**
+   * Bet findFirst
+   */
+  export type BetFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Bet
+     */
+    select?: BetSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Bet
+     */
+    omit?: BetOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BetInclude<ExtArgs> | null
+    /**
+     * Filter, which Bet to fetch.
+     */
+    where?: BetWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Bets to fetch.
+     */
+    orderBy?: BetOrderByWithRelationInput | BetOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Bets.
+     */
+    cursor?: BetWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Bets from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Bets.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Bets.
+     */
+    distinct?: BetScalarFieldEnum | BetScalarFieldEnum[]
+  }
+
+  /**
+   * Bet findFirstOrThrow
+   */
+  export type BetFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Bet
+     */
+    select?: BetSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Bet
+     */
+    omit?: BetOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BetInclude<ExtArgs> | null
+    /**
+     * Filter, which Bet to fetch.
+     */
+    where?: BetWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Bets to fetch.
+     */
+    orderBy?: BetOrderByWithRelationInput | BetOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Bets.
+     */
+    cursor?: BetWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Bets from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Bets.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Bets.
+     */
+    distinct?: BetScalarFieldEnum | BetScalarFieldEnum[]
+  }
+
+  /**
+   * Bet findMany
+   */
+  export type BetFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Bet
+     */
+    select?: BetSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Bet
+     */
+    omit?: BetOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BetInclude<ExtArgs> | null
+    /**
+     * Filter, which Bets to fetch.
+     */
+    where?: BetWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Bets to fetch.
+     */
+    orderBy?: BetOrderByWithRelationInput | BetOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing Bets.
+     */
+    cursor?: BetWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Bets from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Bets.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Bets.
+     */
+    distinct?: BetScalarFieldEnum | BetScalarFieldEnum[]
+  }
+
+  /**
+   * Bet create
+   */
+  export type BetCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Bet
+     */
+    select?: BetSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Bet
+     */
+    omit?: BetOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BetInclude<ExtArgs> | null
+    /**
+     * The data needed to create a Bet.
+     */
+    data: XOR<BetCreateInput, BetUncheckedCreateInput>
+  }
+
+  /**
+   * Bet createMany
+   */
+  export type BetCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many Bets.
+     */
+    data: BetCreateManyInput | BetCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * Bet createManyAndReturn
+   */
+  export type BetCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Bet
+     */
+    select?: BetSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Bet
+     */
+    omit?: BetOmit<ExtArgs> | null
+    /**
+     * The data used to create many Bets.
+     */
+    data: BetCreateManyInput | BetCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BetIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Bet update
+   */
+  export type BetUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Bet
+     */
+    select?: BetSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Bet
+     */
+    omit?: BetOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BetInclude<ExtArgs> | null
+    /**
+     * The data needed to update a Bet.
+     */
+    data: XOR<BetUpdateInput, BetUncheckedUpdateInput>
+    /**
+     * Choose, which Bet to update.
+     */
+    where: BetWhereUniqueInput
+  }
+
+  /**
+   * Bet updateMany
+   */
+  export type BetUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update Bets.
+     */
+    data: XOR<BetUpdateManyMutationInput, BetUncheckedUpdateManyInput>
+    /**
+     * Filter which Bets to update
+     */
+    where?: BetWhereInput
+    /**
+     * Limit how many Bets to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * Bet updateManyAndReturn
+   */
+  export type BetUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Bet
+     */
+    select?: BetSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Bet
+     */
+    omit?: BetOmit<ExtArgs> | null
+    /**
+     * The data used to update Bets.
+     */
+    data: XOR<BetUpdateManyMutationInput, BetUncheckedUpdateManyInput>
+    /**
+     * Filter which Bets to update
+     */
+    where?: BetWhereInput
+    /**
+     * Limit how many Bets to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BetIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Bet upsert
+   */
+  export type BetUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Bet
+     */
+    select?: BetSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Bet
+     */
+    omit?: BetOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BetInclude<ExtArgs> | null
+    /**
+     * The filter to search for the Bet to update in case it exists.
+     */
+    where: BetWhereUniqueInput
+    /**
+     * In case the Bet found by the `where` argument doesn't exist, create a new Bet with this data.
+     */
+    create: XOR<BetCreateInput, BetUncheckedCreateInput>
+    /**
+     * In case the Bet was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<BetUpdateInput, BetUncheckedUpdateInput>
+  }
+
+  /**
+   * Bet delete
+   */
+  export type BetDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Bet
+     */
+    select?: BetSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Bet
+     */
+    omit?: BetOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BetInclude<ExtArgs> | null
+    /**
+     * Filter which Bet to delete.
+     */
+    where: BetWhereUniqueInput
+  }
+
+  /**
+   * Bet deleteMany
+   */
+  export type BetDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Bets to delete
+     */
+    where?: BetWhereInput
+    /**
+     * Limit how many Bets to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * Bet without action
+   */
+  export type BetDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Bet
+     */
+    select?: BetSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Bet
+     */
+    omit?: BetOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BetInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -4574,6 +8420,46 @@ export namespace Prisma {
   };
 
   export type TransactionScalarFieldEnum = (typeof TransactionScalarFieldEnum)[keyof typeof TransactionScalarFieldEnum]
+
+
+  export const SportEventScalarFieldEnum: {
+    id: 'id',
+    homeTeam: 'homeTeam',
+    awayTeam: 'awayTeam',
+    league: 'league',
+    status: 'status',
+    startTime: 'startTime',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type SportEventScalarFieldEnum = (typeof SportEventScalarFieldEnum)[keyof typeof SportEventScalarFieldEnum]
+
+
+  export const OddScalarFieldEnum: {
+    id: 'id',
+    eventId: 'eventId',
+    market: 'market',
+    selection: 'selection',
+    value: 'value'
+  };
+
+  export type OddScalarFieldEnum = (typeof OddScalarFieldEnum)[keyof typeof OddScalarFieldEnum]
+
+
+  export const BetScalarFieldEnum: {
+    id: 'id',
+    userId: 'userId',
+    walletId: 'walletId',
+    eventId: 'eventId',
+    oddId: 'oddId',
+    stake: 'stake',
+    potentialWin: 'potentialWin',
+    status: 'status',
+    createdAt: 'createdAt'
+  };
+
+  export type BetScalarFieldEnum = (typeof BetScalarFieldEnum)[keyof typeof BetScalarFieldEnum]
 
 
   export const SortOrder: {
@@ -4683,6 +8569,34 @@ export namespace Prisma {
 
 
   /**
+   * Reference to a field of type 'EventStatus'
+   */
+  export type EnumEventStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'EventStatus'>
+    
+
+
+  /**
+   * Reference to a field of type 'EventStatus[]'
+   */
+  export type ListEnumEventStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'EventStatus[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'BetStatus'
+   */
+  export type EnumBetStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'BetStatus'>
+    
+
+
+  /**
+   * Reference to a field of type 'BetStatus[]'
+   */
+  export type ListEnumBetStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'BetStatus[]'>
+    
+
+
+  /**
    * Reference to a field of type 'Int'
    */
   export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int'>
@@ -4776,6 +8690,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"Wallet"> | Date | string
     user?: XOR<UserScalarRelationFilter, UserWhereInput>
     transactions?: TransactionListRelationFilter
+    bets?: BetListRelationFilter
   }
 
   export type WalletOrderByWithRelationInput = {
@@ -4787,6 +8702,7 @@ export namespace Prisma {
     updatedAt?: SortOrder
     user?: UserOrderByWithRelationInput
     transactions?: TransactionOrderByRelationAggregateInput
+    bets?: BetOrderByRelationAggregateInput
   }
 
   export type WalletWhereUniqueInput = Prisma.AtLeast<{
@@ -4801,6 +8717,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"Wallet"> | Date | string
     user?: XOR<UserScalarRelationFilter, UserWhereInput>
     transactions?: TransactionListRelationFilter
+    bets?: BetListRelationFilter
   }, "id" | "userId">
 
   export type WalletOrderByWithAggregationInput = {
@@ -4906,6 +8823,222 @@ export namespace Prisma {
     updatedAt?: DateTimeWithAggregatesFilter<"Transaction"> | Date | string
   }
 
+  export type SportEventWhereInput = {
+    AND?: SportEventWhereInput | SportEventWhereInput[]
+    OR?: SportEventWhereInput[]
+    NOT?: SportEventWhereInput | SportEventWhereInput[]
+    id?: StringFilter<"SportEvent"> | string
+    homeTeam?: StringFilter<"SportEvent"> | string
+    awayTeam?: StringFilter<"SportEvent"> | string
+    league?: StringFilter<"SportEvent"> | string
+    status?: EnumEventStatusFilter<"SportEvent"> | $Enums.EventStatus
+    startTime?: DateTimeFilter<"SportEvent"> | Date | string
+    createdAt?: DateTimeFilter<"SportEvent"> | Date | string
+    updatedAt?: DateTimeFilter<"SportEvent"> | Date | string
+    odds?: OddListRelationFilter
+    bets?: BetListRelationFilter
+  }
+
+  export type SportEventOrderByWithRelationInput = {
+    id?: SortOrder
+    homeTeam?: SortOrder
+    awayTeam?: SortOrder
+    league?: SortOrder
+    status?: SortOrder
+    startTime?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    odds?: OddOrderByRelationAggregateInput
+    bets?: BetOrderByRelationAggregateInput
+  }
+
+  export type SportEventWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: SportEventWhereInput | SportEventWhereInput[]
+    OR?: SportEventWhereInput[]
+    NOT?: SportEventWhereInput | SportEventWhereInput[]
+    homeTeam?: StringFilter<"SportEvent"> | string
+    awayTeam?: StringFilter<"SportEvent"> | string
+    league?: StringFilter<"SportEvent"> | string
+    status?: EnumEventStatusFilter<"SportEvent"> | $Enums.EventStatus
+    startTime?: DateTimeFilter<"SportEvent"> | Date | string
+    createdAt?: DateTimeFilter<"SportEvent"> | Date | string
+    updatedAt?: DateTimeFilter<"SportEvent"> | Date | string
+    odds?: OddListRelationFilter
+    bets?: BetListRelationFilter
+  }, "id">
+
+  export type SportEventOrderByWithAggregationInput = {
+    id?: SortOrder
+    homeTeam?: SortOrder
+    awayTeam?: SortOrder
+    league?: SortOrder
+    status?: SortOrder
+    startTime?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: SportEventCountOrderByAggregateInput
+    _max?: SportEventMaxOrderByAggregateInput
+    _min?: SportEventMinOrderByAggregateInput
+  }
+
+  export type SportEventScalarWhereWithAggregatesInput = {
+    AND?: SportEventScalarWhereWithAggregatesInput | SportEventScalarWhereWithAggregatesInput[]
+    OR?: SportEventScalarWhereWithAggregatesInput[]
+    NOT?: SportEventScalarWhereWithAggregatesInput | SportEventScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"SportEvent"> | string
+    homeTeam?: StringWithAggregatesFilter<"SportEvent"> | string
+    awayTeam?: StringWithAggregatesFilter<"SportEvent"> | string
+    league?: StringWithAggregatesFilter<"SportEvent"> | string
+    status?: EnumEventStatusWithAggregatesFilter<"SportEvent"> | $Enums.EventStatus
+    startTime?: DateTimeWithAggregatesFilter<"SportEvent"> | Date | string
+    createdAt?: DateTimeWithAggregatesFilter<"SportEvent"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"SportEvent"> | Date | string
+  }
+
+  export type OddWhereInput = {
+    AND?: OddWhereInput | OddWhereInput[]
+    OR?: OddWhereInput[]
+    NOT?: OddWhereInput | OddWhereInput[]
+    id?: StringFilter<"Odd"> | string
+    eventId?: StringFilter<"Odd"> | string
+    market?: StringFilter<"Odd"> | string
+    selection?: StringFilter<"Odd"> | string
+    value?: DecimalFilter<"Odd"> | Decimal | DecimalJsLike | number | string
+    event?: XOR<SportEventScalarRelationFilter, SportEventWhereInput>
+    bets?: BetListRelationFilter
+  }
+
+  export type OddOrderByWithRelationInput = {
+    id?: SortOrder
+    eventId?: SortOrder
+    market?: SortOrder
+    selection?: SortOrder
+    value?: SortOrder
+    event?: SportEventOrderByWithRelationInput
+    bets?: BetOrderByRelationAggregateInput
+  }
+
+  export type OddWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: OddWhereInput | OddWhereInput[]
+    OR?: OddWhereInput[]
+    NOT?: OddWhereInput | OddWhereInput[]
+    eventId?: StringFilter<"Odd"> | string
+    market?: StringFilter<"Odd"> | string
+    selection?: StringFilter<"Odd"> | string
+    value?: DecimalFilter<"Odd"> | Decimal | DecimalJsLike | number | string
+    event?: XOR<SportEventScalarRelationFilter, SportEventWhereInput>
+    bets?: BetListRelationFilter
+  }, "id">
+
+  export type OddOrderByWithAggregationInput = {
+    id?: SortOrder
+    eventId?: SortOrder
+    market?: SortOrder
+    selection?: SortOrder
+    value?: SortOrder
+    _count?: OddCountOrderByAggregateInput
+    _avg?: OddAvgOrderByAggregateInput
+    _max?: OddMaxOrderByAggregateInput
+    _min?: OddMinOrderByAggregateInput
+    _sum?: OddSumOrderByAggregateInput
+  }
+
+  export type OddScalarWhereWithAggregatesInput = {
+    AND?: OddScalarWhereWithAggregatesInput | OddScalarWhereWithAggregatesInput[]
+    OR?: OddScalarWhereWithAggregatesInput[]
+    NOT?: OddScalarWhereWithAggregatesInput | OddScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"Odd"> | string
+    eventId?: StringWithAggregatesFilter<"Odd"> | string
+    market?: StringWithAggregatesFilter<"Odd"> | string
+    selection?: StringWithAggregatesFilter<"Odd"> | string
+    value?: DecimalWithAggregatesFilter<"Odd"> | Decimal | DecimalJsLike | number | string
+  }
+
+  export type BetWhereInput = {
+    AND?: BetWhereInput | BetWhereInput[]
+    OR?: BetWhereInput[]
+    NOT?: BetWhereInput | BetWhereInput[]
+    id?: StringFilter<"Bet"> | string
+    userId?: StringFilter<"Bet"> | string
+    walletId?: StringFilter<"Bet"> | string
+    eventId?: StringFilter<"Bet"> | string
+    oddId?: StringFilter<"Bet"> | string
+    stake?: DecimalFilter<"Bet"> | Decimal | DecimalJsLike | number | string
+    potentialWin?: DecimalFilter<"Bet"> | Decimal | DecimalJsLike | number | string
+    status?: EnumBetStatusFilter<"Bet"> | $Enums.BetStatus
+    createdAt?: DateTimeFilter<"Bet"> | Date | string
+    wallet?: XOR<WalletScalarRelationFilter, WalletWhereInput>
+    event?: XOR<SportEventScalarRelationFilter, SportEventWhereInput>
+    odd?: XOR<OddScalarRelationFilter, OddWhereInput>
+  }
+
+  export type BetOrderByWithRelationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    walletId?: SortOrder
+    eventId?: SortOrder
+    oddId?: SortOrder
+    stake?: SortOrder
+    potentialWin?: SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
+    wallet?: WalletOrderByWithRelationInput
+    event?: SportEventOrderByWithRelationInput
+    odd?: OddOrderByWithRelationInput
+  }
+
+  export type BetWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: BetWhereInput | BetWhereInput[]
+    OR?: BetWhereInput[]
+    NOT?: BetWhereInput | BetWhereInput[]
+    userId?: StringFilter<"Bet"> | string
+    walletId?: StringFilter<"Bet"> | string
+    eventId?: StringFilter<"Bet"> | string
+    oddId?: StringFilter<"Bet"> | string
+    stake?: DecimalFilter<"Bet"> | Decimal | DecimalJsLike | number | string
+    potentialWin?: DecimalFilter<"Bet"> | Decimal | DecimalJsLike | number | string
+    status?: EnumBetStatusFilter<"Bet"> | $Enums.BetStatus
+    createdAt?: DateTimeFilter<"Bet"> | Date | string
+    wallet?: XOR<WalletScalarRelationFilter, WalletWhereInput>
+    event?: XOR<SportEventScalarRelationFilter, SportEventWhereInput>
+    odd?: XOR<OddScalarRelationFilter, OddWhereInput>
+  }, "id">
+
+  export type BetOrderByWithAggregationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    walletId?: SortOrder
+    eventId?: SortOrder
+    oddId?: SortOrder
+    stake?: SortOrder
+    potentialWin?: SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
+    _count?: BetCountOrderByAggregateInput
+    _avg?: BetAvgOrderByAggregateInput
+    _max?: BetMaxOrderByAggregateInput
+    _min?: BetMinOrderByAggregateInput
+    _sum?: BetSumOrderByAggregateInput
+  }
+
+  export type BetScalarWhereWithAggregatesInput = {
+    AND?: BetScalarWhereWithAggregatesInput | BetScalarWhereWithAggregatesInput[]
+    OR?: BetScalarWhereWithAggregatesInput[]
+    NOT?: BetScalarWhereWithAggregatesInput | BetScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"Bet"> | string
+    userId?: StringWithAggregatesFilter<"Bet"> | string
+    walletId?: StringWithAggregatesFilter<"Bet"> | string
+    eventId?: StringWithAggregatesFilter<"Bet"> | string
+    oddId?: StringWithAggregatesFilter<"Bet"> | string
+    stake?: DecimalWithAggregatesFilter<"Bet"> | Decimal | DecimalJsLike | number | string
+    potentialWin?: DecimalWithAggregatesFilter<"Bet"> | Decimal | DecimalJsLike | number | string
+    status?: EnumBetStatusWithAggregatesFilter<"Bet"> | $Enums.BetStatus
+    createdAt?: DateTimeWithAggregatesFilter<"Bet"> | Date | string
+  }
+
   export type UserCreateInput = {
     id?: string
     email: string
@@ -4988,6 +9121,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     user: UserCreateNestedOneWithoutWalletInput
     transactions?: TransactionCreateNestedManyWithoutWalletInput
+    bets?: BetCreateNestedManyWithoutWalletInput
   }
 
   export type WalletUncheckedCreateInput = {
@@ -4998,6 +9132,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     transactions?: TransactionUncheckedCreateNestedManyWithoutWalletInput
+    bets?: BetUncheckedCreateNestedManyWithoutWalletInput
   }
 
   export type WalletUpdateInput = {
@@ -5008,6 +9143,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUpdateOneRequiredWithoutWalletNestedInput
     transactions?: TransactionUpdateManyWithoutWalletNestedInput
+    bets?: BetUpdateManyWithoutWalletNestedInput
   }
 
   export type WalletUncheckedUpdateInput = {
@@ -5018,6 +9154,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     transactions?: TransactionUncheckedUpdateManyWithoutWalletNestedInput
+    bets?: BetUncheckedUpdateManyWithoutWalletNestedInput
   }
 
   export type WalletCreateManyInput = {
@@ -5127,6 +9264,231 @@ export namespace Prisma {
     reference?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SportEventCreateInput = {
+    id?: string
+    homeTeam: string
+    awayTeam: string
+    league: string
+    status?: $Enums.EventStatus
+    startTime: Date | string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    odds?: OddCreateNestedManyWithoutEventInput
+    bets?: BetCreateNestedManyWithoutEventInput
+  }
+
+  export type SportEventUncheckedCreateInput = {
+    id?: string
+    homeTeam: string
+    awayTeam: string
+    league: string
+    status?: $Enums.EventStatus
+    startTime: Date | string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    odds?: OddUncheckedCreateNestedManyWithoutEventInput
+    bets?: BetUncheckedCreateNestedManyWithoutEventInput
+  }
+
+  export type SportEventUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    homeTeam?: StringFieldUpdateOperationsInput | string
+    awayTeam?: StringFieldUpdateOperationsInput | string
+    league?: StringFieldUpdateOperationsInput | string
+    status?: EnumEventStatusFieldUpdateOperationsInput | $Enums.EventStatus
+    startTime?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    odds?: OddUpdateManyWithoutEventNestedInput
+    bets?: BetUpdateManyWithoutEventNestedInput
+  }
+
+  export type SportEventUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    homeTeam?: StringFieldUpdateOperationsInput | string
+    awayTeam?: StringFieldUpdateOperationsInput | string
+    league?: StringFieldUpdateOperationsInput | string
+    status?: EnumEventStatusFieldUpdateOperationsInput | $Enums.EventStatus
+    startTime?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    odds?: OddUncheckedUpdateManyWithoutEventNestedInput
+    bets?: BetUncheckedUpdateManyWithoutEventNestedInput
+  }
+
+  export type SportEventCreateManyInput = {
+    id?: string
+    homeTeam: string
+    awayTeam: string
+    league: string
+    status?: $Enums.EventStatus
+    startTime: Date | string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type SportEventUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    homeTeam?: StringFieldUpdateOperationsInput | string
+    awayTeam?: StringFieldUpdateOperationsInput | string
+    league?: StringFieldUpdateOperationsInput | string
+    status?: EnumEventStatusFieldUpdateOperationsInput | $Enums.EventStatus
+    startTime?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SportEventUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    homeTeam?: StringFieldUpdateOperationsInput | string
+    awayTeam?: StringFieldUpdateOperationsInput | string
+    league?: StringFieldUpdateOperationsInput | string
+    status?: EnumEventStatusFieldUpdateOperationsInput | $Enums.EventStatus
+    startTime?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type OddCreateInput = {
+    id?: string
+    market: string
+    selection: string
+    value: Decimal | DecimalJsLike | number | string
+    event: SportEventCreateNestedOneWithoutOddsInput
+    bets?: BetCreateNestedManyWithoutOddInput
+  }
+
+  export type OddUncheckedCreateInput = {
+    id?: string
+    eventId: string
+    market: string
+    selection: string
+    value: Decimal | DecimalJsLike | number | string
+    bets?: BetUncheckedCreateNestedManyWithoutOddInput
+  }
+
+  export type OddUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    market?: StringFieldUpdateOperationsInput | string
+    selection?: StringFieldUpdateOperationsInput | string
+    value?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    event?: SportEventUpdateOneRequiredWithoutOddsNestedInput
+    bets?: BetUpdateManyWithoutOddNestedInput
+  }
+
+  export type OddUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    eventId?: StringFieldUpdateOperationsInput | string
+    market?: StringFieldUpdateOperationsInput | string
+    selection?: StringFieldUpdateOperationsInput | string
+    value?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    bets?: BetUncheckedUpdateManyWithoutOddNestedInput
+  }
+
+  export type OddCreateManyInput = {
+    id?: string
+    eventId: string
+    market: string
+    selection: string
+    value: Decimal | DecimalJsLike | number | string
+  }
+
+  export type OddUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    market?: StringFieldUpdateOperationsInput | string
+    selection?: StringFieldUpdateOperationsInput | string
+    value?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+  }
+
+  export type OddUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    eventId?: StringFieldUpdateOperationsInput | string
+    market?: StringFieldUpdateOperationsInput | string
+    selection?: StringFieldUpdateOperationsInput | string
+    value?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+  }
+
+  export type BetCreateInput = {
+    id?: string
+    userId: string
+    stake: Decimal | DecimalJsLike | number | string
+    potentialWin: Decimal | DecimalJsLike | number | string
+    status?: $Enums.BetStatus
+    createdAt?: Date | string
+    wallet: WalletCreateNestedOneWithoutBetsInput
+    event: SportEventCreateNestedOneWithoutBetsInput
+    odd: OddCreateNestedOneWithoutBetsInput
+  }
+
+  export type BetUncheckedCreateInput = {
+    id?: string
+    userId: string
+    walletId: string
+    eventId: string
+    oddId: string
+    stake: Decimal | DecimalJsLike | number | string
+    potentialWin: Decimal | DecimalJsLike | number | string
+    status?: $Enums.BetStatus
+    createdAt?: Date | string
+  }
+
+  export type BetUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    stake?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    potentialWin?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    status?: EnumBetStatusFieldUpdateOperationsInput | $Enums.BetStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    wallet?: WalletUpdateOneRequiredWithoutBetsNestedInput
+    event?: SportEventUpdateOneRequiredWithoutBetsNestedInput
+    odd?: OddUpdateOneRequiredWithoutBetsNestedInput
+  }
+
+  export type BetUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    walletId?: StringFieldUpdateOperationsInput | string
+    eventId?: StringFieldUpdateOperationsInput | string
+    oddId?: StringFieldUpdateOperationsInput | string
+    stake?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    potentialWin?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    status?: EnumBetStatusFieldUpdateOperationsInput | $Enums.BetStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type BetCreateManyInput = {
+    id?: string
+    userId: string
+    walletId: string
+    eventId: string
+    oddId: string
+    stake: Decimal | DecimalJsLike | number | string
+    potentialWin: Decimal | DecimalJsLike | number | string
+    status?: $Enums.BetStatus
+    createdAt?: Date | string
+  }
+
+  export type BetUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    stake?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    potentialWin?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    status?: EnumBetStatusFieldUpdateOperationsInput | $Enums.BetStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type BetUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    walletId?: StringFieldUpdateOperationsInput | string
+    eventId?: StringFieldUpdateOperationsInput | string
+    oddId?: StringFieldUpdateOperationsInput | string
+    stake?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    potentialWin?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    status?: EnumBetStatusFieldUpdateOperationsInput | $Enums.BetStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type StringFilter<$PrismaModel = never> = {
@@ -5295,7 +9657,17 @@ export namespace Prisma {
     none?: TransactionWhereInput
   }
 
+  export type BetListRelationFilter = {
+    every?: BetWhereInput
+    some?: BetWhereInput
+    none?: BetWhereInput
+  }
+
   export type TransactionOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type BetOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -5433,6 +9805,171 @@ export namespace Prisma {
     _max?: NestedEnumTransactionStatusFilter<$PrismaModel>
   }
 
+  export type EnumEventStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.EventStatus | EnumEventStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.EventStatus[] | ListEnumEventStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.EventStatus[] | ListEnumEventStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumEventStatusFilter<$PrismaModel> | $Enums.EventStatus
+  }
+
+  export type OddListRelationFilter = {
+    every?: OddWhereInput
+    some?: OddWhereInput
+    none?: OddWhereInput
+  }
+
+  export type OddOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type SportEventCountOrderByAggregateInput = {
+    id?: SortOrder
+    homeTeam?: SortOrder
+    awayTeam?: SortOrder
+    league?: SortOrder
+    status?: SortOrder
+    startTime?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type SportEventMaxOrderByAggregateInput = {
+    id?: SortOrder
+    homeTeam?: SortOrder
+    awayTeam?: SortOrder
+    league?: SortOrder
+    status?: SortOrder
+    startTime?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type SportEventMinOrderByAggregateInput = {
+    id?: SortOrder
+    homeTeam?: SortOrder
+    awayTeam?: SortOrder
+    league?: SortOrder
+    status?: SortOrder
+    startTime?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type EnumEventStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.EventStatus | EnumEventStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.EventStatus[] | ListEnumEventStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.EventStatus[] | ListEnumEventStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumEventStatusWithAggregatesFilter<$PrismaModel> | $Enums.EventStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumEventStatusFilter<$PrismaModel>
+    _max?: NestedEnumEventStatusFilter<$PrismaModel>
+  }
+
+  export type SportEventScalarRelationFilter = {
+    is?: SportEventWhereInput
+    isNot?: SportEventWhereInput
+  }
+
+  export type OddCountOrderByAggregateInput = {
+    id?: SortOrder
+    eventId?: SortOrder
+    market?: SortOrder
+    selection?: SortOrder
+    value?: SortOrder
+  }
+
+  export type OddAvgOrderByAggregateInput = {
+    value?: SortOrder
+  }
+
+  export type OddMaxOrderByAggregateInput = {
+    id?: SortOrder
+    eventId?: SortOrder
+    market?: SortOrder
+    selection?: SortOrder
+    value?: SortOrder
+  }
+
+  export type OddMinOrderByAggregateInput = {
+    id?: SortOrder
+    eventId?: SortOrder
+    market?: SortOrder
+    selection?: SortOrder
+    value?: SortOrder
+  }
+
+  export type OddSumOrderByAggregateInput = {
+    value?: SortOrder
+  }
+
+  export type EnumBetStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.BetStatus | EnumBetStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.BetStatus[] | ListEnumBetStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.BetStatus[] | ListEnumBetStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumBetStatusFilter<$PrismaModel> | $Enums.BetStatus
+  }
+
+  export type OddScalarRelationFilter = {
+    is?: OddWhereInput
+    isNot?: OddWhereInput
+  }
+
+  export type BetCountOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    walletId?: SortOrder
+    eventId?: SortOrder
+    oddId?: SortOrder
+    stake?: SortOrder
+    potentialWin?: SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type BetAvgOrderByAggregateInput = {
+    stake?: SortOrder
+    potentialWin?: SortOrder
+  }
+
+  export type BetMaxOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    walletId?: SortOrder
+    eventId?: SortOrder
+    oddId?: SortOrder
+    stake?: SortOrder
+    potentialWin?: SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type BetMinOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    walletId?: SortOrder
+    eventId?: SortOrder
+    oddId?: SortOrder
+    stake?: SortOrder
+    potentialWin?: SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type BetSumOrderByAggregateInput = {
+    stake?: SortOrder
+    potentialWin?: SortOrder
+  }
+
+  export type EnumBetStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.BetStatus | EnumBetStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.BetStatus[] | ListEnumBetStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.BetStatus[] | ListEnumBetStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumBetStatusWithAggregatesFilter<$PrismaModel> | $Enums.BetStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumBetStatusFilter<$PrismaModel>
+    _max?: NestedEnumBetStatusFilter<$PrismaModel>
+  }
+
   export type WalletCreateNestedOneWithoutUserInput = {
     create?: XOR<WalletCreateWithoutUserInput, WalletUncheckedCreateWithoutUserInput>
     connectOrCreate?: WalletCreateOrConnectWithoutUserInput
@@ -5494,11 +10031,25 @@ export namespace Prisma {
     connect?: TransactionWhereUniqueInput | TransactionWhereUniqueInput[]
   }
 
+  export type BetCreateNestedManyWithoutWalletInput = {
+    create?: XOR<BetCreateWithoutWalletInput, BetUncheckedCreateWithoutWalletInput> | BetCreateWithoutWalletInput[] | BetUncheckedCreateWithoutWalletInput[]
+    connectOrCreate?: BetCreateOrConnectWithoutWalletInput | BetCreateOrConnectWithoutWalletInput[]
+    createMany?: BetCreateManyWalletInputEnvelope
+    connect?: BetWhereUniqueInput | BetWhereUniqueInput[]
+  }
+
   export type TransactionUncheckedCreateNestedManyWithoutWalletInput = {
     create?: XOR<TransactionCreateWithoutWalletInput, TransactionUncheckedCreateWithoutWalletInput> | TransactionCreateWithoutWalletInput[] | TransactionUncheckedCreateWithoutWalletInput[]
     connectOrCreate?: TransactionCreateOrConnectWithoutWalletInput | TransactionCreateOrConnectWithoutWalletInput[]
     createMany?: TransactionCreateManyWalletInputEnvelope
     connect?: TransactionWhereUniqueInput | TransactionWhereUniqueInput[]
+  }
+
+  export type BetUncheckedCreateNestedManyWithoutWalletInput = {
+    create?: XOR<BetCreateWithoutWalletInput, BetUncheckedCreateWithoutWalletInput> | BetCreateWithoutWalletInput[] | BetUncheckedCreateWithoutWalletInput[]
+    connectOrCreate?: BetCreateOrConnectWithoutWalletInput | BetCreateOrConnectWithoutWalletInput[]
+    createMany?: BetCreateManyWalletInputEnvelope
+    connect?: BetWhereUniqueInput | BetWhereUniqueInput[]
   }
 
   export type DecimalFieldUpdateOperationsInput = {
@@ -5531,6 +10082,20 @@ export namespace Prisma {
     deleteMany?: TransactionScalarWhereInput | TransactionScalarWhereInput[]
   }
 
+  export type BetUpdateManyWithoutWalletNestedInput = {
+    create?: XOR<BetCreateWithoutWalletInput, BetUncheckedCreateWithoutWalletInput> | BetCreateWithoutWalletInput[] | BetUncheckedCreateWithoutWalletInput[]
+    connectOrCreate?: BetCreateOrConnectWithoutWalletInput | BetCreateOrConnectWithoutWalletInput[]
+    upsert?: BetUpsertWithWhereUniqueWithoutWalletInput | BetUpsertWithWhereUniqueWithoutWalletInput[]
+    createMany?: BetCreateManyWalletInputEnvelope
+    set?: BetWhereUniqueInput | BetWhereUniqueInput[]
+    disconnect?: BetWhereUniqueInput | BetWhereUniqueInput[]
+    delete?: BetWhereUniqueInput | BetWhereUniqueInput[]
+    connect?: BetWhereUniqueInput | BetWhereUniqueInput[]
+    update?: BetUpdateWithWhereUniqueWithoutWalletInput | BetUpdateWithWhereUniqueWithoutWalletInput[]
+    updateMany?: BetUpdateManyWithWhereWithoutWalletInput | BetUpdateManyWithWhereWithoutWalletInput[]
+    deleteMany?: BetScalarWhereInput | BetScalarWhereInput[]
+  }
+
   export type TransactionUncheckedUpdateManyWithoutWalletNestedInput = {
     create?: XOR<TransactionCreateWithoutWalletInput, TransactionUncheckedCreateWithoutWalletInput> | TransactionCreateWithoutWalletInput[] | TransactionUncheckedCreateWithoutWalletInput[]
     connectOrCreate?: TransactionCreateOrConnectWithoutWalletInput | TransactionCreateOrConnectWithoutWalletInput[]
@@ -5543,6 +10108,20 @@ export namespace Prisma {
     update?: TransactionUpdateWithWhereUniqueWithoutWalletInput | TransactionUpdateWithWhereUniqueWithoutWalletInput[]
     updateMany?: TransactionUpdateManyWithWhereWithoutWalletInput | TransactionUpdateManyWithWhereWithoutWalletInput[]
     deleteMany?: TransactionScalarWhereInput | TransactionScalarWhereInput[]
+  }
+
+  export type BetUncheckedUpdateManyWithoutWalletNestedInput = {
+    create?: XOR<BetCreateWithoutWalletInput, BetUncheckedCreateWithoutWalletInput> | BetCreateWithoutWalletInput[] | BetUncheckedCreateWithoutWalletInput[]
+    connectOrCreate?: BetCreateOrConnectWithoutWalletInput | BetCreateOrConnectWithoutWalletInput[]
+    upsert?: BetUpsertWithWhereUniqueWithoutWalletInput | BetUpsertWithWhereUniqueWithoutWalletInput[]
+    createMany?: BetCreateManyWalletInputEnvelope
+    set?: BetWhereUniqueInput | BetWhereUniqueInput[]
+    disconnect?: BetWhereUniqueInput | BetWhereUniqueInput[]
+    delete?: BetWhereUniqueInput | BetWhereUniqueInput[]
+    connect?: BetWhereUniqueInput | BetWhereUniqueInput[]
+    update?: BetUpdateWithWhereUniqueWithoutWalletInput | BetUpdateWithWhereUniqueWithoutWalletInput[]
+    updateMany?: BetUpdateManyWithWhereWithoutWalletInput | BetUpdateManyWithWhereWithoutWalletInput[]
+    deleteMany?: BetScalarWhereInput | BetScalarWhereInput[]
   }
 
   export type WalletCreateNestedOneWithoutTransactionsInput = {
@@ -5565,6 +10144,196 @@ export namespace Prisma {
     upsert?: WalletUpsertWithoutTransactionsInput
     connect?: WalletWhereUniqueInput
     update?: XOR<XOR<WalletUpdateToOneWithWhereWithoutTransactionsInput, WalletUpdateWithoutTransactionsInput>, WalletUncheckedUpdateWithoutTransactionsInput>
+  }
+
+  export type OddCreateNestedManyWithoutEventInput = {
+    create?: XOR<OddCreateWithoutEventInput, OddUncheckedCreateWithoutEventInput> | OddCreateWithoutEventInput[] | OddUncheckedCreateWithoutEventInput[]
+    connectOrCreate?: OddCreateOrConnectWithoutEventInput | OddCreateOrConnectWithoutEventInput[]
+    createMany?: OddCreateManyEventInputEnvelope
+    connect?: OddWhereUniqueInput | OddWhereUniqueInput[]
+  }
+
+  export type BetCreateNestedManyWithoutEventInput = {
+    create?: XOR<BetCreateWithoutEventInput, BetUncheckedCreateWithoutEventInput> | BetCreateWithoutEventInput[] | BetUncheckedCreateWithoutEventInput[]
+    connectOrCreate?: BetCreateOrConnectWithoutEventInput | BetCreateOrConnectWithoutEventInput[]
+    createMany?: BetCreateManyEventInputEnvelope
+    connect?: BetWhereUniqueInput | BetWhereUniqueInput[]
+  }
+
+  export type OddUncheckedCreateNestedManyWithoutEventInput = {
+    create?: XOR<OddCreateWithoutEventInput, OddUncheckedCreateWithoutEventInput> | OddCreateWithoutEventInput[] | OddUncheckedCreateWithoutEventInput[]
+    connectOrCreate?: OddCreateOrConnectWithoutEventInput | OddCreateOrConnectWithoutEventInput[]
+    createMany?: OddCreateManyEventInputEnvelope
+    connect?: OddWhereUniqueInput | OddWhereUniqueInput[]
+  }
+
+  export type BetUncheckedCreateNestedManyWithoutEventInput = {
+    create?: XOR<BetCreateWithoutEventInput, BetUncheckedCreateWithoutEventInput> | BetCreateWithoutEventInput[] | BetUncheckedCreateWithoutEventInput[]
+    connectOrCreate?: BetCreateOrConnectWithoutEventInput | BetCreateOrConnectWithoutEventInput[]
+    createMany?: BetCreateManyEventInputEnvelope
+    connect?: BetWhereUniqueInput | BetWhereUniqueInput[]
+  }
+
+  export type EnumEventStatusFieldUpdateOperationsInput = {
+    set?: $Enums.EventStatus
+  }
+
+  export type OddUpdateManyWithoutEventNestedInput = {
+    create?: XOR<OddCreateWithoutEventInput, OddUncheckedCreateWithoutEventInput> | OddCreateWithoutEventInput[] | OddUncheckedCreateWithoutEventInput[]
+    connectOrCreate?: OddCreateOrConnectWithoutEventInput | OddCreateOrConnectWithoutEventInput[]
+    upsert?: OddUpsertWithWhereUniqueWithoutEventInput | OddUpsertWithWhereUniqueWithoutEventInput[]
+    createMany?: OddCreateManyEventInputEnvelope
+    set?: OddWhereUniqueInput | OddWhereUniqueInput[]
+    disconnect?: OddWhereUniqueInput | OddWhereUniqueInput[]
+    delete?: OddWhereUniqueInput | OddWhereUniqueInput[]
+    connect?: OddWhereUniqueInput | OddWhereUniqueInput[]
+    update?: OddUpdateWithWhereUniqueWithoutEventInput | OddUpdateWithWhereUniqueWithoutEventInput[]
+    updateMany?: OddUpdateManyWithWhereWithoutEventInput | OddUpdateManyWithWhereWithoutEventInput[]
+    deleteMany?: OddScalarWhereInput | OddScalarWhereInput[]
+  }
+
+  export type BetUpdateManyWithoutEventNestedInput = {
+    create?: XOR<BetCreateWithoutEventInput, BetUncheckedCreateWithoutEventInput> | BetCreateWithoutEventInput[] | BetUncheckedCreateWithoutEventInput[]
+    connectOrCreate?: BetCreateOrConnectWithoutEventInput | BetCreateOrConnectWithoutEventInput[]
+    upsert?: BetUpsertWithWhereUniqueWithoutEventInput | BetUpsertWithWhereUniqueWithoutEventInput[]
+    createMany?: BetCreateManyEventInputEnvelope
+    set?: BetWhereUniqueInput | BetWhereUniqueInput[]
+    disconnect?: BetWhereUniqueInput | BetWhereUniqueInput[]
+    delete?: BetWhereUniqueInput | BetWhereUniqueInput[]
+    connect?: BetWhereUniqueInput | BetWhereUniqueInput[]
+    update?: BetUpdateWithWhereUniqueWithoutEventInput | BetUpdateWithWhereUniqueWithoutEventInput[]
+    updateMany?: BetUpdateManyWithWhereWithoutEventInput | BetUpdateManyWithWhereWithoutEventInput[]
+    deleteMany?: BetScalarWhereInput | BetScalarWhereInput[]
+  }
+
+  export type OddUncheckedUpdateManyWithoutEventNestedInput = {
+    create?: XOR<OddCreateWithoutEventInput, OddUncheckedCreateWithoutEventInput> | OddCreateWithoutEventInput[] | OddUncheckedCreateWithoutEventInput[]
+    connectOrCreate?: OddCreateOrConnectWithoutEventInput | OddCreateOrConnectWithoutEventInput[]
+    upsert?: OddUpsertWithWhereUniqueWithoutEventInput | OddUpsertWithWhereUniqueWithoutEventInput[]
+    createMany?: OddCreateManyEventInputEnvelope
+    set?: OddWhereUniqueInput | OddWhereUniqueInput[]
+    disconnect?: OddWhereUniqueInput | OddWhereUniqueInput[]
+    delete?: OddWhereUniqueInput | OddWhereUniqueInput[]
+    connect?: OddWhereUniqueInput | OddWhereUniqueInput[]
+    update?: OddUpdateWithWhereUniqueWithoutEventInput | OddUpdateWithWhereUniqueWithoutEventInput[]
+    updateMany?: OddUpdateManyWithWhereWithoutEventInput | OddUpdateManyWithWhereWithoutEventInput[]
+    deleteMany?: OddScalarWhereInput | OddScalarWhereInput[]
+  }
+
+  export type BetUncheckedUpdateManyWithoutEventNestedInput = {
+    create?: XOR<BetCreateWithoutEventInput, BetUncheckedCreateWithoutEventInput> | BetCreateWithoutEventInput[] | BetUncheckedCreateWithoutEventInput[]
+    connectOrCreate?: BetCreateOrConnectWithoutEventInput | BetCreateOrConnectWithoutEventInput[]
+    upsert?: BetUpsertWithWhereUniqueWithoutEventInput | BetUpsertWithWhereUniqueWithoutEventInput[]
+    createMany?: BetCreateManyEventInputEnvelope
+    set?: BetWhereUniqueInput | BetWhereUniqueInput[]
+    disconnect?: BetWhereUniqueInput | BetWhereUniqueInput[]
+    delete?: BetWhereUniqueInput | BetWhereUniqueInput[]
+    connect?: BetWhereUniqueInput | BetWhereUniqueInput[]
+    update?: BetUpdateWithWhereUniqueWithoutEventInput | BetUpdateWithWhereUniqueWithoutEventInput[]
+    updateMany?: BetUpdateManyWithWhereWithoutEventInput | BetUpdateManyWithWhereWithoutEventInput[]
+    deleteMany?: BetScalarWhereInput | BetScalarWhereInput[]
+  }
+
+  export type SportEventCreateNestedOneWithoutOddsInput = {
+    create?: XOR<SportEventCreateWithoutOddsInput, SportEventUncheckedCreateWithoutOddsInput>
+    connectOrCreate?: SportEventCreateOrConnectWithoutOddsInput
+    connect?: SportEventWhereUniqueInput
+  }
+
+  export type BetCreateNestedManyWithoutOddInput = {
+    create?: XOR<BetCreateWithoutOddInput, BetUncheckedCreateWithoutOddInput> | BetCreateWithoutOddInput[] | BetUncheckedCreateWithoutOddInput[]
+    connectOrCreate?: BetCreateOrConnectWithoutOddInput | BetCreateOrConnectWithoutOddInput[]
+    createMany?: BetCreateManyOddInputEnvelope
+    connect?: BetWhereUniqueInput | BetWhereUniqueInput[]
+  }
+
+  export type BetUncheckedCreateNestedManyWithoutOddInput = {
+    create?: XOR<BetCreateWithoutOddInput, BetUncheckedCreateWithoutOddInput> | BetCreateWithoutOddInput[] | BetUncheckedCreateWithoutOddInput[]
+    connectOrCreate?: BetCreateOrConnectWithoutOddInput | BetCreateOrConnectWithoutOddInput[]
+    createMany?: BetCreateManyOddInputEnvelope
+    connect?: BetWhereUniqueInput | BetWhereUniqueInput[]
+  }
+
+  export type SportEventUpdateOneRequiredWithoutOddsNestedInput = {
+    create?: XOR<SportEventCreateWithoutOddsInput, SportEventUncheckedCreateWithoutOddsInput>
+    connectOrCreate?: SportEventCreateOrConnectWithoutOddsInput
+    upsert?: SportEventUpsertWithoutOddsInput
+    connect?: SportEventWhereUniqueInput
+    update?: XOR<XOR<SportEventUpdateToOneWithWhereWithoutOddsInput, SportEventUpdateWithoutOddsInput>, SportEventUncheckedUpdateWithoutOddsInput>
+  }
+
+  export type BetUpdateManyWithoutOddNestedInput = {
+    create?: XOR<BetCreateWithoutOddInput, BetUncheckedCreateWithoutOddInput> | BetCreateWithoutOddInput[] | BetUncheckedCreateWithoutOddInput[]
+    connectOrCreate?: BetCreateOrConnectWithoutOddInput | BetCreateOrConnectWithoutOddInput[]
+    upsert?: BetUpsertWithWhereUniqueWithoutOddInput | BetUpsertWithWhereUniqueWithoutOddInput[]
+    createMany?: BetCreateManyOddInputEnvelope
+    set?: BetWhereUniqueInput | BetWhereUniqueInput[]
+    disconnect?: BetWhereUniqueInput | BetWhereUniqueInput[]
+    delete?: BetWhereUniqueInput | BetWhereUniqueInput[]
+    connect?: BetWhereUniqueInput | BetWhereUniqueInput[]
+    update?: BetUpdateWithWhereUniqueWithoutOddInput | BetUpdateWithWhereUniqueWithoutOddInput[]
+    updateMany?: BetUpdateManyWithWhereWithoutOddInput | BetUpdateManyWithWhereWithoutOddInput[]
+    deleteMany?: BetScalarWhereInput | BetScalarWhereInput[]
+  }
+
+  export type BetUncheckedUpdateManyWithoutOddNestedInput = {
+    create?: XOR<BetCreateWithoutOddInput, BetUncheckedCreateWithoutOddInput> | BetCreateWithoutOddInput[] | BetUncheckedCreateWithoutOddInput[]
+    connectOrCreate?: BetCreateOrConnectWithoutOddInput | BetCreateOrConnectWithoutOddInput[]
+    upsert?: BetUpsertWithWhereUniqueWithoutOddInput | BetUpsertWithWhereUniqueWithoutOddInput[]
+    createMany?: BetCreateManyOddInputEnvelope
+    set?: BetWhereUniqueInput | BetWhereUniqueInput[]
+    disconnect?: BetWhereUniqueInput | BetWhereUniqueInput[]
+    delete?: BetWhereUniqueInput | BetWhereUniqueInput[]
+    connect?: BetWhereUniqueInput | BetWhereUniqueInput[]
+    update?: BetUpdateWithWhereUniqueWithoutOddInput | BetUpdateWithWhereUniqueWithoutOddInput[]
+    updateMany?: BetUpdateManyWithWhereWithoutOddInput | BetUpdateManyWithWhereWithoutOddInput[]
+    deleteMany?: BetScalarWhereInput | BetScalarWhereInput[]
+  }
+
+  export type WalletCreateNestedOneWithoutBetsInput = {
+    create?: XOR<WalletCreateWithoutBetsInput, WalletUncheckedCreateWithoutBetsInput>
+    connectOrCreate?: WalletCreateOrConnectWithoutBetsInput
+    connect?: WalletWhereUniqueInput
+  }
+
+  export type SportEventCreateNestedOneWithoutBetsInput = {
+    create?: XOR<SportEventCreateWithoutBetsInput, SportEventUncheckedCreateWithoutBetsInput>
+    connectOrCreate?: SportEventCreateOrConnectWithoutBetsInput
+    connect?: SportEventWhereUniqueInput
+  }
+
+  export type OddCreateNestedOneWithoutBetsInput = {
+    create?: XOR<OddCreateWithoutBetsInput, OddUncheckedCreateWithoutBetsInput>
+    connectOrCreate?: OddCreateOrConnectWithoutBetsInput
+    connect?: OddWhereUniqueInput
+  }
+
+  export type EnumBetStatusFieldUpdateOperationsInput = {
+    set?: $Enums.BetStatus
+  }
+
+  export type WalletUpdateOneRequiredWithoutBetsNestedInput = {
+    create?: XOR<WalletCreateWithoutBetsInput, WalletUncheckedCreateWithoutBetsInput>
+    connectOrCreate?: WalletCreateOrConnectWithoutBetsInput
+    upsert?: WalletUpsertWithoutBetsInput
+    connect?: WalletWhereUniqueInput
+    update?: XOR<XOR<WalletUpdateToOneWithWhereWithoutBetsInput, WalletUpdateWithoutBetsInput>, WalletUncheckedUpdateWithoutBetsInput>
+  }
+
+  export type SportEventUpdateOneRequiredWithoutBetsNestedInput = {
+    create?: XOR<SportEventCreateWithoutBetsInput, SportEventUncheckedCreateWithoutBetsInput>
+    connectOrCreate?: SportEventCreateOrConnectWithoutBetsInput
+    upsert?: SportEventUpsertWithoutBetsInput
+    connect?: SportEventWhereUniqueInput
+    update?: XOR<XOR<SportEventUpdateToOneWithWhereWithoutBetsInput, SportEventUpdateWithoutBetsInput>, SportEventUncheckedUpdateWithoutBetsInput>
+  }
+
+  export type OddUpdateOneRequiredWithoutBetsNestedInput = {
+    create?: XOR<OddCreateWithoutBetsInput, OddUncheckedCreateWithoutBetsInput>
+    connectOrCreate?: OddCreateOrConnectWithoutBetsInput
+    upsert?: OddUpsertWithoutBetsInput
+    connect?: OddWhereUniqueInput
+    update?: XOR<XOR<OddUpdateToOneWithWhereWithoutBetsInput, OddUpdateWithoutBetsInput>, OddUncheckedUpdateWithoutBetsInput>
   }
 
   export type NestedStringFilter<$PrismaModel = never> = {
@@ -5750,6 +10519,40 @@ export namespace Prisma {
     _max?: NestedEnumTransactionStatusFilter<$PrismaModel>
   }
 
+  export type NestedEnumEventStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.EventStatus | EnumEventStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.EventStatus[] | ListEnumEventStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.EventStatus[] | ListEnumEventStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumEventStatusFilter<$PrismaModel> | $Enums.EventStatus
+  }
+
+  export type NestedEnumEventStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.EventStatus | EnumEventStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.EventStatus[] | ListEnumEventStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.EventStatus[] | ListEnumEventStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumEventStatusWithAggregatesFilter<$PrismaModel> | $Enums.EventStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumEventStatusFilter<$PrismaModel>
+    _max?: NestedEnumEventStatusFilter<$PrismaModel>
+  }
+
+  export type NestedEnumBetStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.BetStatus | EnumBetStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.BetStatus[] | ListEnumBetStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.BetStatus[] | ListEnumBetStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumBetStatusFilter<$PrismaModel> | $Enums.BetStatus
+  }
+
+  export type NestedEnumBetStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.BetStatus | EnumBetStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.BetStatus[] | ListEnumBetStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.BetStatus[] | ListEnumBetStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumBetStatusWithAggregatesFilter<$PrismaModel> | $Enums.BetStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumBetStatusFilter<$PrismaModel>
+    _max?: NestedEnumBetStatusFilter<$PrismaModel>
+  }
+
   export type WalletCreateWithoutUserInput = {
     id?: string
     balance?: Decimal | DecimalJsLike | number | string
@@ -5757,6 +10560,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     transactions?: TransactionCreateNestedManyWithoutWalletInput
+    bets?: BetCreateNestedManyWithoutWalletInput
   }
 
   export type WalletUncheckedCreateWithoutUserInput = {
@@ -5766,6 +10570,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     transactions?: TransactionUncheckedCreateNestedManyWithoutWalletInput
+    bets?: BetUncheckedCreateNestedManyWithoutWalletInput
   }
 
   export type WalletCreateOrConnectWithoutUserInput = {
@@ -5791,6 +10596,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     transactions?: TransactionUpdateManyWithoutWalletNestedInput
+    bets?: BetUpdateManyWithoutWalletNestedInput
   }
 
   export type WalletUncheckedUpdateWithoutUserInput = {
@@ -5800,6 +10606,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     transactions?: TransactionUncheckedUpdateManyWithoutWalletNestedInput
+    bets?: BetUncheckedUpdateManyWithoutWalletNestedInput
   }
 
   export type UserCreateWithoutWalletInput = {
@@ -5856,6 +10663,38 @@ export namespace Prisma {
 
   export type TransactionCreateManyWalletInputEnvelope = {
     data: TransactionCreateManyWalletInput | TransactionCreateManyWalletInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type BetCreateWithoutWalletInput = {
+    id?: string
+    userId: string
+    stake: Decimal | DecimalJsLike | number | string
+    potentialWin: Decimal | DecimalJsLike | number | string
+    status?: $Enums.BetStatus
+    createdAt?: Date | string
+    event: SportEventCreateNestedOneWithoutBetsInput
+    odd: OddCreateNestedOneWithoutBetsInput
+  }
+
+  export type BetUncheckedCreateWithoutWalletInput = {
+    id?: string
+    userId: string
+    eventId: string
+    oddId: string
+    stake: Decimal | DecimalJsLike | number | string
+    potentialWin: Decimal | DecimalJsLike | number | string
+    status?: $Enums.BetStatus
+    createdAt?: Date | string
+  }
+
+  export type BetCreateOrConnectWithoutWalletInput = {
+    where: BetWhereUniqueInput
+    create: XOR<BetCreateWithoutWalletInput, BetUncheckedCreateWithoutWalletInput>
+  }
+
+  export type BetCreateManyWalletInputEnvelope = {
+    data: BetCreateManyWalletInput | BetCreateManyWalletInput[]
     skipDuplicates?: boolean
   }
 
@@ -5921,6 +10760,37 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"Transaction"> | Date | string
   }
 
+  export type BetUpsertWithWhereUniqueWithoutWalletInput = {
+    where: BetWhereUniqueInput
+    update: XOR<BetUpdateWithoutWalletInput, BetUncheckedUpdateWithoutWalletInput>
+    create: XOR<BetCreateWithoutWalletInput, BetUncheckedCreateWithoutWalletInput>
+  }
+
+  export type BetUpdateWithWhereUniqueWithoutWalletInput = {
+    where: BetWhereUniqueInput
+    data: XOR<BetUpdateWithoutWalletInput, BetUncheckedUpdateWithoutWalletInput>
+  }
+
+  export type BetUpdateManyWithWhereWithoutWalletInput = {
+    where: BetScalarWhereInput
+    data: XOR<BetUpdateManyMutationInput, BetUncheckedUpdateManyWithoutWalletInput>
+  }
+
+  export type BetScalarWhereInput = {
+    AND?: BetScalarWhereInput | BetScalarWhereInput[]
+    OR?: BetScalarWhereInput[]
+    NOT?: BetScalarWhereInput | BetScalarWhereInput[]
+    id?: StringFilter<"Bet"> | string
+    userId?: StringFilter<"Bet"> | string
+    walletId?: StringFilter<"Bet"> | string
+    eventId?: StringFilter<"Bet"> | string
+    oddId?: StringFilter<"Bet"> | string
+    stake?: DecimalFilter<"Bet"> | Decimal | DecimalJsLike | number | string
+    potentialWin?: DecimalFilter<"Bet"> | Decimal | DecimalJsLike | number | string
+    status?: EnumBetStatusFilter<"Bet"> | $Enums.BetStatus
+    createdAt?: DateTimeFilter<"Bet"> | Date | string
+  }
+
   export type WalletCreateWithoutTransactionsInput = {
     id?: string
     balance?: Decimal | DecimalJsLike | number | string
@@ -5928,6 +10798,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     user: UserCreateNestedOneWithoutWalletInput
+    bets?: BetCreateNestedManyWithoutWalletInput
   }
 
   export type WalletUncheckedCreateWithoutTransactionsInput = {
@@ -5937,6 +10808,7 @@ export namespace Prisma {
     currency?: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    bets?: BetUncheckedCreateNestedManyWithoutWalletInput
   }
 
   export type WalletCreateOrConnectWithoutTransactionsInput = {
@@ -5962,6 +10834,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUpdateOneRequiredWithoutWalletNestedInput
+    bets?: BetUpdateManyWithoutWalletNestedInput
   }
 
   export type WalletUncheckedUpdateWithoutTransactionsInput = {
@@ -5971,6 +10844,388 @@ export namespace Prisma {
     currency?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    bets?: BetUncheckedUpdateManyWithoutWalletNestedInput
+  }
+
+  export type OddCreateWithoutEventInput = {
+    id?: string
+    market: string
+    selection: string
+    value: Decimal | DecimalJsLike | number | string
+    bets?: BetCreateNestedManyWithoutOddInput
+  }
+
+  export type OddUncheckedCreateWithoutEventInput = {
+    id?: string
+    market: string
+    selection: string
+    value: Decimal | DecimalJsLike | number | string
+    bets?: BetUncheckedCreateNestedManyWithoutOddInput
+  }
+
+  export type OddCreateOrConnectWithoutEventInput = {
+    where: OddWhereUniqueInput
+    create: XOR<OddCreateWithoutEventInput, OddUncheckedCreateWithoutEventInput>
+  }
+
+  export type OddCreateManyEventInputEnvelope = {
+    data: OddCreateManyEventInput | OddCreateManyEventInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type BetCreateWithoutEventInput = {
+    id?: string
+    userId: string
+    stake: Decimal | DecimalJsLike | number | string
+    potentialWin: Decimal | DecimalJsLike | number | string
+    status?: $Enums.BetStatus
+    createdAt?: Date | string
+    wallet: WalletCreateNestedOneWithoutBetsInput
+    odd: OddCreateNestedOneWithoutBetsInput
+  }
+
+  export type BetUncheckedCreateWithoutEventInput = {
+    id?: string
+    userId: string
+    walletId: string
+    oddId: string
+    stake: Decimal | DecimalJsLike | number | string
+    potentialWin: Decimal | DecimalJsLike | number | string
+    status?: $Enums.BetStatus
+    createdAt?: Date | string
+  }
+
+  export type BetCreateOrConnectWithoutEventInput = {
+    where: BetWhereUniqueInput
+    create: XOR<BetCreateWithoutEventInput, BetUncheckedCreateWithoutEventInput>
+  }
+
+  export type BetCreateManyEventInputEnvelope = {
+    data: BetCreateManyEventInput | BetCreateManyEventInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type OddUpsertWithWhereUniqueWithoutEventInput = {
+    where: OddWhereUniqueInput
+    update: XOR<OddUpdateWithoutEventInput, OddUncheckedUpdateWithoutEventInput>
+    create: XOR<OddCreateWithoutEventInput, OddUncheckedCreateWithoutEventInput>
+  }
+
+  export type OddUpdateWithWhereUniqueWithoutEventInput = {
+    where: OddWhereUniqueInput
+    data: XOR<OddUpdateWithoutEventInput, OddUncheckedUpdateWithoutEventInput>
+  }
+
+  export type OddUpdateManyWithWhereWithoutEventInput = {
+    where: OddScalarWhereInput
+    data: XOR<OddUpdateManyMutationInput, OddUncheckedUpdateManyWithoutEventInput>
+  }
+
+  export type OddScalarWhereInput = {
+    AND?: OddScalarWhereInput | OddScalarWhereInput[]
+    OR?: OddScalarWhereInput[]
+    NOT?: OddScalarWhereInput | OddScalarWhereInput[]
+    id?: StringFilter<"Odd"> | string
+    eventId?: StringFilter<"Odd"> | string
+    market?: StringFilter<"Odd"> | string
+    selection?: StringFilter<"Odd"> | string
+    value?: DecimalFilter<"Odd"> | Decimal | DecimalJsLike | number | string
+  }
+
+  export type BetUpsertWithWhereUniqueWithoutEventInput = {
+    where: BetWhereUniqueInput
+    update: XOR<BetUpdateWithoutEventInput, BetUncheckedUpdateWithoutEventInput>
+    create: XOR<BetCreateWithoutEventInput, BetUncheckedCreateWithoutEventInput>
+  }
+
+  export type BetUpdateWithWhereUniqueWithoutEventInput = {
+    where: BetWhereUniqueInput
+    data: XOR<BetUpdateWithoutEventInput, BetUncheckedUpdateWithoutEventInput>
+  }
+
+  export type BetUpdateManyWithWhereWithoutEventInput = {
+    where: BetScalarWhereInput
+    data: XOR<BetUpdateManyMutationInput, BetUncheckedUpdateManyWithoutEventInput>
+  }
+
+  export type SportEventCreateWithoutOddsInput = {
+    id?: string
+    homeTeam: string
+    awayTeam: string
+    league: string
+    status?: $Enums.EventStatus
+    startTime: Date | string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    bets?: BetCreateNestedManyWithoutEventInput
+  }
+
+  export type SportEventUncheckedCreateWithoutOddsInput = {
+    id?: string
+    homeTeam: string
+    awayTeam: string
+    league: string
+    status?: $Enums.EventStatus
+    startTime: Date | string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    bets?: BetUncheckedCreateNestedManyWithoutEventInput
+  }
+
+  export type SportEventCreateOrConnectWithoutOddsInput = {
+    where: SportEventWhereUniqueInput
+    create: XOR<SportEventCreateWithoutOddsInput, SportEventUncheckedCreateWithoutOddsInput>
+  }
+
+  export type BetCreateWithoutOddInput = {
+    id?: string
+    userId: string
+    stake: Decimal | DecimalJsLike | number | string
+    potentialWin: Decimal | DecimalJsLike | number | string
+    status?: $Enums.BetStatus
+    createdAt?: Date | string
+    wallet: WalletCreateNestedOneWithoutBetsInput
+    event: SportEventCreateNestedOneWithoutBetsInput
+  }
+
+  export type BetUncheckedCreateWithoutOddInput = {
+    id?: string
+    userId: string
+    walletId: string
+    eventId: string
+    stake: Decimal | DecimalJsLike | number | string
+    potentialWin: Decimal | DecimalJsLike | number | string
+    status?: $Enums.BetStatus
+    createdAt?: Date | string
+  }
+
+  export type BetCreateOrConnectWithoutOddInput = {
+    where: BetWhereUniqueInput
+    create: XOR<BetCreateWithoutOddInput, BetUncheckedCreateWithoutOddInput>
+  }
+
+  export type BetCreateManyOddInputEnvelope = {
+    data: BetCreateManyOddInput | BetCreateManyOddInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type SportEventUpsertWithoutOddsInput = {
+    update: XOR<SportEventUpdateWithoutOddsInput, SportEventUncheckedUpdateWithoutOddsInput>
+    create: XOR<SportEventCreateWithoutOddsInput, SportEventUncheckedCreateWithoutOddsInput>
+    where?: SportEventWhereInput
+  }
+
+  export type SportEventUpdateToOneWithWhereWithoutOddsInput = {
+    where?: SportEventWhereInput
+    data: XOR<SportEventUpdateWithoutOddsInput, SportEventUncheckedUpdateWithoutOddsInput>
+  }
+
+  export type SportEventUpdateWithoutOddsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    homeTeam?: StringFieldUpdateOperationsInput | string
+    awayTeam?: StringFieldUpdateOperationsInput | string
+    league?: StringFieldUpdateOperationsInput | string
+    status?: EnumEventStatusFieldUpdateOperationsInput | $Enums.EventStatus
+    startTime?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    bets?: BetUpdateManyWithoutEventNestedInput
+  }
+
+  export type SportEventUncheckedUpdateWithoutOddsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    homeTeam?: StringFieldUpdateOperationsInput | string
+    awayTeam?: StringFieldUpdateOperationsInput | string
+    league?: StringFieldUpdateOperationsInput | string
+    status?: EnumEventStatusFieldUpdateOperationsInput | $Enums.EventStatus
+    startTime?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    bets?: BetUncheckedUpdateManyWithoutEventNestedInput
+  }
+
+  export type BetUpsertWithWhereUniqueWithoutOddInput = {
+    where: BetWhereUniqueInput
+    update: XOR<BetUpdateWithoutOddInput, BetUncheckedUpdateWithoutOddInput>
+    create: XOR<BetCreateWithoutOddInput, BetUncheckedCreateWithoutOddInput>
+  }
+
+  export type BetUpdateWithWhereUniqueWithoutOddInput = {
+    where: BetWhereUniqueInput
+    data: XOR<BetUpdateWithoutOddInput, BetUncheckedUpdateWithoutOddInput>
+  }
+
+  export type BetUpdateManyWithWhereWithoutOddInput = {
+    where: BetScalarWhereInput
+    data: XOR<BetUpdateManyMutationInput, BetUncheckedUpdateManyWithoutOddInput>
+  }
+
+  export type WalletCreateWithoutBetsInput = {
+    id?: string
+    balance?: Decimal | DecimalJsLike | number | string
+    currency?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    user: UserCreateNestedOneWithoutWalletInput
+    transactions?: TransactionCreateNestedManyWithoutWalletInput
+  }
+
+  export type WalletUncheckedCreateWithoutBetsInput = {
+    id?: string
+    userId: string
+    balance?: Decimal | DecimalJsLike | number | string
+    currency?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    transactions?: TransactionUncheckedCreateNestedManyWithoutWalletInput
+  }
+
+  export type WalletCreateOrConnectWithoutBetsInput = {
+    where: WalletWhereUniqueInput
+    create: XOR<WalletCreateWithoutBetsInput, WalletUncheckedCreateWithoutBetsInput>
+  }
+
+  export type SportEventCreateWithoutBetsInput = {
+    id?: string
+    homeTeam: string
+    awayTeam: string
+    league: string
+    status?: $Enums.EventStatus
+    startTime: Date | string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    odds?: OddCreateNestedManyWithoutEventInput
+  }
+
+  export type SportEventUncheckedCreateWithoutBetsInput = {
+    id?: string
+    homeTeam: string
+    awayTeam: string
+    league: string
+    status?: $Enums.EventStatus
+    startTime: Date | string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    odds?: OddUncheckedCreateNestedManyWithoutEventInput
+  }
+
+  export type SportEventCreateOrConnectWithoutBetsInput = {
+    where: SportEventWhereUniqueInput
+    create: XOR<SportEventCreateWithoutBetsInput, SportEventUncheckedCreateWithoutBetsInput>
+  }
+
+  export type OddCreateWithoutBetsInput = {
+    id?: string
+    market: string
+    selection: string
+    value: Decimal | DecimalJsLike | number | string
+    event: SportEventCreateNestedOneWithoutOddsInput
+  }
+
+  export type OddUncheckedCreateWithoutBetsInput = {
+    id?: string
+    eventId: string
+    market: string
+    selection: string
+    value: Decimal | DecimalJsLike | number | string
+  }
+
+  export type OddCreateOrConnectWithoutBetsInput = {
+    where: OddWhereUniqueInput
+    create: XOR<OddCreateWithoutBetsInput, OddUncheckedCreateWithoutBetsInput>
+  }
+
+  export type WalletUpsertWithoutBetsInput = {
+    update: XOR<WalletUpdateWithoutBetsInput, WalletUncheckedUpdateWithoutBetsInput>
+    create: XOR<WalletCreateWithoutBetsInput, WalletUncheckedCreateWithoutBetsInput>
+    where?: WalletWhereInput
+  }
+
+  export type WalletUpdateToOneWithWhereWithoutBetsInput = {
+    where?: WalletWhereInput
+    data: XOR<WalletUpdateWithoutBetsInput, WalletUncheckedUpdateWithoutBetsInput>
+  }
+
+  export type WalletUpdateWithoutBetsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    balance?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    currency?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutWalletNestedInput
+    transactions?: TransactionUpdateManyWithoutWalletNestedInput
+  }
+
+  export type WalletUncheckedUpdateWithoutBetsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    balance?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    currency?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    transactions?: TransactionUncheckedUpdateManyWithoutWalletNestedInput
+  }
+
+  export type SportEventUpsertWithoutBetsInput = {
+    update: XOR<SportEventUpdateWithoutBetsInput, SportEventUncheckedUpdateWithoutBetsInput>
+    create: XOR<SportEventCreateWithoutBetsInput, SportEventUncheckedCreateWithoutBetsInput>
+    where?: SportEventWhereInput
+  }
+
+  export type SportEventUpdateToOneWithWhereWithoutBetsInput = {
+    where?: SportEventWhereInput
+    data: XOR<SportEventUpdateWithoutBetsInput, SportEventUncheckedUpdateWithoutBetsInput>
+  }
+
+  export type SportEventUpdateWithoutBetsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    homeTeam?: StringFieldUpdateOperationsInput | string
+    awayTeam?: StringFieldUpdateOperationsInput | string
+    league?: StringFieldUpdateOperationsInput | string
+    status?: EnumEventStatusFieldUpdateOperationsInput | $Enums.EventStatus
+    startTime?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    odds?: OddUpdateManyWithoutEventNestedInput
+  }
+
+  export type SportEventUncheckedUpdateWithoutBetsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    homeTeam?: StringFieldUpdateOperationsInput | string
+    awayTeam?: StringFieldUpdateOperationsInput | string
+    league?: StringFieldUpdateOperationsInput | string
+    status?: EnumEventStatusFieldUpdateOperationsInput | $Enums.EventStatus
+    startTime?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    odds?: OddUncheckedUpdateManyWithoutEventNestedInput
+  }
+
+  export type OddUpsertWithoutBetsInput = {
+    update: XOR<OddUpdateWithoutBetsInput, OddUncheckedUpdateWithoutBetsInput>
+    create: XOR<OddCreateWithoutBetsInput, OddUncheckedCreateWithoutBetsInput>
+    where?: OddWhereInput
+  }
+
+  export type OddUpdateToOneWithWhereWithoutBetsInput = {
+    where?: OddWhereInput
+    data: XOR<OddUpdateWithoutBetsInput, OddUncheckedUpdateWithoutBetsInput>
+  }
+
+  export type OddUpdateWithoutBetsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    market?: StringFieldUpdateOperationsInput | string
+    selection?: StringFieldUpdateOperationsInput | string
+    value?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    event?: SportEventUpdateOneRequiredWithoutOddsNestedInput
+  }
+
+  export type OddUncheckedUpdateWithoutBetsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    eventId?: StringFieldUpdateOperationsInput | string
+    market?: StringFieldUpdateOperationsInput | string
+    selection?: StringFieldUpdateOperationsInput | string
+    value?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
   }
 
   export type TransactionCreateManyWalletInput = {
@@ -5982,6 +11237,17 @@ export namespace Prisma {
     reference?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+  }
+
+  export type BetCreateManyWalletInput = {
+    id?: string
+    userId: string
+    eventId: string
+    oddId: string
+    stake: Decimal | DecimalJsLike | number | string
+    potentialWin: Decimal | DecimalJsLike | number | string
+    status?: $Enums.BetStatus
+    createdAt?: Date | string
   }
 
   export type TransactionUpdateWithoutWalletInput = {
@@ -6015,6 +11281,157 @@ export namespace Prisma {
     reference?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type BetUpdateWithoutWalletInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    stake?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    potentialWin?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    status?: EnumBetStatusFieldUpdateOperationsInput | $Enums.BetStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    event?: SportEventUpdateOneRequiredWithoutBetsNestedInput
+    odd?: OddUpdateOneRequiredWithoutBetsNestedInput
+  }
+
+  export type BetUncheckedUpdateWithoutWalletInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    eventId?: StringFieldUpdateOperationsInput | string
+    oddId?: StringFieldUpdateOperationsInput | string
+    stake?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    potentialWin?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    status?: EnumBetStatusFieldUpdateOperationsInput | $Enums.BetStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type BetUncheckedUpdateManyWithoutWalletInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    eventId?: StringFieldUpdateOperationsInput | string
+    oddId?: StringFieldUpdateOperationsInput | string
+    stake?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    potentialWin?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    status?: EnumBetStatusFieldUpdateOperationsInput | $Enums.BetStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type OddCreateManyEventInput = {
+    id?: string
+    market: string
+    selection: string
+    value: Decimal | DecimalJsLike | number | string
+  }
+
+  export type BetCreateManyEventInput = {
+    id?: string
+    userId: string
+    walletId: string
+    oddId: string
+    stake: Decimal | DecimalJsLike | number | string
+    potentialWin: Decimal | DecimalJsLike | number | string
+    status?: $Enums.BetStatus
+    createdAt?: Date | string
+  }
+
+  export type OddUpdateWithoutEventInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    market?: StringFieldUpdateOperationsInput | string
+    selection?: StringFieldUpdateOperationsInput | string
+    value?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    bets?: BetUpdateManyWithoutOddNestedInput
+  }
+
+  export type OddUncheckedUpdateWithoutEventInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    market?: StringFieldUpdateOperationsInput | string
+    selection?: StringFieldUpdateOperationsInput | string
+    value?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    bets?: BetUncheckedUpdateManyWithoutOddNestedInput
+  }
+
+  export type OddUncheckedUpdateManyWithoutEventInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    market?: StringFieldUpdateOperationsInput | string
+    selection?: StringFieldUpdateOperationsInput | string
+    value?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+  }
+
+  export type BetUpdateWithoutEventInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    stake?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    potentialWin?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    status?: EnumBetStatusFieldUpdateOperationsInput | $Enums.BetStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    wallet?: WalletUpdateOneRequiredWithoutBetsNestedInput
+    odd?: OddUpdateOneRequiredWithoutBetsNestedInput
+  }
+
+  export type BetUncheckedUpdateWithoutEventInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    walletId?: StringFieldUpdateOperationsInput | string
+    oddId?: StringFieldUpdateOperationsInput | string
+    stake?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    potentialWin?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    status?: EnumBetStatusFieldUpdateOperationsInput | $Enums.BetStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type BetUncheckedUpdateManyWithoutEventInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    walletId?: StringFieldUpdateOperationsInput | string
+    oddId?: StringFieldUpdateOperationsInput | string
+    stake?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    potentialWin?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    status?: EnumBetStatusFieldUpdateOperationsInput | $Enums.BetStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type BetCreateManyOddInput = {
+    id?: string
+    userId: string
+    walletId: string
+    eventId: string
+    stake: Decimal | DecimalJsLike | number | string
+    potentialWin: Decimal | DecimalJsLike | number | string
+    status?: $Enums.BetStatus
+    createdAt?: Date | string
+  }
+
+  export type BetUpdateWithoutOddInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    stake?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    potentialWin?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    status?: EnumBetStatusFieldUpdateOperationsInput | $Enums.BetStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    wallet?: WalletUpdateOneRequiredWithoutBetsNestedInput
+    event?: SportEventUpdateOneRequiredWithoutBetsNestedInput
+  }
+
+  export type BetUncheckedUpdateWithoutOddInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    walletId?: StringFieldUpdateOperationsInput | string
+    eventId?: StringFieldUpdateOperationsInput | string
+    stake?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    potentialWin?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    status?: EnumBetStatusFieldUpdateOperationsInput | $Enums.BetStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type BetUncheckedUpdateManyWithoutOddInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    walletId?: StringFieldUpdateOperationsInput | string
+    eventId?: StringFieldUpdateOperationsInput | string
+    stake?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    potentialWin?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    status?: EnumBetStatusFieldUpdateOperationsInput | $Enums.BetStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
 

@@ -151,6 +151,37 @@ exports.Prisma.TransactionScalarFieldEnum = {
   updatedAt: 'updatedAt'
 };
 
+exports.Prisma.SportEventScalarFieldEnum = {
+  id: 'id',
+  homeTeam: 'homeTeam',
+  awayTeam: 'awayTeam',
+  league: 'league',
+  status: 'status',
+  startTime: 'startTime',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.OddScalarFieldEnum = {
+  id: 'id',
+  eventId: 'eventId',
+  market: 'market',
+  selection: 'selection',
+  value: 'value'
+};
+
+exports.Prisma.BetScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  walletId: 'walletId',
+  eventId: 'eventId',
+  oddId: 'oddId',
+  stake: 'stake',
+  potentialWin: 'potentialWin',
+  status: 'status',
+  createdAt: 'createdAt'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -179,10 +210,26 @@ exports.TransactionStatus = exports.$Enums.TransactionStatus = {
   CANCELLED: 'CANCELLED'
 };
 
+exports.EventStatus = exports.$Enums.EventStatus = {
+  PENDING: 'PENDING',
+  LIVE: 'LIVE',
+  FINISHED: 'FINISHED'
+};
+
+exports.BetStatus = exports.$Enums.BetStatus = {
+  PENDING: 'PENDING',
+  WON: 'WON',
+  LOST: 'LOST',
+  CANCELLED: 'CANCELLED'
+};
+
 exports.Prisma.ModelName = {
   User: 'User',
   Wallet: 'Wallet',
-  Transaction: 'Transaction'
+  Transaction: 'Transaction',
+  SportEvent: 'SportEvent',
+  Odd: 'Odd',
+  Bet: 'Bet'
 };
 
 /**
