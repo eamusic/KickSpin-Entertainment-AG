@@ -116,3 +116,13 @@ Al llegar a 100.000 usuarios:
 - `/registro` y `/login`: cuentas (Better Auth). El registro pide confirmar que se es mayor de 18 años; la verificación real de edad e identidad (KYC) está pendiente.
 - `/panel`: panel del apostador. Exige sesión.
 - `/admin`: administración. Exige rol `admin`, comprobado en el servidor con `requireAdmin`.
+
+## Billetera
+
+- Todo movimiento de dinero pasa por `src/modules/wallet/wallet.service.ts` (`credit` y `debit`). Ninguna otra parte del código toca los saldos.
+- Los montos se guardan en centavos, como enteros.
+- `ledger_entry` es un libro que solo se añade: un disparador de PostgreSQL impide editar o borrar. Una corrección es un movimiento nuevo de ajuste.
+- Cada movimiento lleva una referencia única (idempotencia): el mismo pago o apuesta no se aplica dos veces.
+- Saldo y movimiento se guardan en una misma transacción, con la billetera bloqueada, y el saldo nunca queda negativo.
+- `/api/wallet/test-movement` y la variable `ALLOW_TEST_MOVEMENTS` existen solo para desarrollo local. Deben quedar apagadas y sin usar en producción.
+- Pendiente: los depósitos reales dependerán de un procesador de pagos. Stripe restringe el juego de azar y habrá que confirmar cuál aceptará esta actividad antes de lanzar.

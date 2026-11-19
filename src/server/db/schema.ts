@@ -1,2 +1,3 @@
 // Aquí se reúnen las tablas de todos los módulos.
 export * from "../../modules/accounts/auth-schema";
+export * from "../../modules/wallet/wallet.schema";
