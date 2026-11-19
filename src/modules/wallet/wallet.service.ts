@@ -7,6 +7,7 @@ import {
   lockWallet,
   runInTransaction,
   setBalance,
+  type Tx,
 } from "./wallet.repository";
 
 export class InvalidAmountError extends Error {}
@@ -18,6 +19,7 @@ export const CREDIT_TYPES = [
   "bet_win",
   "bet_refund",
   "casino_win",
+  "casino_refund",
   "bonus",
   "adjustment_credit",
   "test_credit", // solo desarrollo
@@ -44,6 +46,8 @@ type MovementInput = {
   amount: number;
   reference: string;
   meta?: Record<string, unknown>;
+  // Si otro módulo ya abrió una transacción, el movimiento se une a ella
+  tx?: Tx;
 };
 
 async function applyMovement(input: MovementInput, sign: 1 | -1) {
@@ -56,7 +60,7 @@ async function applyMovement(input: MovementInput, sign: 1 | -1) {
     throw new InvalidMovementError("Todo movimiento necesita una referencia única");
   }
 
-  return runInTransaction(async (tx) => {
+  const work = async (tx: Tx) => {
     await ensureWallet(tx, userId);
     const w = await lockWallet(tx, userId);
 
@@ -80,7 +84,9 @@ async function applyMovement(input: MovementInput, sign: 1 | -1) {
       meta: meta ?? null,
     });
     return { entry, duplicated: false };
-  });
+  };
+
+  return input.tx ? work(input.tx) : runInTransaction(work);
 }
 
 export function credit(input: Omit<MovementInput, "type"> & { type: CreditType }) {

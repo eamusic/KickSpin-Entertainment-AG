@@ -126,3 +126,11 @@ Al llegar a 100.000 usuarios:
 - Saldo y movimiento se guardan en una misma transacción, con la billetera bloqueada, y el saldo nunca queda negativo.
 - `/api/wallet/test-movement` y la variable `ALLOW_TEST_MOVEMENTS` existen solo para desarrollo local. Deben quedar apagadas y sin usar en producción.
 - Pendiente: los depósitos reales dependerán de un procesador de pagos. Stripe restringe el juego de azar y habrá que confirmar cuál aceptará esta actividad antes de lanzar.
+
+## Casino
+
+- Código en `src/modules/casino`: `casino.service.ts` (reglas de apostar, pagar y revertir), `casino.repository.ts` (consultas) y `casino.schema.ts` (tabla `casino_round`).
+- Sigue el contrato de «billetera transparente» de los agregadores: el proveedor llama a `placeBet`, `settleRound` y `rollbackRound`, y las tres son idempotentes. El registro de la ronda y el cambio de saldo se guardan en una misma transacción, vía `credit` y `debit` de la billetera (con `tx`).
+- `mock-provider.ts` es un proveedor simulado solo para desarrollo (variable `ALLOW_MOCK_CASINO`). No existe en producción.
+- Un proveedor real entra escribiendo un adaptador nuevo que llame a esas tres funciones. Requiere licencia de operador y contrato con el agregador; está pendiente.
+- Estados de una ronda: `open`, `settled`, `rolled_back`.
