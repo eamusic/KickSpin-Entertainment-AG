@@ -22,7 +22,7 @@ export default async function DeportesPage() {
   }));
 
   return (
-    <main className="mx-auto max-w-2xl p-6">
+    <main className="mx-auto max-w-2xl p-6 pb-56">
       <h1 className="mb-1 text-2xl font-bold">Deportes</h1>
       <p className="mb-4 text-sm">Saldo: {formatMoney(wallet.balance, wallet.currency)}</p>
       {view.length === 0 ? (
