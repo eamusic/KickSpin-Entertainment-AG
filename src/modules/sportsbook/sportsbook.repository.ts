@@ -65,3 +65,10 @@ export async function listUpcoming(limit: number) {
     );
   return { events, odds };
 }
+
+export async function listByIds(ids: string[]) {
+  if (ids.length === 0) return { events: [], odds: [] };
+  const events = await db.select().from(sportsEvent).where(inArray(sportsEvent.id, ids));
+  const odds = await db.select().from(sportsOdds).where(inArray(sportsOdds.eventId, ids));
+  return { events, odds };
+}

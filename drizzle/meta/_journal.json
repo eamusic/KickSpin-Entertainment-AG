@@ -36,6 +36,13 @@
       "when": 1795102417474,
       "tag": "0004_sportsbook_odds",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1795123804768,
+      "tag": "0005_bets",
+      "breakpoints": true
     }
   ]
 }

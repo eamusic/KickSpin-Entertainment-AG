@@ -2,6 +2,7 @@ import { applyMargin, median, toMilli } from "./odds-math";
 import { fetchH2hOdds, type ProviderEvent } from "./odds-provider";
 import {
   getLastOddsUpdate,
+  listByIds,
   listUpcoming,
   runInTransaction,
   upsertEvent,
@@ -86,5 +87,25 @@ export async function listUpcomingWithOdds(limit = 30) {
       name === e.homeTeam ? 0 : name === "Draw" ? 1 : 2;
     const outcomes = offered(rows).sort((a, b) => order(a.outcome) - order(b.outcome));
     return { ...e, outcomes };
+  });
+}
+
+// Cuotas que la casa ofrece ahora mismo, en milésimas, para fijarlas en un boleto
+export async function getOfferedForEvents(ids: string[]) {
+  const { events, odds } = await listByIds(ids);
+  return events.map((e) => {
+    const rows = odds.filter((o) => o.eventId === e.id && o.market === MARKET);
+    return {
+      id: e.id,
+      status: e.status,
+      commenceTime: e.commenceTime,
+      oddsUpdatedAt: e.oddsUpdatedAt,
+      homeTeam: e.homeTeam,
+      awayTeam: e.awayTeam,
+      outcomes: offered(rows).map((o) => ({
+        outcome: o.outcome,
+        oddsMilli: Math.round(o.odds * 1000),
+      })),
+    };
   });
 }
