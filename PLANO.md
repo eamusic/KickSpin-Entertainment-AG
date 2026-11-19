@@ -134,3 +134,11 @@ Al llegar a 100.000 usuarios:
 - `mock-provider.ts` es un proveedor simulado solo para desarrollo (variable `ALLOW_MOCK_CASINO`). No existe en producción.
 - Un proveedor real entra escribiendo un adaptador nuevo que llame a esas tres funciones. Requiere licencia de operador y contrato con el agregador; está pendiente.
 - Estados de una ronda: `open`, `settled`, `rolled_back`.
+
+## Apuestas deportivas
+
+- Código en `src/modules/sportsbook`. Solo `odds-provider.ts` llama a The Odds API, siempre desde el servidor; la clave (`ODDS_API_KEY`) vive en variables de entorno y nunca se registra.
+- Costo de referencia del proveedor de cuotas: 0 USD en desarrollo (plan gratuito, 500 créditos al mes, solo para pruebas); 30 a 59 USD al mes para uso real ligero. Hay que revisar sus términos antes de lanzar.
+- Las cuotas se guardan en PostgreSQL (`sports_event`, `sports_odds`, en milésimas, como enteros). Los usuarios leen de nuestra base, no del proveedor. Se refresca como máximo cada `ODDS_REFRESH_MINUTES` minutos, o por orden del administrador.
+- La cuota de la casa se calcula quitando el margen del proveedor y aplicando `ODDS_MARGIN_PERCENT`, redondeada hacia abajo.
+- Cuando llegue Inngest, la actualización periódica pasa a una tarea programada.

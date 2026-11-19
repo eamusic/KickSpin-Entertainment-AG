@@ -17,3 +17,9 @@ export async function requireAdmin() {
   if (session.user.role !== "admin") redirect("/panel");
   return session;
 }
+
+// Para rutas de API: devuelve la sesión solo si es administrador
+export async function getAdminSession() {
+  const session = await getSession();
+  return session?.user.role === "admin" ? session : null;
+}

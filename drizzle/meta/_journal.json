@@ -29,6 +29,13 @@
       "when": 1795100671009,
       "tag": "0003_casino_round",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1795102417474,
+      "tag": "0004_sportsbook_odds",
+      "breakpoints": true
     }
   ]
 }
