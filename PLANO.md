@@ -153,3 +153,7 @@ Al llegar a 100.000 usuarios:
 - Mercados: hoy solo `h2h` (ganador del partido). Los mercados adicionales (córners, penaltis, tiempos) irán por el mismo esquema (`market` + `outcome`), pero su liquidación puede ser manual si el proveedor no da estadísticas.
 - Pendiente: liquidación de boletos (marcador final, pago en la billetera, anulaciones).
 - Comandos del día a día: ver COMANDOS.md
+
+## Estilos
+
+- Tailwind CSS v3, fijado a propósito. La v4 depende de binarios compilados (lightningcss, oxide) que no corren en el equipo de desarrollo actual (CPU sin SSE4). No actualizar a la v4 sin comprobarlo antes.
