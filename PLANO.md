@@ -104,3 +104,15 @@ Al llegar a 100.000 usuarios:
 - `src/modules/<tema>`: reglas del negocio de cada tema (cuentas, billetera, apuestas, casino, sistema). Cada módulo tiene su servicio (reglas) y su repositorio (consultas a PostgreSQL).
 - `src/server/db`: conexión a PostgreSQL (Drizzle con `pg`) y reunión de las tablas de todos los módulos.
 - `drizzle/`: migraciones generadas.
+
+## Roles
+
+- `user`: apostador (rol por defecto al registrarse).
+- `admin`: administrador. Se asigna solo desde la base de datos o desde el panel de administración, nunca desde el registro público.
+- Las cuentas viven en `src/modules/accounts` (Better Auth con el adaptador de Drizzle).
+
+## Pantallas actuales
+
+- `/registro` y `/login`: cuentas (Better Auth). El registro pide confirmar que se es mayor de 18 años; la verificación real de edad e identidad (KYC) está pendiente.
+- `/panel`: panel del apostador. Exige sesión.
+- `/admin`: administración. Exige rol `admin`, comprobado en el servidor con `requireAdmin`.
