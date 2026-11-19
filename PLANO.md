@@ -1,0 +1,106 @@
+# El plano de tu app
+
+Este archivo describe la arquitectura del proyecto: qué piezas tiene, cómo se hablan, dónde corre y dónde va cada cosa nueva. Léelo antes de agregar código o servicios. Si una decisión cambia, actualiza este archivo en el mismo cambio.
+
+## Qué estamos construyendo
+
+- ¿Qué tipo de producto vas a construir? App web de apuestas deportivas y casino con cuentas de usuario (SaaS) similar a 365bet.
+- ¿Cuántas personas esperas que usen tu app el primer año? Entre 1.000 y 10.000
+- ¿Qué vas a guardar? Datos conectados entre sí: usuarios, pedidos, pagos
+- ¿Necesitas tiempo real (que todo se actualice al instante)? Sí
+- ¿Cuántas personas van a desarrollarlo? Solo yo
+- ¿Cuánto puedes gastar al mes en servidores y servicios? Bajo: lo mínimo posible
+- ¿Con qué servicios se va a conectar tu app? Pagos (cobrar con tarjeta u otros medios), Correos automáticos (bienvenida, recibos, avisos) y Modelos de IA (chat, textos, análisis)
+- ¿Quieres administrar tu propio servidor? No, prefiero que lo gestionen por mí
+
+## Las piezas
+
+| Pieza | Qué hace en la app | Costo de referencia al mes |
+| --- | --- | --- |
+| Next.js | Interfaz | 0 (sin cuota mensual) |
+| PostgreSQL | Datos | 0 (sin cuota mensual) |
+| Railway | Servidor y datos | 20 a 60 USD |
+| Hostinger Dominios | Dominio | 1 a 2 USD |
+| Stripe | Pagos | 0 (sin cuota mensual) |
+| Resend | Correos | 0 a 20 USD |
+| Claude API | IA | 10 a 100 USD |
+| Better Auth | Cuentas | 0 (sin cuota mensual) |
+| PostHog | Analítica | 0 (sin cuota mensual) |
+| Sentry | Errores | 0 a 26 USD |
+| Inngest | Tareas | 0 a 99 USD |
+
+## Cómo se hablan
+
+- Next.js → Railway: se publica en.
+- Next.js → PostgreSQL: pide datos.
+- PostgreSQL → Railway: vive en.
+- Hostinger Dominios → Railway: apunta a.
+- Next.js → Stripe: cobra.
+- Next.js → Resend: envía correos.
+- Next.js → Claude API: pide respuestas.
+- Next.js → Better Auth: valida sesión.
+- Next.js → PostHog: mide uso.
+- Next.js → Sentry: avisa errores.
+- Next.js → Inngest: programa tareas.
+
+## Dónde corre
+
+- La app: Railway. Servidor siempre encendido para mantener conexiones en tiempo real (WebSockets).
+- Los datos: Railway. Aloja la base de datos y los workers (procesos en segundo plano) en el mismo proyecto que la app.
+- El dominio: Hostinger Dominios. Registra tu dominio (por ejemplo tuapp.com) y apúntalo al lugar donde vive tu app.
+
+Qué guarda cada una:
+- PostgreSQL: Datos conectados entre sí y operaciones seguras (si algo falla, nada queda a medias).
+
+Arquitectura del código: Monolito modular por capas. Una sola aplicación que se publica de una vez, con módulos por tema del negocio y capas separadas para la entrada de datos, las reglas y la base de datos.
+
+## Presupuesto aproximado
+
+Presupuesto de referencia para un proyecto así: entre 31 y 307 USD al mes, según tus respuestas (estimación, precios verificados el 2026-10-22). Para empezar: cerca de 31 USD al mes. Con más uso: hasta 307 USD.
+
+No es un cobro: lo pagas directo a cada servicio cuando tu app esté publicada, nadie te lo cobra aquí y la herramienta que generó este plano es gratis.
+
+3 de estas 12 piezas tienen plan gratis para empezar: Resend, Sentry y Inngest.
+
+Sin precio confirmado en su página oficial: Hostinger Dominios.
+
+- Aviso: Tu presupuesto es bajo, pero el costo estimado llega a 307 USD al mes: revisa qué piezas puedes recortar o acotar antes de lanzar.
+
+## Dónde va lo nuevo
+
+- Una pantalla o un componente nuevo va en Next.js, junto a las pantallas de su mismo tema.
+- La lógica de negocio nueva va en el módulo de su tema (Monolito modular por capas), nunca dentro de una pantalla ni de una ruta.
+- Un dato nuevo es una tabla o una columna nueva en PostgreSQL, con su migración.
+- Todo lo de cuentas, sesiones y permisos pasa por Better Auth: no armes un inicio de sesión paralelo.
+- Los cobros salen solo por Stripe; tu app nunca guarda datos de tarjeta.
+- Todo correo sale desde un solo módulo, con Resend: no envíes correos desde varios lugares.
+- Las llamadas a la IA viven en un solo módulo, con tiempo máximo de espera; las que tardan pasan a tareas en segundo plano.
+- Una tarea que tarda, se repite o debe reintentarse va a Inngest, no dentro de la petición de una persona.
+- Un evento de uso nuevo se mide con PostHog, con un nombre del tipo objeto_accion.
+- Un error inesperado se reporta a Sentry: no lo silencies con un catch vacío.
+- Las claves y contraseñas van en variables de entorno, nunca en el código ni en este archivo.
+- Antes de sumar una herramienta o un servicio, revisa si una pieza de este plano ya lo hace. Si no, agrégalo aquí en el mismo cambio, con su costo.
+
+## Cuando crezca
+
+Hoy:
+- Construye un monolito modular: módulos por tema del negocio y una sola aplicación que se publica de una vez.
+- Mantén tus servidores siempre encendidos en Railway y vigila cuántas conexiones abiertas aguantan: el tiempo real las necesita todo el rato.
+- Mide desde el primer día: errores, tiempos de respuesta y uso de la base de datos.
+- Pasa las llamadas a IA a una cola con workers (procesos en segundo plano).
+
+Al llegar a 10.000 usuarios:
+- Cuando midas que la base de datos es el cuello de botella, añade Redis como caché (memoria rápida) de lo que más se consulta.
+- Revisa los índices (atajos de búsqueda) de las consultas más lentas antes de pagar por más servidor.
+
+Al llegar a 100.000 usuarios:
+- Añade réplicas de lectura (copias de la base de datos) para repartir las consultas.
+- Separa en servicios solo los módulos con otra carga u otro ritmo de publicación.
+- Prueba un balanceador y varias copias del servidor antes de dar el salto a orquestadores.
+
+## Estructura de carpetas
+
+- `src/app`: pantallas y rutas. Solo reciben datos y llaman a un módulo.
+- `src/modules/<tema>`: reglas del negocio de cada tema (cuentas, billetera, apuestas, casino, sistema). Cada módulo tiene su servicio (reglas) y su repositorio (consultas a PostgreSQL).
+- `src/server/db`: conexión a PostgreSQL (Drizzle con `pg`) y reunión de las tablas de todos los módulos.
+- `drizzle/`: migraciones generadas.
