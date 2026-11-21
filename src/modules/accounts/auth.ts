@@ -13,6 +13,10 @@ export const auth = betterAuth({
     minPasswordLength: 10,
   },
   telemetry: { enabled: false },
+  trustedOrigins: (process.env.TRUSTED_ORIGINS ?? "")
+    .split(",")
+    .map((s) => s.trim())
+    .filter(Boolean),
   // nextCookies debe ir siempre el último
   plugins: [admin(), nextCookies()],
 });

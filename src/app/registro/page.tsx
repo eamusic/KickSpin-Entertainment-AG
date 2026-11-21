@@ -39,8 +39,8 @@ export default function RegistroPage() {
         <label className="flex items-center gap-2 text-sm">
           <input type="checkbox" required /> Confirmo que soy mayor de 18 años
         </label>
-        {error && <p className="text-sm text-red-600">{error}</p>}
-        <button disabled={cargando} className="rounded bg-black p-2 text-white disabled:opacity-50">
+        {error && <p className="text-sm text-red-400">{error}</p>}
+        <button disabled={cargando} className="rounded bg-esmeralda p-2 text-noche font-semibold disabled:opacity-50">
           {cargando ? "Creando..." : "Registrarme"}
         </button>
       </form>

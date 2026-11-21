@@ -43,6 +43,13 @@
       "when": 1795123804768,
       "tag": "0005_bets",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1795221608182,
+      "tag": "0006_liquidacion",
+      "breakpoints": true
     }
   ]
 }

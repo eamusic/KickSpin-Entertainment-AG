@@ -22,6 +22,8 @@ export const sportsEvent = pgTable(
     commenceTime: timestamp("commence_time", { withTimezone: true }).notNull(),
     status: text("status").notNull().default("upcoming"),
     oddsUpdatedAt: timestamp("odds_updated_at", { withTimezone: true }),
+    resultOutcome: text("result_outcome"),
+    finishedAt: timestamp("finished_at", { withTimezone: true }),
     createdAt: timestamp("created_at", { withTimezone: true })
       .notNull()
       .defaultNow(),

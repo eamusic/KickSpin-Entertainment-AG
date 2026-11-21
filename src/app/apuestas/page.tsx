@@ -18,11 +18,11 @@ export default async function ApuestasPage() {
     <main className="mx-auto max-w-2xl p-6">
       <h1 className="mb-4 text-2xl font-bold">Mis apuestas</h1>
       {tickets.length === 0 ? (
-        <p className="text-sm text-gray-600">Aún no has apostado.</p>
+        <p className="text-sm text-slate-400">Aún no has apostado.</p>
       ) : (
         <ul className="flex flex-col gap-3">
           {tickets.map((t) => (
-            <li key={t.id} className="rounded border p-3 text-sm">
+            <li key={t.id} className="rounded-xl border bg-pizarra p-3 text-sm">
               <p className="font-semibold">
                 {t.type === "single" ? "Simple" : `Combinada de ${t.legs.length}`} · {ESTADO[t.status]}
               </p>
@@ -38,7 +38,7 @@ export default async function ApuestasPage() {
                 Apuesta {formatMoney(t.stake)} · Cuota {(t.totalOddsMilli / 1000).toFixed(2)} · Pago posible{" "}
                 {formatMoney(t.potentialPayout)}
               </p>
-              <p className="text-xs text-gray-600">{t.createdAt.toLocaleString("es-CO")}</p>
+              <p className="text-xs text-slate-400">{t.createdAt.toLocaleString("es-CO")}</p>
             </li>
           ))}
         </ul>

@@ -157,3 +157,19 @@ Al llegar a 100.000 usuarios:
 ## Estilos
 
 - Tailwind CSS v3, fijado a propósito. La v4 depende de binarios compilados (lightningcss, oxide) que no corren en el equipo de desarrollo actual (CPU sin SSE4). No actualizar a la v4 sin comprobarlo antes.
+
+## Marca
+
+- Identidad definida en `Manual_Branding_KickSpin.md`. Colores en `tailwind.config.ts` (`noche`, `pizarra`, `esmeralda`, `ambar`); modo oscuro por defecto.
+- Tipografías: Montserrat (titulares), Inter (interfaz), JetBrains Mono (cifras y cuotas).
+- Logotipos, favicon, iconos y `manifest.json` en `public/`. El favicon vive en `src/app/favicon.ico`.
+- Todas las páginas llevan el aviso «+18 | Juega con responsabilidad» en el pie (`src/components/Footer.tsx`).
+
+## Liquidación
+
+- Código en `src/modules/bets/settlement.*`. Liquidar un partido (`settleEvent`) actualiza el partido, sus selecciones, los boletos afectados y paga en la billetera, todo en una transacción. Es idempotente: un partido ya liquidado no se vuelve a pagar.
+- Una combinada pierde en cuanto falla una selección. Una selección anulada cuenta como cuota 1,00. Si todas se anulan, se devuelve la apuesta.
+- Automática: marcadores de The Odds API (consume créditos). Manual: `/admin/liquidacion`. Ambas dejan registro en `admin_audit`.
+- Una liquidación no se deshace; los errores se corrigen con un movimiento de ajuste en la billetera.
+- Límite conocido: en copas con prórroga el marcador del proveedor puede no coincidir con el mercado de 90 minutos; revisar a mano.
+- Pendiente: hacer `admin_audit` inmutable (como `ledger_entry`) y liquidar mercados adicionales.

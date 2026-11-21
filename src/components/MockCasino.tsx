@@ -27,7 +27,7 @@ export function MockCasino() {
   }
 
   return (
-    <div className="rounded border p-4">
+    <div className="rounded-xl border bg-pizarra p-4">
       <p className="mb-2 font-medium">Moneda de la suerte (demo, sin dinero real)</p>
       <div className="flex gap-2">
         <button disabled={cargando} className="rounded border px-3 py-1 disabled:opacity-50" onClick={() => jugar(100_000)}>

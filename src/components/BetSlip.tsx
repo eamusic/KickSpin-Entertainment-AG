@@ -1,4 +1,5 @@
 "use client";
+import { newRequestId } from "@/lib/request-id";
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
@@ -19,7 +20,7 @@ export function BetSlip({ events }: { events: EventView[] }) {
   const router = useRouter();
   const [selected, setSelected] = useState<Record<string, string>>({});
   const [stakePesos, setStakePesos] = useState("5000");
-  const [requestId, setRequestId] = useState(() => crypto.randomUUID());
+  const [requestId, setRequestId] = useState(() => newRequestId());
   const [mensaje, setMensaje] = useState<string | null>(null);
   const [enviando, setEnviando] = useState(false);
 
@@ -64,7 +65,7 @@ export function BetSlip({ events }: { events: EventView[] }) {
       return;
     }
     setSelected({});
-    setRequestId(crypto.randomUUID());
+    setRequestId(newRequestId());
     setMensaje("Apuesta registrada. Puedes verla en «Mis apuestas».");
     router.refresh();
   }
@@ -73,8 +74,8 @@ export function BetSlip({ events }: { events: EventView[] }) {
     <div className="flex flex-col gap-4">
       <ul className="flex flex-col gap-3">
         {events.map((e) => (
-          <li key={e.id} className="rounded border p-3">
-            <p className="text-xs text-gray-600">
+          <li key={e.id} className="rounded-xl border bg-pizarra p-3">
+            <p className="text-xs text-slate-400">
               {e.leagueTitle} · {new Date(e.commenceTime).toLocaleString("es-CO")}
             </p>
             <p className="mb-2 font-medium">{e.homeTeam} vs {e.awayTeam}</p>
@@ -85,10 +86,10 @@ export function BetSlip({ events }: { events: EventView[] }) {
                   onClick={() => toggle(e.id, o.outcome)}
                   className={
                     "rounded border px-2 py-1 " +
-                    (selected[e.id] === o.outcome ? "bg-black text-white" : "")
+                    (selected[e.id] === o.outcome ? "bg-esmeralda text-noche font-semibold" : "")
                   }
                 >
-                  {label(o.outcome)}: <strong>{o.odds.toFixed(2)}</strong>
+                  {label(o.outcome)}: <strong className={"font-mono tabular-nums " + (selected[e.id] === o.outcome ? "" : "text-ambar")}>{o.odds.toFixed(2)}</strong>
                 </button>
               ))}
             </div>
@@ -97,7 +98,7 @@ export function BetSlip({ events }: { events: EventView[] }) {
       </ul>
 
       {picks.length > 0 && (
-        <div className="sticky bottom-2 rounded border bg-white p-3 text-sm shadow">
+        <div className="sticky bottom-2 rounded border bg-pizarra p-3 text-sm shadow">
           <p className="mb-1 font-semibold">
             {picks.length === 1 ? "Apuesta simple" : `Combinada de ${picks.length}`}
           </p>
@@ -122,7 +123,7 @@ export function BetSlip({ events }: { events: EventView[] }) {
           <button
             disabled={enviando}
             onClick={apostar}
-            className="rounded bg-black px-3 py-1 text-white disabled:opacity-50"
+            className="rounded bg-esmeralda px-3 py-1 text-noche font-semibold disabled:opacity-50"
           >
             {enviando ? "Enviando..." : "Apostar"}
           </button>

@@ -16,7 +16,7 @@ export default async function CasinoPage() {
       {mockCasinoEnabled() ? (
         <MockCasino />
       ) : (
-        <p className="text-sm text-gray-600">Casino no disponible.</p>
+        <p className="text-sm text-slate-400">Casino no disponible.</p>
       )}
       <p className="mt-6"><Link href="/panel" className="underline">Volver al panel</Link></p>
     </main>

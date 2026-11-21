@@ -34,8 +34,8 @@ export default function LoginPage() {
       <form onSubmit={onSubmit} className="flex flex-col gap-3">
         <input name="correo" type="email" placeholder="Correo" required className="rounded border p-2" />
         <input name="clave" type="password" placeholder="Clave" required className="rounded border p-2" />
-        {error && <p className="text-sm text-red-600">{error}</p>}
-        <button disabled={cargando} className="rounded bg-black p-2 text-white disabled:opacity-50">
+        {error && <p className="text-sm text-red-400">{error}</p>}
+        <button disabled={cargando} className="rounded bg-esmeralda p-2 text-noche font-semibold disabled:opacity-50">
           {cargando ? "Entrando..." : "Entrar"}
         </button>
       </form>

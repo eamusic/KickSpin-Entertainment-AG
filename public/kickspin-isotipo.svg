@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="spinGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+    <linearGradient id="kGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#cbd5e1"/>
+    </linearGradient>
+  </defs>
+  <!-- Fondo circular / contenedor oscuro -->
+  <rect width="512" height="512" rx="112" fill="#020617"/>
+  <rect x="16" y="16" width="480" height="480" rx="98" fill="none" stroke="#1e293b" stroke-width="4"/>
+  
+  <!-- Anillo dinámico de Spin (Ruleta / Trayectoria) -->
+  <circle cx="256" cy="256" r="175" fill="none" stroke="url(#spinGrad)" stroke-width="24" stroke-dasharray="780 180" stroke-linecap="round"/>
+  <circle cx="256" cy="256" r="142" fill="none" stroke="#10b981" stroke-width="6" stroke-opacity="0.35" stroke-dasharray="40 25"/>
+  
+  <!-- Punta de flecha dinámica del Spin -->
+  <polygon points="392,135 432,165 385,185" fill="#f59e0b"/>
+  
+  <!-- Monograma 'K' geométrico central -->
+  <path d="M185 155 H225 V240 L305 155 H355 L265 250 L360 357 H308 L225 262 V357 H185 Z" fill="url(#kGrad)"/>
+  
+  <!-- Acento de pulso / balón en el vértice de la K -->
+  <circle cx="265" cy="250" r="14" fill="#10b981"/>
+</svg>

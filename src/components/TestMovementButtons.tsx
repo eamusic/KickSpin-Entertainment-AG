@@ -36,7 +36,7 @@ export function TestMovementButtons() {
           − monto excesivo
         </button>
       </div>
-      {mensaje && <p className="mt-2 text-red-600">{mensaje}</p>}
+      {mensaje && <p className="mt-2 text-red-400">{mensaje}</p>}
     </div>
   );
 }

@@ -2,13 +2,28 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-noche font-sans text-slate-100 antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display text-white;
+  }
+  input:not([type="checkbox"]) {
+    @apply bg-noche text-white placeholder:text-slate-500 focus:border-esmeralda focus:outline-none;
+  }
+  a.underline {
+    @apply text-esmeralda hover:text-emerald-300;
+  }
+  th {
+    @apply font-medium text-slate-400;
+  }
+  button:not(:disabled) {
+    @apply cursor-pointer;
+  }
 }

@@ -17,8 +17,8 @@ export default async function PanelPage() {
       <h1 className="mb-2 text-2xl font-bold">Panel del apostador</h1>
       <p className="mb-4">Hola, {user.name} ({user.email})</p>
 
-      <section className="mb-4 rounded border p-4">
-        <p className="text-sm text-gray-600">Saldo</p>
+      <section className="mb-4 rounded-xl border bg-pizarra p-4">
+        <p className="text-sm text-slate-400">Saldo</p>
         <p className="text-3xl font-bold">{formatMoney(wallet.balance, wallet.currency)}</p>
       </section>
 
@@ -26,7 +26,7 @@ export default async function PanelPage() {
 
       <h2 className="mb-2 mt-4 font-semibold">Últimos movimientos</h2>
       {wallet.entries.length === 0 ? (
-        <p className="text-sm text-gray-600">Aún no hay movimientos.</p>
+        <p className="text-sm text-slate-400">Aún no hay movimientos.</p>
       ) : (
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">

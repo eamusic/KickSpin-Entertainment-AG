@@ -26,7 +26,7 @@ export default async function DeportesPage() {
       <h1 className="mb-1 text-2xl font-bold">Deportes</h1>
       <p className="mb-4 text-sm">Saldo: {formatMoney(wallet.balance, wallet.currency)}</p>
       {view.length === 0 ? (
-        <p className="text-sm text-gray-600">Aún no hay partidos con cuotas.</p>
+        <p className="text-sm text-slate-400">Aún no hay partidos con cuotas.</p>
       ) : (
         <BetSlip events={view} />
       )}

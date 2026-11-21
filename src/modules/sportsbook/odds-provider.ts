@@ -61,3 +61,20 @@ export async function fetchH2hOdds(sportKey: string) {
     creditsLastCall: res.headers.get("x-requests-last"),
   };
 }
+
+export type ProviderScore = {
+  id: string;
+  completed: boolean;
+  home_team: string;
+  away_team: string;
+  scores: { name: string; score: string }[] | null;
+};
+
+// Marcadores recientes de una liga. Consume créditos: revisa el contador.
+export async function fetchScores(sportKey: string): Promise<ProviderScore[]> {
+  const res = await call(`/sports/${encodeURIComponent(sportKey)}/scores`, {
+    daysFrom: "3",
+    dateFormat: "iso",
+  });
+  return res.json();
+}
