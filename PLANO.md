@@ -173,3 +173,13 @@ Al llegar a 100.000 usuarios:
 - Una liquidación no se deshace; los errores se corrigen con un movimiento de ajuste en la billetera.
 - Límite conocido: en copas con prórroga el marcador del proveedor puede no coincidir con el mercado de 90 minutos; revisar a mano.
 - Pendiente: hacer `admin_audit` inmutable (como `ledger_entry`) y liquidar mercados adicionales.
+
+## Apuestas (boletos)
+
+- Código en `src/modules/bets`. Un boleto (`bet_ticket`) tiene una o varias selecciones (`bet_leg`): simple si es una, combinada si son varias. Las cuotas se multiplican.
+- La cuota la calcula siempre el servidor desde `sportsbook.service` y se fija en el boleto; el navegador nunca la envía.
+- No se aceptan dos selecciones del mismo partido en un boleto, ni partidos ya empezados, ni cuotas con más de `ODDS_MAX_AGE_HOURS` horas.
+- Boleto, selecciones y descuento de saldo (`bet_stake`) se guardan en una sola transacción. Cada envío lleva un `requestId` único para no cobrar dos veces.
+- Límites iniciales: apuesta de $1.000 a $100.000, hasta 10 selecciones y cuota total máxima de 1000. Pendiente: límites por usuario y autoexclusión.
+- Mercados: hoy solo `h2h` (ganador del partido). Los mercados adicionales (córners, penaltis, tiempos) irán por el mismo esquema (`market` + `outcome`), pero su liquidación puede ser manual si el proveedor no da estadísticas.
+- Pendiente: liquidación de boletos (marcador final, pago en la billetera, anulaciones).

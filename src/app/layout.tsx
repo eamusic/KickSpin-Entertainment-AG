@@ -24,7 +24,7 @@ export const viewport: Viewport = { themeColor: "#0f172a" };
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="es" className={`${inter.variable} ${montserrat.variable} ${mono.variable}`}>
-      <body className="flex min-h-screen flex-col">
+      <body className="flex min-h-screen flex-col bg-noche text-slate-100">
         <Header />
         <div className="flex-1">{children}</div>
         <Footer />
