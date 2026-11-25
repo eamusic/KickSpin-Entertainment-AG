@@ -26,11 +26,11 @@ export function TestMovementButtons() {
     <div className="my-4 rounded border border-dashed p-3 text-sm">
       <p className="mb-2 font-medium">Dinero de prueba (solo desarrollo)</p>
       <div className="flex flex-wrap gap-2">
-        <button className="rounded border px-3 py-1" onClick={() => mover("credit", 5_000_000)}>
-          + $50.000
+        <button className="rounded border px-3 py-1" onClick={() => mover("credit", 50_000)}>
+          + €500
         </button>
-        <button className="rounded border px-3 py-1" onClick={() => mover("debit", 1_000_000)}>
-          − $10.000
+        <button className="rounded border px-3 py-1" onClick={() => mover("debit", 1_000)}>
+          − €10
         </button>
         <button className="rounded border px-3 py-1" onClick={() => mover("debit", 999_999_900)}>
           − monto excesivo

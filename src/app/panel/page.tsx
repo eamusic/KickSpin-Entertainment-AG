@@ -1,3 +1,4 @@
+import { ResendVerification } from "@/components/ResendVerification";
 import Link from "next/link";
 import { requireUser } from "@/modules/accounts/session";
 import {
@@ -16,6 +17,12 @@ export default async function PanelPage() {
     <main className="mx-auto max-w-2xl p-6">
       <h1 className="mb-2 text-2xl font-bold">Panel del apostador</h1>
       <p className="mb-4">Hola, {user.name} ({user.email})</p>
+      {!user.emailVerified && (
+        <p className="mb-4 rounded-xl border border-ambar p-3 text-sm text-ambar">
+          Tu correo aún no está verificado. Revisa tu bandeja de entrada.
+          <ResendVerification email={user.email} />
+        </p>
+      )}
 
       <section className="mb-4 rounded-xl border bg-pizarra p-4">
         <p className="text-sm text-slate-400">Saldo</p>

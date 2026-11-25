@@ -19,6 +19,7 @@ export default function RegistroPage() {
       name: String(datos.get("nombre")),
       email: String(datos.get("correo")),
       password: String(datos.get("clave")),
+      callbackURL: "/panel",
     });
     setCargando(false);
     if (error) {
