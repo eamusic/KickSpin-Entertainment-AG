@@ -183,3 +183,20 @@ Al llegar a 100.000 usuarios:
 - Límites iniciales: apuesta de $1.000 a $100.000, hasta 10 selecciones y cuota total máxima de 1000. Pendiente: límites por usuario y autoexclusión.
 - Mercados: hoy solo `h2h` (ganador del partido). Los mercados adicionales (córners, penaltis, tiempos) irán por el mismo esquema (`market` + `outcome`), pero su liquidación puede ser manual si el proveedor no da estadísticas.
 - Pendiente: liquidación de boletos (marcador final, pago en la billetera, anulaciones).
+
+## Juego responsable
+
+- Código en `src/modules/responsible`. `assertCanWager` se ejecuta dentro de la transacción de cada apuesta (deportes y casino), con la billetera bloqueada, justo antes de descontar el saldo. Todo juego nuevo que descuente saldo debe llamarla.
+- Límite diario de apuestas en euros sobre las últimas 24 h. Bajarlo se aplica al instante; subirlo espera `LIMIT_COOLING_HOURS` (24 por defecto). Sin límite propio rige `DAILY_STAKE_LIMIT_MAX` (centavos de euro; 500000 = €5.000). Las devoluciones no reducen lo ya contado como apostado.
+- Autoexclusión de 24 h, 7, 30 o 180 días, o permanente. No se puede acortar ni cancelar desde la aplicación.
+- Cada cambio queda en `admin_audit`.
+- Pendiente: límites de depósito y de pérdida, avisos de tiempo de sesión, cerrar sesiones al autoexcluirse, enlaces a ayuda profesional local, y que la autoexclusión sea irreversible también en la base de datos. Verificación de identidad (KYC) antes de cualquier dinero real.
+
+## Correo
+
+- Todo correo sale desde `src/modules/mail` (`sendMail` y `queueMail`); ningún otro módulo envía correos. Las plantillas llevan la marca y el aviso «+18 | Juega con responsabilidad» (`templates.ts`).
+- Proveedor según `MAIL_PROVIDER`: `log` (escribe en la terminal), `smtp` (Gmail con contraseña de aplicación, solo desarrollo) y `resend` (producción, pendiente de conectar y de dominio verificado). En producción el módulo se niega a enviar por cualquier otro.
+- Better Auth usa el módulo para la verificación de correo (`sendOnSignUp`) y para restablecer la contraseña. `REQUIRE_EMAIL_VERIFICATION=true` bloquea el inicio de sesión sin correo verificado (apagado hasta probar el envío).
+- Pantallas: `/olvide-clave` y `/restablecer-clave`.
+- Las credenciales SMTP viven solo en `.env`. Usar una cuenta de Gmail dedicada, no personal.
+- Pendiente: conectar Resend, y reportar los fallos de envío a Sentry.

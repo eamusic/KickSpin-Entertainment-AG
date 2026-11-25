@@ -3,6 +3,8 @@ import { Inter, JetBrains_Mono, Montserrat } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { DemoBanner } from "@/components/DemoBanner";
+import { isDemo } from "@/modules/demo/demo";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 const montserrat = Montserrat({
@@ -25,6 +27,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="es" className={`${inter.variable} ${montserrat.variable} ${mono.variable}`}>
       <body className="flex min-h-screen flex-col bg-noche text-slate-100">
+        {isDemo() && <DemoBanner />}
         <Header />
         <div className="flex-1">{children}</div>
         <Footer />

@@ -12,22 +12,25 @@ import {
 } from "drizzle-orm/pg-core";
 import { user } from "../accounts/auth-schema";
 
-// Montos en centavos (enteros). Nunca decimales.
+// Montos en centavos (enteros). Nunca decimales. Una billetera por usuario y moneda.
 export const wallet = pgTable(
   "wallet",
   {
     id: uuid("id").primaryKey().defaultRandom(),
     userId: text("user_id")
       .notNull()
-      .unique()
       .references(() => user.id, { onDelete: "restrict" }),
-    currency: text("currency").notNull().default("COP"),
+    currency: text("currency").notNull().default("EUR"),
     balance: bigint("balance", { mode: "number" }).notNull().default(0),
     createdAt: timestamp("created_at", { withTimezone: true })
       .notNull()
       .defaultNow(),
   },
-  (t) => [check("wallet_balance_no_negativo", sql`${t.balance} >= 0`)],
+  (t) => [
+    uniqueIndex("wallet_user_currency_uq").on(t.userId, t.currency),
+    check("wallet_balance_no_negativo", sql`${t.balance} >= 0`),
+    check("wallet_moneda_valida", sql`${t.currency} in ('EUR','CHF','USD')`),
+  ],
 );
 
 // Libro de movimientos: solo se añade, nunca se edita ni se borra.

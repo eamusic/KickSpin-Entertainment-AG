@@ -1,3 +1,4 @@
+import { ResponsibleGamingError } from "@/modules/responsible/responsible.service";
 import { NextResponse } from "next/server";
 import { getSession } from "@/modules/accounts/session";
 import {
@@ -34,7 +35,7 @@ export async function POST(req: Request) {
     const wallet = await getWalletSummary(session.user.id, 5);
     return NextResponse.json({ round, balance: wallet.balance });
   } catch (error) {
-    if (error instanceof InvalidAmountError || error instanceof InsufficientFundsError) {
+    if (error instanceof InvalidAmountError || error instanceof InsufficientFundsError || error instanceof ResponsibleGamingError) {
       return NextResponse.json({ error: error.message }, { status: 400 });
     }
     throw error; // Un error inesperado no se silencia
