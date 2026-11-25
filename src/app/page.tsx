@@ -89,7 +89,7 @@ export default async function Home({
         </nav>
       )}
 
-      <div className="grid gap-4 lg:grid-cols-[210px_1fr]">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-[210px_1fr]">
         <aside className="hidden lg:block">
           <div className="sticky top-24 rounded-xl border bg-pizarra p-3 text-sm">
             <p className="mb-2 text-xs font-bold tracking-widest text-slate-400">LIGAS</p>

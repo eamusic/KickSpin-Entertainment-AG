@@ -27,3 +27,9 @@
     @apply cursor-pointer;
   }
 }
+
+/* Red de seguridad: ningún elemento desborda la página en horizontal.
+   Con clip (no hidden) la cabecera fija sigue funcionando. */
+body {
+  overflow-x: clip;
+}
