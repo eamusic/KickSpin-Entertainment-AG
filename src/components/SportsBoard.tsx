@@ -108,7 +108,7 @@ export function SportsBoard({
   }
 
   return (
-    <div className="grid gap-4 lg:grid-cols-[1fr_320px]">
+    <div className="grid grid-cols-1 gap-4 lg:grid-cols-[1fr_320px]">
       <div className="flex flex-col gap-4">
         {[...groups.entries()].map(([league, list]) => (
           <section key={league} className="overflow-hidden rounded-xl border bg-pizarra">
