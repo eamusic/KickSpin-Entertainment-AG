@@ -13,6 +13,8 @@ const LABEL: Record<string, string> = {
   limit_decrease: "Límite reducido",
   limit_increase_requested: "Aumento de límite solicitado",
   self_exclusion: "Autoexclusión",
+  cash_approve: "Solicitud aprobada",
+  cash_reject: "Solicitud rechazada",
 };
 
 export default async function AuditoriaPage() {

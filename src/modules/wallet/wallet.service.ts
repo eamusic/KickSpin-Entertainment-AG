@@ -25,6 +25,7 @@ export const CREDIT_TYPES = [
   "casino_refund",
   "bonus",
   "adjustment_credit",
+  "withdrawal_refund", // devolución de un retiro rechazado o cancelado
   "fx_in", // entra por un cambio de moneda
   "test_credit", // solo desarrollo
 ] as const;

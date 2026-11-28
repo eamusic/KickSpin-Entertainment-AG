@@ -200,3 +200,13 @@ Al llegar a 100.000 usuarios:
 - Pantallas: `/olvide-clave` y `/restablecer-clave`.
 - Las credenciales SMTP viven solo en `.env`. Usar una cuenta de Gmail dedicada, no personal.
 - Pendiente: conectar Resend, y reportar los fallos de envío a Sentry.
+
+## Panel del jugador y caja
+
+- Panel en `/panel` con menú propio (`PanelNav`): Resumen, Perfil, Mis apuestas, Billetera, Seguridad, Límites (los de `/juego-responsable`) y Verificación (informativa, pendiente). `/apuestas` redirige a `/panel/apuestas`.
+- Caja en `src/modules/cashier`: solicitudes de depósito y de retiro (`cash_request`), resueltas por un administrador en `/admin/solicitudes`. No hay pasarela de pago real.
+- Depósito aprobado: se acredita (`deposit`). Retiro: el importe se retiene al solicitarlo (`withdrawal`, mismo movimiento que lo descuenta); si se rechaza o se cancela, se devuelve (`withdrawal_refund`); si se aprueba, queda marcado como pagado y el pago real se hace fuera del sistema.
+- Cada solicitud lleva un `requestId` único (no se duplica) y un código de referencia. Máximo 5 solicitudes pendientes de cada tipo por jugador. Toda resolución queda en `admin_audit`.
+- Límites en `.env` (euros): `DEPOSIT_MIN_EUR`, `DEPOSIT_MAX_EUR`, `WITHDRAWAL_MIN_EUR` y `WITHDRAWAL_MAX_EUR` (600000).
+- Cambio de nombre y de contraseña pasan por Better Auth. El correo no se cambia desde el panel.
+- Pendiente: exigir el primer depósito de `ACTIVATION_MIN_EUR` para apostar y jugar, cambio de moneda, verificación de identidad (KYC) antes de cualquier retiro real, notificaciones por correo y límites de depósito.
