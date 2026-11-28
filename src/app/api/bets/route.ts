@@ -1,3 +1,4 @@
+import { ResponsibleGamingError } from "@/modules/responsible/responsible.service";
 import { NextResponse } from "next/server";
 import { getSession } from "@/modules/accounts/session";
 import { BetValidationError, getMyTickets, placeTicket } from "@/modules/bets/bets.service";
@@ -25,7 +26,7 @@ export async function POST(req: Request) {
       duplicated: result.duplicated,
     });
   } catch (error) {
-    if (error instanceof BetValidationError || error instanceof InsufficientFundsError) {
+    if (error instanceof BetValidationError || error instanceof InsufficientFundsError || error instanceof ResponsibleGamingError) {
       return NextResponse.json({ error: error.message }, { status: 400 });
     }
     throw error; // Un error inesperado no se silencia

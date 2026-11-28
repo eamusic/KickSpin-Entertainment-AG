@@ -30,11 +30,11 @@ export function MockCasino() {
     <div className="rounded-xl border bg-pizarra p-4">
       <p className="mb-2 font-medium">Moneda de la suerte (demo, sin dinero real)</p>
       <div className="flex gap-2">
-        <button disabled={cargando} className="rounded border px-3 py-1 disabled:opacity-50" onClick={() => jugar(100_000)}>
-          Apostar $1.000
+        <button disabled={cargando} className="rounded border px-3 py-1 disabled:opacity-50" onClick={() => jugar(1_000)}>
+          Apostar €10
         </button>
-        <button disabled={cargando} className="rounded border px-3 py-1 disabled:opacity-50" onClick={() => jugar(500_000)}>
-          Apostar $5.000
+        <button disabled={cargando} className="rounded border px-3 py-1 disabled:opacity-50" onClick={() => jugar(5_000)}>
+          Apostar €50
         </button>
       </div>
       {mensaje && <p className="mt-2 text-sm">{mensaje}</p>}

@@ -183,3 +183,30 @@ Al llegar a 100.000 usuarios:
 - Límites iniciales: apuesta de $1.000 a $100.000, hasta 10 selecciones y cuota total máxima de 1000. Pendiente: límites por usuario y autoexclusión.
 - Mercados: hoy solo `h2h` (ganador del partido). Los mercados adicionales (córners, penaltis, tiempos) irán por el mismo esquema (`market` + `outcome`), pero su liquidación puede ser manual si el proveedor no da estadísticas.
 - Pendiente: liquidación de boletos (marcador final, pago en la billetera, anulaciones).
+
+## Juego responsable
+
+- Código en `src/modules/responsible`. `assertCanWager` se ejecuta dentro de la transacción de cada apuesta (deportes y casino), con la billetera bloqueada, justo antes de descontar el saldo. Todo juego nuevo que descuente saldo debe llamarla.
+- Límite diario de apuestas en euros sobre las últimas 24 h. Bajarlo se aplica al instante; subirlo espera `LIMIT_COOLING_HOURS` (24 por defecto). Sin límite propio rige `DAILY_STAKE_LIMIT_MAX` (centavos de euro; 500000 = €5.000). Las devoluciones no reducen lo ya contado como apostado.
+- Autoexclusión de 24 h, 7, 30 o 180 días, o permanente. No se puede acortar ni cancelar desde la aplicación.
+- Cada cambio queda en `admin_audit`.
+- Pendiente: límites de depósito y de pérdida, avisos de tiempo de sesión, cerrar sesiones al autoexcluirse, enlaces a ayuda profesional local, y que la autoexclusión sea irreversible también en la base de datos. Verificación de identidad (KYC) antes de cualquier dinero real.
+
+## Correo
+
+- Todo correo sale desde `src/modules/mail` (`sendMail` y `queueMail`); ningún otro módulo envía correos. Las plantillas llevan la marca y el aviso «+18 | Juega con responsabilidad» (`templates.ts`).
+- Proveedor según `MAIL_PROVIDER`: `log` (escribe en la terminal), `smtp` (Gmail con contraseña de aplicación, solo desarrollo) y `resend` (producción, pendiente de conectar y de dominio verificado). En producción el módulo se niega a enviar por cualquier otro.
+- Better Auth usa el módulo para la verificación de correo (`sendOnSignUp`) y para restablecer la contraseña. `REQUIRE_EMAIL_VERIFICATION=true` bloquea el inicio de sesión sin correo verificado (apagado hasta probar el envío).
+- Pantallas: `/olvide-clave` y `/restablecer-clave`.
+- Las credenciales SMTP viven solo en `.env`. Usar una cuenta de Gmail dedicada, no personal.
+- Pendiente: conectar Resend, y reportar los fallos de envío a Sentry.
+
+## Panel del jugador y caja
+
+- Panel en `/panel` con menú propio (`PanelNav`): Resumen, Perfil, Mis apuestas, Billetera, Seguridad, Límites (los de `/juego-responsable`) y Verificación (informativa, pendiente). `/apuestas` redirige a `/panel/apuestas`.
+- Caja en `src/modules/cashier`: solicitudes de depósito y de retiro (`cash_request`), resueltas por un administrador en `/admin/solicitudes`. No hay pasarela de pago real.
+- Depósito aprobado: se acredita (`deposit`). Retiro: el importe se retiene al solicitarlo (`withdrawal`, mismo movimiento que lo descuenta); si se rechaza o se cancela, se devuelve (`withdrawal_refund`); si se aprueba, queda marcado como pagado y el pago real se hace fuera del sistema.
+- Cada solicitud lleva un `requestId` único (no se duplica) y un código de referencia. Máximo 5 solicitudes pendientes de cada tipo por jugador. Toda resolución queda en `admin_audit`.
+- Límites en `.env` (euros): `DEPOSIT_MIN_EUR`, `DEPOSIT_MAX_EUR`, `WITHDRAWAL_MIN_EUR` y `WITHDRAWAL_MAX_EUR` (600000).
+- Cambio de nombre y de contraseña pasan por Better Auth. El correo no se cambia desde el panel.
+- Pendiente: exigir el primer depósito de `ACTIVATION_MIN_EUR` para apostar y jugar, cambio de moneda, verificación de identidad (KYC) antes de cualquier retiro real, notificaciones por correo y límites de depósito.

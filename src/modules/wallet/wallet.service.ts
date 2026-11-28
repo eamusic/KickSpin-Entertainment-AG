@@ -1,9 +1,12 @@
+import { isDemo } from "../demo/demo";
+import { BASE_CURRENCY, CURRENCIES, type Currency } from "./currency";
 import {
   ensureWallet,
   findEntryByReference,
-  getWalletByUser,
+  getWallet,
   insertEntry,
   listEntriesByUser,
+  listWallets,
   lockWallet,
   runInTransaction,
   setBalance,
@@ -22,6 +25,8 @@ export const CREDIT_TYPES = [
   "casino_refund",
   "bonus",
   "adjustment_credit",
+  "withdrawal_refund", // devolución de un retiro rechazado o cancelado
+  "fx_in", // entra por un cambio de moneda
   "test_credit", // solo desarrollo
 ] as const;
 
@@ -30,6 +35,7 @@ export const DEBIT_TYPES = [
   "bet_stake",
   "casino_bet",
   "adjustment_debit",
+  "fx_out", // sale por un cambio de moneda
   "test_debit", // solo desarrollo
 ] as const;
 
@@ -46,12 +52,15 @@ type MovementInput = {
   amount: number;
   reference: string;
   meta?: Record<string, unknown>;
+  // Moneda de la billetera. Por defecto, la moneda base (EUR).
+  currency?: Currency;
   // Si otro módulo ya abrió una transacción, el movimiento se une a ella
   tx?: Tx;
 };
 
 async function applyMovement(input: MovementInput, sign: 1 | -1) {
   const { userId, type, amount, reference, meta } = input;
+  const currency = input.currency ?? BASE_CURRENCY;
 
   if (!Number.isSafeInteger(amount) || amount <= 0 || amount > MAX_AMOUNT) {
     throw new InvalidAmountError("El monto debe ser un entero positivo en centavos");
@@ -61,8 +70,8 @@ async function applyMovement(input: MovementInput, sign: 1 | -1) {
   }
 
   const work = async (tx: Tx) => {
-    await ensureWallet(tx, userId);
-    const w = await lockWallet(tx, userId);
+    await ensureWallet(tx, userId, currency);
+    const w = await lockWallet(tx, userId, currency);
 
     // Idempotencia: si esta referencia ya se aplicó, se devuelve tal cual
     const existing = await findEntryByReference(tx, w.id, reference);
@@ -103,20 +112,37 @@ export function debit(input: Omit<MovementInput, "type"> & { type: DebitType }) 
   return applyMovement(input, -1);
 }
 
-export async function getWalletSummary(userId: string, limit = 20) {
-  const w = await getWalletByUser(userId);
-  const entries = await listEntriesByUser(userId, limit);
-  return {
-    balance: w?.balance ?? 0,
-    currency: w?.currency ?? "COP",
-    entries,
-  };
+// Movimientos y saldo de una billetera (euros por defecto)
+export async function getWalletSummary(
+  userId: string,
+  limit = 20,
+  currency: Currency = BASE_CURRENCY,
+) {
+  const w = await getWallet(userId, currency);
+  const entries = await listEntriesByUser(userId, currency, limit);
+  return { balance: w?.balance ?? 0, currency, entries };
+}
+
+// Saldo en cada moneda (0 si todavía no tiene billetera)
+export async function getBalances(userId: string) {
+  const rows = await listWallets(userId);
+  return CURRENCIES.map((c) => ({
+    currency: c,
+    balance: rows.find((r) => r.currency === c)?.balance ?? 0,
+  }));
 }
 
 // Los movimientos de prueba solo existen en desarrollo y con la variable activada
 export function testMovementsEnabled() {
+  if (isDemo()) return true;
   return (
     process.env.NODE_ENV !== "production" &&
     process.env.ALLOW_TEST_MOVEMENTS === "true"
   );
+}
+
+// Para que otros módulos bloqueen la billetera antes de validar límites
+export async function lockUserWallet(tx: Tx, userId: string, currency: Currency = BASE_CURRENCY) {
+  await ensureWallet(tx, userId, currency);
+  return lockWallet(tx, userId, currency);
 }
