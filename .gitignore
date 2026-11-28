@@ -40,3 +40,9 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 cookies.txt
+
+# Respaldos y empaquetados: nunca dentro del repositorio
+*.zip
+*.bundle
+*.tar
+*.tar.gz
