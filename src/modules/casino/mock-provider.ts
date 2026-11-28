@@ -1,3 +1,4 @@
+import { isDemo } from "../demo/demo";
 import { randomInt, randomUUID } from "node:crypto";
 import { placeBet, rollbackRound, settleRound } from "./casino.service";
 
@@ -10,6 +11,7 @@ const WIN_CHANCE_PER_10000 = 4800;
 export type MockScenario = "normal" | "duplicate_bet" | "duplicate_win" | "rollback";
 
 export function mockCasinoEnabled() {
+  if (isDemo()) return true;
   return (
     process.env.NODE_ENV !== "production" &&
     process.env.ALLOW_MOCK_CASINO === "true"

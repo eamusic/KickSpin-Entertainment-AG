@@ -42,6 +42,7 @@ export default function LoginPage() {
       <p className="mt-4 text-sm">
         ¿No tienes cuenta? <Link href="/registro" className="underline">Regístrate</Link>
       </p>
+      <p className="mt-2 text-sm"><Link href="/olvide-clave" className="underline">¿Olvidaste tu clave?</Link></p>
     </main>
   );
 }

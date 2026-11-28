@@ -5,50 +5,29 @@
     {
       "idx": 0,
       "version": "7",
-      "when": 1795068338960,
-      "tag": "0000_broken_iron_lad",
+      "when": 1795308903578,
+      "tag": "0000_inicial",
       "breakpoints": true
     },
     {
       "idx": 1,
       "version": "7",
-      "when": 1795098871014,
-      "tag": "0001_wallet",
+      "when": 1795308906328,
+      "tag": "0001_ledger_inmutable",
       "breakpoints": true
     },
     {
       "idx": 2,
       "version": "7",
-      "when": 1795098873483,
-      "tag": "0002_ledger_inmutable",
+      "when": 1795315083104,
+      "tag": "0002_juego_responsable",
       "breakpoints": true
     },
     {
       "idx": 3,
       "version": "7",
-      "when": 1795100671009,
-      "tag": "0003_casino_round",
-      "breakpoints": true
-    },
-    {
-      "idx": 4,
-      "version": "7",
-      "when": 1795102417474,
-      "tag": "0004_sportsbook_odds",
-      "breakpoints": true
-    },
-    {
-      "idx": 5,
-      "version": "7",
-      "when": 1795123804768,
-      "tag": "0005_bets",
-      "breakpoints": true
-    },
-    {
-      "idx": 6,
-      "version": "7",
-      "when": 1795221608182,
-      "tag": "0006_liquidacion",
+      "when": 1795747009690,
+      "tag": "0003_cajero",
       "breakpoints": true
     }
   ]

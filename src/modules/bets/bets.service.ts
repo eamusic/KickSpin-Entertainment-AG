@@ -1,3 +1,4 @@
+import { assertCanWager } from "../responsible/responsible.service";
 import { debit } from "../wallet/wallet.service";
 import { getOfferedForEvents } from "../sportsbook/sportsbook.service";
 import {
@@ -11,8 +12,8 @@ import {
 export class BetValidationError extends Error {}
 
 // Límites iniciales (centavos). Más adelante serán configurables y por usuario.
-const MIN_STAKE = 100_000; // $1.000
-const MAX_STAKE = 10_000_000; // $100.000
+const MIN_STAKE = 100; // €1 (centavos)
+const MAX_STAKE = 200_000; // €2.000
 const MAX_LEGS = 10;
 const MAX_TOTAL_ODDS_MILLI = 1_000_000; // cuota total máxima: 1000,00
 const MAX_PAYOUT = 1_000_000_000; // coincide con el tope de movimiento de la billetera
@@ -34,7 +35,7 @@ export async function placeTicket(input: {
     throw new BetValidationError("Identificador de envío inválido");
   }
   if (!Number.isSafeInteger(stake) || stake < MIN_STAKE || stake > MAX_STAKE) {
-    throw new BetValidationError("La apuesta debe estar entre $1.000 y $100.000");
+    throw new BetValidationError("La apuesta debe estar entre €1 y €2.000");
   }
   if (!Array.isArray(selections) || selections.length < 1 || selections.length > MAX_LEGS) {
     throw new BetValidationError(`Elige entre 1 y ${MAX_LEGS} selecciones`);
@@ -96,6 +97,7 @@ export async function placeTicket(input: {
       return { ticket: existing!, duplicated: true };
     }
     await insertLegs(tx, legs.map((l) => ({ ...l, ticketId: ticket.id })));
+    await assertCanWager(tx, userId, stake);
     await debit({
       userId,
       type: "bet_stake",

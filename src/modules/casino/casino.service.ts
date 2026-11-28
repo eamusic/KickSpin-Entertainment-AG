@@ -1,3 +1,4 @@
+import { assertCanWager } from "../responsible/responsible.service";
 import { credit, debit, InvalidAmountError } from "../wallet/wallet.service";
 import {
   findRoundForUpdate,
@@ -39,6 +40,7 @@ export async function placeBet(
       return { round: existing!, duplicated: true };
     }
 
+    await assertCanWager(tx, userId, amount);
     await debit({
       userId,
       type: "casino_bet",
