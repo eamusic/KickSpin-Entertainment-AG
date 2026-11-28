@@ -1,3 +1,4 @@
+import { sessionConfig } from "./session-config";
 import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { nextCookies } from "better-auth/next-js";
@@ -45,6 +46,7 @@ export const auth = betterAuth({
     },
   },
   telemetry: { enabled: false },
+  session: sessionConfig,
   trustedOrigins: (process.env.TRUSTED_ORIGINS ?? "")
     .split(",")
     .map((s) => s.trim())

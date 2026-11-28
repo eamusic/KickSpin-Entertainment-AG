@@ -210,3 +210,11 @@ Al llegar a 100.000 usuarios:
 - Límites en `.env` (euros): `DEPOSIT_MIN_EUR`, `DEPOSIT_MAX_EUR`, `WITHDRAWAL_MIN_EUR` y `WITHDRAWAL_MAX_EUR` (600000).
 - Cambio de nombre y de contraseña pasan por Better Auth. El correo no se cambia desde el panel.
 - Pendiente: exigir el primer depósito de `ACTIVATION_MIN_EUR` para apostar y jugar, cambio de moneda, verificación de identidad (KYC) antes de cualquier retiro real, notificaciones por correo y límites de depósito.
+
+## Sesiones y formularios de acceso
+
+- Los formularios de login, registro y cambio de contraseña envían los datos por POST con JavaScript. El botón queda desactivado hasta que el JavaScript esté listo, los formularios declaran `method="post"` y las páginas `/login` y `/registro` limpian de la dirección cualquier dato sensible. Los errores siempre se muestran (`src/lib/auth-errors.ts`).
+- Las contraseñas nunca se guardan en la sesión: la base guarda solo su hash, y la sesión es una cookie con un identificador aleatorio.
+- Caducidad por inactividad (`SESSION_IDLE_MINUTES`, 30 por defecto): la sesión se renueva al usarse y vence si no hay actividad. La casilla «Mantener la sesión iniciada» está desactivada por defecto: sin marcarla, la sesión se cierra al cerrar el navegador (`rememberMe: false`).
+- El campo de contraseña tiene botón de ojo (`PasswordInput`) y se vuelve a ocultar a los 10 segundos.
+- Pendiente: límite de intentos de inicio de sesión, verificación en dos pasos y registro de sesiones activas.
