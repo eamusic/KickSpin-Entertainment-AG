@@ -218,3 +218,12 @@ Al llegar a 100.000 usuarios:
 - Caducidad por inactividad (`SESSION_IDLE_MINUTES`, 30 por defecto): la sesión se renueva al usarse y vence si no hay actividad. La casilla «Mantener la sesión iniciada» está desactivada por defecto: sin marcarla, la sesión se cierra al cerrar el navegador (`rememberMe: false`).
 - El campo de contraseña tiene botón de ojo (`PasswordInput`) y se vuelve a ocultar a los 10 segundos.
 - Pendiente: límite de intentos de inicio de sesión, verificación en dos pasos y registro de sesiones activas.
+
+## Casino: juegos propios (demo)
+
+- Motores en `src/modules/casino/games/` (tragamonedas, ruleta, dados, crash). Aleatoriedad solo en el servidor con `crypto.randomInt`; el navegador nunca decide un resultado.
+- Un solo punto de entrada: `runGame` (`games/index.ts`) → `placeBet` → `settleRound`; si el pago falla, `rollbackRound`. Ruta: `POST /api/casino/play`. Proveedor `kickspin`.
+- Apuesta mínima 1 y máxima 1000 (EUR, en centavos). Los límites de juego responsable se aplican dentro de `placeBet`.
+- Retorno al jugador (RTP) medido por simulación: tragamonedas 95,7 %, ruleta europea 97,3 %, dados y crash 97 %.
+- Un juego nuevo = un archivo en `games/` + una entrada en `resolve()`, nunca lógica en la ruta ni en la pantalla.
+- Con dinero real haría falta certificación independiente del generador y licencia de juego. Blackjack y video póker quedan pendientes (necesitan estado de mano).
