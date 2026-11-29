@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import { authClient } from "@/modules/accounts/auth-client";
+import { authErrorMessage } from "@/lib/auth-errors";
+import { PasswordInput } from "./PasswordInput";
 
 export function PasswordForm() {
   const [cur, setCur] = useState("");
@@ -15,27 +17,32 @@ export function PasswordForm() {
     if (next !== again) return setMsg({ ok: false, text: "Las contraseñas nuevas no coinciden" });
     setBusy(true);
     setMsg(null);
-    const { error } = await authClient.changePassword({
-      currentPassword: cur,
-      newPassword: next,
-      revokeOtherSessions: true,
-    });
-    setBusy(false);
-    if (error) {
-      setMsg({ ok: false, text: error.message ?? "No se pudo cambiar la contraseña" });
-      return;
+    try {
+      const { error } = await authClient.changePassword({
+        currentPassword: cur,
+        newPassword: next,
+        revokeOtherSessions: true,
+      });
+      if (error) {
+        setMsg({ ok: false, text: authErrorMessage(error, "No se pudo cambiar la contraseña") });
+        return;
+      }
+      setCur("");
+      setNext("");
+      setAgain("");
+      setMsg({ ok: true, text: "Contraseña actualizada. Se cerraron tus otras sesiones." });
+    } catch {
+      setMsg({ ok: false, text: "No se pudo conectar con el servidor. Inténtalo de nuevo." });
+    } finally {
+      setBusy(false);
     }
-    setCur("");
-    setNext("");
-    setAgain("");
-    setMsg({ ok: true, text: "Contraseña actualizada. Se cerraron tus otras sesiones." });
   }
 
   return (
     <div className="flex max-w-sm flex-col gap-3">
-      <input type="password" placeholder="Contraseña actual" value={cur} onChange={(e) => setCur(e.target.value)} autoComplete="current-password" className="rounded border p-2 text-sm" />
-      <input type="password" placeholder="Contraseña nueva (mínimo 10)" value={next} onChange={(e) => setNext(e.target.value)} autoComplete="new-password" className="rounded border p-2 text-sm" />
-      <input type="password" placeholder="Repite la contraseña nueva" value={again} onChange={(e) => setAgain(e.target.value)} autoComplete="new-password" className="rounded border p-2 text-sm" />
+      <PasswordInput placeholder="Contraseña actual" value={cur} onChange={(e) => setCur(e.target.value)} autoComplete="current-password" className="text-sm" />
+      <PasswordInput placeholder="Contraseña nueva (mínimo 10)" value={next} onChange={(e) => setNext(e.target.value)} autoComplete="new-password" className="text-sm" />
+      <PasswordInput placeholder="Repite la contraseña nueva" value={again} onChange={(e) => setAgain(e.target.value)} autoComplete="new-password" className="text-sm" />
       <button disabled={busy || !cur || !next} onClick={save} className="self-start rounded-lg bg-esmeralda px-4 py-2 text-sm font-semibold text-noche disabled:opacity-50">
         Cambiar contraseña
       </button>

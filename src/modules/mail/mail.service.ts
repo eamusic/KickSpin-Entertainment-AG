@@ -10,7 +10,7 @@ function provider() {
   return process.env.MAIL_PROVIDER ?? "log";
 }
 
-let transporter: nodemailer.Transporter | null = null;
+let transporter: ReturnType<typeof nodemailer.createTransport> | null = null;
 
 function smtp() {
   if (!transporter) {
