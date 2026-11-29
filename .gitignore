@@ -46,3 +46,7 @@ cookies.txt
 *.bundle
 *.tar
 *.tar.gz
+KickSpin.sublime-project
+*.sublime-workspace
+KickSpin.sublime-project
+*.sublime-workspace
