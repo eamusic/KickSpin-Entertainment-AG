@@ -227,3 +227,13 @@ Al llegar a 100.000 usuarios:
 - Retorno al jugador (RTP) medido por simulación: tragamonedas 95,7 %, ruleta europea 97,3 %, dados y crash 97 %.
 - Un juego nuevo = un archivo en `games/` + una entrada en `resolve()`, nunca lógica en la ruta ni en la pantalla.
 - Con dinero real haría falta certificación independiente del generador y licencia de juego. Blackjack y video póker quedan pendientes (necesitan estado de mano).
+
+## Correo en producción (Railway)
+
+- Railway bloquea el SMTP saliente en los planes Free, Trial y Hobby. En producción el proveedor es `resend` (API HTTPS), con `MAIL_PROVIDER=resend`, `RESEND_API_KEY` y `MAIL_FROM`.
+- `smtp` queda para desarrollo o para un plan Pro. `log` está prohibido en producción (los correos llevan enlaces de restablecimiento y no deben acabar en los registros).
+- Todo correo sigue saliendo solo desde `src/modules/mail`.
+
+## Acceso al demo
+
+- Si existe `DEMO_ACCESS_CODE`, `src/proxy.ts` exige una cookie firmada a todas las rutas salvo `/acceso`, `/api/acceso`, `/api/health` y los archivos estáticos. Sin la variable, no hace nada.
