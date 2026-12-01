@@ -1,0 +1,10 @@
+{
+  "deploy": {
+    "preDeployCommand": ["node scripts/migrate.mjs"],
+    "preDeployTimeoutSeconds": 600,
+    "healthcheckPath": "/api/health",
+    "healthcheckTimeout": 100,
+    "restartPolicyType": "ON_FAILURE",
+    "restartPolicyMaxRetries": 5
+  }
+}
