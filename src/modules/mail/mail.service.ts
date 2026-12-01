@@ -4,7 +4,7 @@ export type MailMessage = { to: string; subject: string; html: string; text: str
 
 // ÚNICO lugar desde el que sale un correo. Proveedor según MAIL_PROVIDER:
 // - "log": escribe el correo en la terminal del servidor (solo desarrollo)
-// - "smtp": SMTP, por ejemplo Gmail con contraseña de aplicación (solo desarrollo)
+// - "smtp": SMTP (MAIL_HOST, MAIL_PORT, SMTP_USER, SMTP_PASS); también válido en producción
 // - "resend": pendiente, será el de producción
 function provider() {
   return process.env.MAIL_PROVIDER ?? "log";
@@ -31,8 +31,8 @@ function smtp() {
 export async function sendMail(msg: MailMessage) {
   const p = provider();
 
-  if (process.env.NODE_ENV === "production" && p !== "resend") {
-    throw new Error("En producción el correo solo puede salir por Resend");
+  if (process.env.NODE_ENV === "production" && p === "log") {
+    throw new Error("En producción hay que configurar MAIL_PROVIDER (smtp)");
   }
 
   if (p === "log") {
