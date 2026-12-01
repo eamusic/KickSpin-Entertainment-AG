@@ -5,7 +5,7 @@ export type MailMessage = { to: string; subject: string; html: string; text: str
 // ÚNICO lugar desde el que sale un correo. Proveedor según MAIL_PROVIDER:
 // - "log": escribe el correo en la terminal del servidor (solo desarrollo)
 // - "smtp": SMTP (MAIL_HOST, MAIL_PORT, SMTP_USER, SMTP_PASS); también válido en producción
-// - "resend": pendiente, será el de producción
+// - "resend": API HTTPS de Resend (RESEND_API_KEY); funciona donde el SMTP saliente está bloqueado (Railway Hobby)
 function provider() {
   return process.env.MAIL_PROVIDER ?? "log";
 }
@@ -23,6 +23,7 @@ function smtp() {
       port,
       secure: port === 465,
       auth: { user, pass },
+      connectionTimeout: 10000,
     });
   }
   return transporter;
@@ -43,6 +44,21 @@ export async function sendMail(msg: MailMessage) {
   if (p === "smtp") {
     const from = process.env.MAIL_FROM || `KickSpin <${process.env.SMTP_USER}>`;
     await smtp().sendMail({ from, to: msg.to, subject: msg.subject, html: msg.html, text: msg.text });
+    return;
+  }
+
+  if (p === "resend") {
+    const key = process.env.RESEND_API_KEY;
+    if (!key) throw new Error("Falta RESEND_API_KEY en las variables de entorno");
+    const from = process.env.MAIL_FROM;
+    if (!from) throw new Error("Falta MAIL_FROM (remitente verificado en Resend)");
+    const res = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ from, to: [msg.to], subject: msg.subject, html: msg.html, text: msg.text }),
+      signal: AbortSignal.timeout(15000),
+    });
+    if (!res.ok) throw new Error(`Resend respondió ${res.status}: ${await res.text()}`);
     return;
   }
 
