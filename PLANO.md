@@ -237,3 +237,14 @@ Al llegar a 100.000 usuarios:
 ## Acceso al demo
 
 - Si existe `DEMO_ACCESS_CODE`, `src/proxy.ts` exige una cookie firmada a todas las rutas salvo `/acceso`, `/api/acceso`, `/api/health` y los archivos estáticos. Sin la variable, no hace nada.
+
+## Despliegue del demo (Railway)
+
+- Se despliega desde la rama `main`. El servidor siempre encendido, con `railway.json`: comprobación de salud en `/api/health` y reinicio ante fallos.
+- Las migraciones de base de datos corren una sola vez antes de arrancar (`preDeployCommand` → `scripts/migrate.mjs`, que usa `drizzle-orm`, no `drizzle-kit`). Si falla, el despliegue se detiene y la versión anterior sigue sirviendo. El script `start` es solo `next start`.
+- `NEXT_NATIVE_SWC=true` en Railway usa el compilador nativo. Sin esa variable, `next.config.ts` activa el binario WASM, necesario solo en equipos antiguos sin SSE4.2.
+- Variables de producción obligatorias: `DATABASE_URL` (referencia a Postgres), `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL`, `TRUSTED_ORIGINS`, `DEMO_MODE`, `MAIL_PROVIDER=resend`, `RESEND_API_KEY`, `MAIL_FROM`, `DEMO_ACCESS_CODE`, `NEXT_NATIVE_SWC`. Los valores van solo en Railway, nunca en el repositorio ni en el chat.
+- El proxy de acceso (`src/proxy.ts`) redirige con una URL absoluta construida con `x-forwarded-host` y `x-forwarded-proto`: Next.js 16 rechaza una cabecera `Location` relativa dentro del proxy.
+- Al administrador del demo se le promociona con un `UPDATE "user" SET role='admin'` contra la base, usando la URL pública de Postgres leída con `read -rs` (nunca pegada en el chat).
+- Las contraseñas de usuario no se pueden ver: Better Auth guarda solo el hash en `account.password`. Para recuperar un acceso, se cambia con `scripts/cambiar-password.mjs`.
+- El historial del repositorio se limpió con `git filter-repo` para borrar una contraseña antigua; esa contraseña se considera comprometida.
