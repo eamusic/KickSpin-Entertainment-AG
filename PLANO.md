@@ -248,3 +248,13 @@ Al llegar a 100.000 usuarios:
 - Al administrador del demo se le promociona con un `UPDATE "user" SET role='admin'` contra la base, usando la URL pública de Postgres leída con `read -rs` (nunca pegada en el chat).
 - Las contraseñas de usuario no se pueden ver: Better Auth guarda solo el hash en `account.password`. Para recuperar un acceso, se cambia con `scripts/cambiar-password.mjs`.
 - El historial del repositorio se limpió con `git filter-repo` para borrar una contraseña antigua; esa contraseña se considera comprometida.
+
+## Reglas de caja y monedas
+
+- **Activación de la cuenta:** para apostar (deportes y casino) hace falta tener depósitos aprobados por la caja que sumen al menos `ACTIVATION_MIN_EUR` (500 por defecto; 0 la desactiva). La regla vive en `src/modules/cashier/activation.ts` y se comprueba en `assertCanWager`, antes del límite diario. Los créditos de ajuste o de prueba no cuentan: solo los depósitos aprobados.
+- **Excepción en demo:** con `DEMO_MODE=true` la regla no se aplica, salvo que `ACTIVATION_ENFORCE_IN_DEMO=true`. Esa variable solo se usa para probar en local; en Railway no se define mientras el producto sea demo.
+- **Retiro máximo:** `WITHDRAWAL_MAX_EUR` se aplica por solicitud en `requestWithdrawal`.
+- **Cambio de moneda (EUR, CHF, USD):** cada jugador tiene una billetera por moneda. EUR es el pivote: las tasas se guardan en la tabla `fx_rate` como millonésimas de unidad por 1 EUR, y las edita el administrador en `/admin/divisas`, con auditoría (`fx_rate_set`). No hay tasas iniciales: hasta que el administrador las fije, el cambio está "no disponible".
+- **Margen del cambio:** se configura en puntos básicos y se aplica en la conversión. La aritmética usa BigInt con redondeo hacia abajo, las billeteras se bloquean en orden fijo y el cambio genera un par `fx_out` / `fx_in` en el libro mayor.
+- **Dónde va lo nuevo:** la lógica de divisas va en `src/modules/wallet/fx.service.ts`, las pantallas del jugador en `FxExchange` (Billetera) y las del administrador en `/admin/divisas`. Una moneda nueva requiere ampliar el `CHECK` de `fx_rate` y su migración.
+- **Entorno de desarrollo:** el desarrollo se hace desde Windows 11. `NEXT_NATIVE_SWC=true` usa el compilador nativo; solo hacía falta el modo WASM en el portátil antiguo.

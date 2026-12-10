@@ -21,6 +21,7 @@ export default async function ConfiguracionPage() {
     ["Espera para subir un límite", `${env("LIMIT_COOLING_HOURS", "24")} h`],
     ["Primer depósito para activar la cuenta", `${env("ACTIVATION_MIN_EUR", "500")} €`],
     ["Retiro máximo", `${env("WITHDRAWAL_MAX_EUR", "600000")} €`],
+    ["Margen del cambio de moneda", `${env("FX_MARGIN_PERCENT", "2")} %`],
     ["Exigir correo verificado para entrar", process.env.REQUIRE_EMAIL_VERIFICATION === "true" ? "Sí" : "No"],
     ["Proveedor de correo", env("MAIL_PROVIDER", "log")],
   ];
