@@ -10,6 +10,7 @@ const ITEMS = [
   { href: "/admin/liquidacion", label: "Liquidación" },
   { href: "/admin/cuotas", label: "Cuotas" },
   { href: "/admin/solicitudes", label: "Solicitudes" },
+  { href: "/admin/divisas", label: "Divisas" },
   { href: "/admin/casino", label: "Casino" },
   { href: "/admin/auditoria", label: "Auditoría" },
   { href: "/admin/configuracion", label: "Configuración" },

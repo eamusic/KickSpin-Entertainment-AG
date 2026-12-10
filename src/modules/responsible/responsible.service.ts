@@ -1,4 +1,6 @@
 import { recordAdminAction } from "../audit/audit.service";
+import { formatMoney } from "@/lib/money";
+import { activationShortfall } from "../cashier/activation";
 import { lockUserWallet } from "../wallet/wallet.service";
 import {
   getLimits,
@@ -80,6 +82,14 @@ export async function assertCanWager(tx: Tx, userId: string, amount: number) {
     const hasta =
       excluded.getFullYear() >= 9000 ? "de forma permanente" : `hasta ${excluded.toLocaleString("es-ES")}`;
     throw new ResponsibleGamingError(`Tu cuenta está autoexcluida ${hasta}. No puedes apostar ni jugar.`);
+  }
+
+  // Primer depósito exigido para activar la cuenta (no aplica en demo salvo configuración)
+  const shortfall = await activationShortfall(tx, userId);
+  if (shortfall) {
+    throw new ResponsibleGamingError(
+      `Para apostar debes acreditar al menos ${formatMoney(shortfall.required)} en depósitos aprobados. Llevas ${formatMoney(shortfall.credited)}.`,
+    );
   }
 
   const limit = effectiveLimit(row, now);

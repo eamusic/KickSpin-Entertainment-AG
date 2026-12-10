@@ -7,6 +7,8 @@ import { fmtDate } from "@/lib/dates";
 import { KIND_LABEL, METHOD_LABEL, MOVEMENT_LABEL, REQUEST_STATUS_LABEL } from "@/lib/labels";
 import { CashierForms } from "@/components/CashierForms";
 import { CancelRequestButton } from "@/components/CancelRequestButton";
+import { FxExchange } from "@/components/FxExchange";
+import { getFxInfo } from "@/modules/wallet/fx.service";
 
 export default async function BilleteraPage() {
   const { user } = await requireUser();
@@ -15,6 +17,7 @@ export default async function BilleteraPage() {
     getBalances(user.id),
     getMyRequests(user.id),
   ]);
+  const fx = await getFxInfo();
   const L = cashLimits();
   const limits = {
     depositMin: L.depositMin / 100,
@@ -35,9 +38,7 @@ export default async function BilleteraPage() {
           </div>
         ))}
       </div>
-      <p className="mb-4 text-xs text-slate-400">
-        Las apuestas y el casino se juegan en euros. El cambio entre euros, francos suizos y dólares estará disponible próximamente.
-      </p>
+      <FxExchange balances={balances} available={fx.available} marginPercent={fx.marginPercent} />
 
       {isDemo() && (
         <p className="mb-4 rounded-xl border border-ambar p-3 text-sm text-ambar">
