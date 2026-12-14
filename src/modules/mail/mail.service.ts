@@ -1,4 +1,6 @@
+import * as Sentry from "@sentry/nextjs";
 import nodemailer from "nodemailer";
+import { redactEmails } from "@/lib/redact";
 
 export type MailMessage = { to: string; subject: string; html: string; text: string };
 
@@ -32,6 +34,20 @@ function smtp() {
   return transporter;
 }
 
+// Resend responde { statusCode, name, message }. Si no es JSON, se usa el texto recortado.
+function describeResendError(body: string): string {
+  let text = body;
+  try {
+    const parsed = JSON.parse(body) as { name?: unknown; message?: unknown };
+    const name = typeof parsed.name === "string" ? parsed.name : "";
+    const message = typeof parsed.message === "string" ? parsed.message : "";
+    if (name || message) text = [name, message].filter(Boolean).join(": ");
+  } catch {
+    // No es JSON: se queda el texto tal cual, ya recortado y sin correos
+  }
+  return redactEmails(text.slice(0, 300));
+}
+
 async function sendWithResend(msg: MailMessage) {
   const key = process.env.RESEND_API_KEY;
   const from = process.env.MAIL_FROM;
@@ -45,9 +61,10 @@ async function sendWithResend(msg: MailMessage) {
     signal: AbortSignal.timeout(10_000),
   });
   if (!res.ok) {
-    // Se informa el estado y el mensaje de Resend, nunca la clave
+    // Se informa el estado y el error de Resend, nunca la clave ni direcciones de correo
+    // (Resend puede citar el destinatario en el mensaje de validación)
     const detail = await res.text().catch(() => "");
-    throw new Error(`Resend respondió ${res.status}: ${detail.slice(0, 300)}`);
+    throw new Error(`Resend respondió ${res.status}: ${describeResendError(detail)}`);
   }
 }
 
@@ -78,10 +95,15 @@ export async function sendMail(msg: MailMessage) {
 }
 
 // Para los hooks de Better Auth: no se espera la respuesta (evita revelar tiempos de
-// respuesta), y un fallo queda en el registro del servidor, no se silencia.
-// Cuando llegue Sentry, este console.error pasa a reportarse allí.
+// respuesta). Un fallo queda en el registro del servidor y se reporta a Sentry, sin el
+// destinatario ni el contenido (llevan datos personales y enlaces de restablecimiento).
+// El registro tampoco lleva la dirección: Sentry guarda los mensajes de consola como migas.
 export function queueMail(msg: MailMessage) {
   void sendMail(msg).catch((error) => {
-    console.error(`Fallo al enviar correo a ${msg.to}:`, error instanceof Error ? error.message : error);
+    const reason = redactEmails(error instanceof Error ? error.message : String(error));
+    console.error(`Fallo al enviar correo (${redactEmails(msg.to)}): ${reason}`);
+    Sentry.captureException(error, {
+      tags: { module: "mail", mail_provider: provider() },
+    });
   });
 }
