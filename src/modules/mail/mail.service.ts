@@ -1,3 +1,4 @@
+import * as Sentry from "@sentry/nextjs";
 import nodemailer from "nodemailer";
 
 export type MailMessage = { to: string; subject: string; html: string; text: string };
@@ -78,10 +79,13 @@ export async function sendMail(msg: MailMessage) {
 }
 
 // Para los hooks de Better Auth: no se espera la respuesta (evita revelar tiempos de
-// respuesta), y un fallo queda en el registro del servidor, no se silencia.
-// Cuando llegue Sentry, este console.error pasa a reportarse allí.
+// respuesta). Un fallo queda en el registro del servidor y se reporta a Sentry, sin el
+// destinatario ni el contenido (llevan datos personales y enlaces de restablecimiento).
 export function queueMail(msg: MailMessage) {
   void sendMail(msg).catch((error) => {
     console.error(`Fallo al enviar correo a ${msg.to}:`, error instanceof Error ? error.message : error);
+    Sentry.captureException(error, {
+      tags: { module: "mail", mail_provider: provider() },
+    });
   });
 }

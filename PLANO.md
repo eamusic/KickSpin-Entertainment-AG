@@ -199,7 +199,7 @@ Al llegar a 100.000 usuarios:
 - Better Auth usa el módulo para la verificación de correo (`sendOnSignUp`) y para restablecer la contraseña. `REQUIRE_EMAIL_VERIFICATION=true` bloquea el inicio de sesión sin correo verificado (apagado hasta probar el envío).
 - Pantallas: `/olvide-clave` y `/restablecer-clave`.
 - Las credenciales SMTP viven solo en `.env`. Usar una cuenta de Gmail dedicada, no personal.
-- Pendiente: conectar Resend, y reportar los fallos de envío a Sentry.
+- Pendiente: conectar Resend. Los fallos de envío de `queueMail` ya se reportan a Sentry (sin destinatario ni contenido).
 
 ## Panel del jugador y caja
 
@@ -258,3 +258,13 @@ Al llegar a 100.000 usuarios:
 - **Margen del cambio:** se configura en puntos básicos y se aplica en la conversión. La aritmética usa BigInt con redondeo hacia abajo, las billeteras se bloquean en orden fijo y el cambio genera un par `fx_out` / `fx_in` en el libro mayor.
 - **Dónde va lo nuevo:** la lógica de divisas va en `src/modules/wallet/fx.service.ts`, las pantallas del jugador en `FxExchange` (Billetera) y las del administrador en `/admin/divisas`. Una moneda nueva requiere ampliar el `CHECK` de `fx_rate` y su migración.
 - **Entorno de desarrollo:** el desarrollo se hace desde Windows 11. `NEXT_NATIVE_SWC=true` usa el compilador nativo; solo hacía falta el modo WASM en el portátil antiguo.
+
+## Errores (Sentry)
+
+- Plan gratuito de Sentry para empezar (0 USD; 26 USD al mes si se supera la cuota).
+- Archivos: `src/instrumentation.ts` (servidor y edge, con `onRequestError`), `src/instrumentation-client.ts` (navegador), `src/sentry.server.config.ts`, `src/sentry.edge.config.ts`, opciones comunes en `src/lib/sentry-options.ts` y `src/app/global-error.tsx` (pantalla de error del layout raíz). `next.config.ts` va envuelto con `withSentryConfig`.
+- Sin `NEXT_PUBLIC_SENTRY_DSN` Sentry queda apagado. El DSN se lee al compilar el navegador: en Railway debe existir antes del build.
+- Variables opcionales: `NEXT_PUBLIC_SENTRY_ENVIRONMENT` (por defecto `NODE_ENV`), `NEXT_PUBLIC_SENTRY_TRACES_SAMPLE_RATE` (0.1 por defecto). Para subir los source maps: `SENTRY_AUTH_TOKEN`, `SENTRY_ORG` y `SENTRY_PROJECT`; sin el token compila igual. Los source maps se borran del build tras subirlos.
+- Privacidad: `sendDefaultPii: false` y `scrubEvent` quita cookies, cabeceras de autenticación y el cuerpo de las peticiones; del usuario solo se envía el identificador interno. Sin grabación de sesiones (Session Replay).
+- Un error inesperado se reporta con `Sentry.captureException`, nunca con un catch vacío. Correos: sin destinatario ni contenido.
+- El proxy de acceso del demo bloquea cualquier ruta propia, por eso no se usa el túnel de Sentry (`tunnelRoute`).
