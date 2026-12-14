@@ -1,4 +1,5 @@
-import type { ErrorEvent } from "@sentry/nextjs";
+import type { Breadcrumb, ErrorEvent } from "@sentry/nextjs";
+import { redactEmails } from "@/lib/redact";
 
 // Opciones comunes de Sentry para navegador, servidor y edge.
 // Sin NEXT_PUBLIC_SENTRY_DSN, Sentry queda apagado (desarrollo local, pruebas).
@@ -30,7 +31,30 @@ export function scrubEvent(event: ErrorEvent): ErrorEvent {
     // Solo el identificador interno, nunca correo, nombre ni IP
     event.user = event.user.id ? { id: event.user.id } : undefined;
   }
+  // Los mensajes de error de terceros (Resend, SMTP, Better Auth) pueden citar direcciones
+  if (event.message) event.message = redactEmails(event.message);
+  for (const exception of event.exception?.values ?? []) {
+    if (exception.value) exception.value = redactEmails(exception.value);
+  }
+  if (event.breadcrumbs) {
+    event.breadcrumbs = event.breadcrumbs.map(scrubBreadcrumb);
+  }
   return event;
+}
+
+// Las migas guardan, entre otras cosas, los mensajes de consola previos al error.
+export function scrubBreadcrumb(breadcrumb: Breadcrumb): Breadcrumb {
+  if (breadcrumb.message) breadcrumb.message = redactEmails(breadcrumb.message);
+  if (breadcrumb.data) {
+    for (const [key, value] of Object.entries(breadcrumb.data)) {
+      if (typeof value === "string") {
+        breadcrumb.data[key] = redactEmails(value);
+      } else if (Array.isArray(value)) {
+        breadcrumb.data[key] = value.map((item) => (typeof item === "string" ? redactEmails(item) : item));
+      }
+    }
+  }
+  return breadcrumb;
 }
 
 export const sentryBaseOptions = {
@@ -40,4 +64,5 @@ export const sentryBaseOptions = {
   tracesSampleRate: sentryTracesSampleRate,
   sendDefaultPii: false,
   beforeSend: scrubEvent,
+  beforeBreadcrumb: scrubBreadcrumb,
 };

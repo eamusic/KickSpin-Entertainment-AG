@@ -199,7 +199,7 @@ Al llegar a 100.000 usuarios:
 - Better Auth usa el módulo para la verificación de correo (`sendOnSignUp`) y para restablecer la contraseña. `REQUIRE_EMAIL_VERIFICATION=true` bloquea el inicio de sesión sin correo verificado (apagado hasta probar el envío).
 - Pantallas: `/olvide-clave` y `/restablecer-clave`.
 - Las credenciales SMTP viven solo en `.env`. Usar una cuenta de Gmail dedicada, no personal.
-- Pendiente: conectar Resend. Los fallos de envío de `queueMail` ya se reportan a Sentry (sin destinatario ni contenido).
+- Pendiente: conectar Resend. Los fallos de envío de `queueMail` ya se reportan a Sentry (sin destinatario ni contenido). El error de Resend se reduce a su `name` y `message`, y ni el registro ni el error llevan direcciones de correo (`redactEmails`, `src/lib/redact.ts`).
 
 ## Panel del jugador y caja
 
@@ -266,5 +266,6 @@ Al llegar a 100.000 usuarios:
 - Sin `NEXT_PUBLIC_SENTRY_DSN` Sentry queda apagado. El DSN se lee al compilar el navegador: en Railway debe existir antes del build.
 - Variables opcionales: `NEXT_PUBLIC_SENTRY_ENVIRONMENT` (por defecto `NODE_ENV`), `NEXT_PUBLIC_SENTRY_TRACES_SAMPLE_RATE` (0.1 por defecto). Para subir los source maps: `SENTRY_AUTH_TOKEN`, `SENTRY_ORG` y `SENTRY_PROJECT`; sin el token compila igual. Los source maps se borran del build tras subirlos.
 - Privacidad: `sendDefaultPii: false` y `scrubEvent` quita cookies, cabeceras de autenticación y el cuerpo de las peticiones; del usuario solo se envía el identificador interno. Sin grabación de sesiones (Session Replay).
+- Direcciones de correo: `scrubEvent` y `scrubBreadcrumb` las ocultan (`[correo]@dominio`) en mensajes, excepciones y migas, que incluyen los mensajes de consola. Un texto nuevo que pueda llevar un correo y salga a registros o a Sentry pasa por `redactEmails`.
 - Un error inesperado se reporta con `Sentry.captureException`, nunca con un catch vacío. Correos: sin destinatario ni contenido.
 - El proxy de acceso del demo bloquea cualquier ruta propia, por eso no se usa el túnel de Sentry (`tunnelRoute`).
