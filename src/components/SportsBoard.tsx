@@ -7,6 +7,7 @@ import { formatMoney } from "@/lib/money";
 import { newRequestId } from "@/lib/request-id";
 import type { SportGroup } from "@/lib/sports";
 import { SportIcon } from "./SportIcon";
+import { TeamKit } from "./TeamKit";
 
 export type BoardEvent = {
   id: string;
@@ -267,7 +268,10 @@ export function SportsBoard({
                   ✕
                 </button>
                 <div className="min-w-0 flex-1">
-                  <p className="truncate font-semibold">{outcomeLabel(p.ev, p.outcome)}</p>
+                  <p className="flex min-w-0 items-center gap-1.5 font-semibold">
+                    {p.outcome !== "Draw" && <TeamKit team={p.outcome} sport={p.ev.sport} className="h-4 w-4" />}
+                    <span className="truncate">{outcomeLabel(p.ev, p.outcome)}</span>
+                  </p>
                   <p className="truncate text-xs text-slate-400">Ganador del partido</p>
                   <p className="truncate text-xs text-slate-500">
                     {p.ev.homeTeam} v {p.ev.awayTeam}
@@ -399,8 +403,17 @@ export function SportsBoard({
                       </span>
                     )}
                   </div>
-                  <p className="truncate font-display text-[15px] font-bold">{e.homeTeam}</p>
-                  <p className="mb-3 truncate font-display text-[15px] font-bold">{e.awayTeam}</p>
+                  <div className="relative mb-3 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-start gap-2 text-center">
+                    <div className="flex min-w-0 flex-col items-center gap-1.5">
+                      <TeamKit team={e.homeTeam} sport={e.sport} className="h-12 w-12" />
+                      <p className="line-clamp-2 font-display text-[13px] font-bold leading-tight">{e.homeTeam}</p>
+                    </div>
+                    <span className="mt-4 font-display text-xs font-extrabold text-slate-500">VS</span>
+                    <div className="flex min-w-0 flex-col items-center gap-1.5">
+                      <TeamKit team={e.awayTeam} sport={e.sport} className="h-12 w-12" />
+                      <p className="line-clamp-2 font-display text-[13px] font-bold leading-tight">{e.awayTeam}</p>
+                    </div>
+                  </div>
                   <div className="mt-auto flex gap-2">
                     {e.outcomes.map((o) => (
                       <OddsButton
@@ -463,8 +476,12 @@ export function SportsBoard({
                             </p>
                           </div>
                           <div className="min-w-0 flex-1">
-                            <p className="truncate text-sm font-semibold">{e.homeTeam}</p>
-                            <p className="truncate text-sm font-semibold">{e.awayTeam}</p>
+                            {[e.homeTeam, e.awayTeam].map((t) => (
+                              <p key={t} className="flex min-w-0 items-center gap-2 py-0.5 text-sm font-semibold">
+                                <TeamKit team={t} sport={e.sport} className="h-5 w-5" />
+                                <span className="truncate">{t}</span>
+                              </p>
+                            ))}
                           </div>
                           <StartsIn iso={e.commenceTime} now={now} />
                         </div>
