@@ -1,12 +1,14 @@
 import { randomInt } from "node:crypto";
 
-export const SLOT_SYMBOLS = ["cereza", "limon", "campana", "bar", "siete", "diamante"] as const;
-export type SlotSymbol = (typeof SLOT_SYMBOLS)[number];
+import {
+  SLOT_PAY3 as PAY3,
+  SLOT_PAY_TWO_CHERRIES as PAY_TWO_CHERRIES,
+  SLOT_SYMBOLS,
+  SLOT_WEIGHTS as WEIGHTS,
+  type SlotSymbolId as SlotSymbol,
+} from "./catalog";
 
-// Pesos sobre 100 y pagos (x apuesta) por 3 iguales. RTP teórico: 95,70 %.
-const WEIGHTS: Record<SlotSymbol, number> = { cereza: 30, limon: 26, campana: 20, bar: 12, siete: 8, diamante: 4 };
-const PAY3: Record<SlotSymbol, number> = { cereza: 5, limon: 12, campana: 27, bar: 60, siete: 150, diamante: 400 };
-const PAY_TWO_CHERRIES = 1;
+export { SLOT_SYMBOLS, type SlotSymbol };
 
 function pick(): SlotSymbol {
   let n = randomInt(100);

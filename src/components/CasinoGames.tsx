@@ -1,14 +1,24 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { formatMoney } from "@/lib/money";
-import { MAX_BET, MIN_BET, ROULETTE_RED as RED, type GameInfo } from "@/modules/casino/games/catalog";
+import {
+  MAX_BET,
+  MIN_BET,
+  ROULETTE_RED as RED,
+  SLOT_PAY3,
+  SLOT_PAY_TWO_CHERRIES,
+  SLOT_SYMBOLS,
+  type GameInfo,
+} from "@/modules/casino/games/catalog";
 import { GameArt, SlotSymbol } from "./casino/GameArt";
+import { SlotMachine, type SlotHandle } from "./casino/SlotMachine";
 
 // Resultado tal como lo devuelve /api/casino/play (los campos dependen del juego)
 type RoundResult = {
   reels?: string[];
+  multiplier?: number;
   number?: number;
   color?: string;
   roll?: number;
@@ -17,7 +27,7 @@ type RoundResult = {
   target?: number;
   win?: boolean;
 };
-type Round = { game: string; bet: number; win: number; result: RoundResult };
+type Round = { roundId?: string; game: string; bet: number; win: number; result: RoundResult };
 
 const RULETA_OPTS = [
   { v: "rojo", l: "Rojo", pay: "x2", cls: "bg-red-600 text-white" },
@@ -61,13 +71,29 @@ export function GamePanel({
   const [error, setError] = useState<string | null>(null);
   const [last, setLast] = useState<Round | null>(null);
   const [history, setHistory] = useState<Round[]>([]);
+  const [pending, setPending] = useState(0); // apuesta ya descontada en pantalla mientras giran los rodillos
+  const slot = useRef<SlotHandle>(null);
+  // Sesión en esta mesa: tiempo jugado y neto (premios − apuestas), siempre a la vista
+  const [session, setSession] = useState({ start: 0, net: 0, rounds: 0 });
+  const [clock, setClock] = useState(0);
+  useEffect(() => {
+    if (!session.start) return;
+    const t = setInterval(() => setClock(Date.now()), 1000);
+    return () => clearInterval(t);
+  }, [session.start]);
+  const isSlot = game === "tragamonedas";
 
   const amount = Math.round(Number(euros.replace(",", ".")) * 100);
   const amountOk = Number.isFinite(amount) && amount >= MIN_BET && amount <= MAX_BET;
 
   async function play() {
+    if (busy) return;
     setBusy(true);
     setError(null);
+    if (isSlot) {
+      slot.current?.spin();
+      setPending(amount);
+    }
     let params: unknown = {};
     if (game === "ruleta") {
       params = {
@@ -89,18 +115,64 @@ export function GamePanel({
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
+        if (isSlot) await slot.current?.cancel();
         setError(data.error ?? "No se pudo jugar la ronda");
         return;
       }
+      // El saldo y el resultado se muestran cuando paran los rodillos, no antes
+      if (isSlot) {
+        await slot.current?.stop({
+          reels: data.round.result.reels,
+          multiplier: data.round.result.multiplier ?? 0,
+          win: data.round.win,
+          bet: data.round.bet,
+        });
+      }
       onBalance(data.balance);
+      setSession((s) => ({
+        start: s.start || Date.now() - 3000,
+        net: s.net + data.round.win - data.round.bet,
+        rounds: s.rounds + 1,
+      }));
+      setClock(Date.now());
       setLast(data.round);
       setHistory((h) => [data.round, ...h].slice(0, 12));
     } catch {
-      setError("No se pudo conectar");
+      if (isSlot) await slot.current?.cancel();
+      // La ronda pudo registrarse aunque se perdiera la respuesta: se vuelve a leer el saldo real
+      const w = await fetch("/api/wallet")
+        .then((r) => (r.ok ? r.json() : null))
+        .catch(() => null);
+      if (w && typeof w.balance === "number") onBalance(w.balance);
+      setError("No se pudo conectar. Revisa tu historial antes de volver a jugar.");
     } finally {
+      setPending(0);
       setBusy(false);
     }
   }
+
+  // Barra espaciadora para girar (fuera de los campos de texto)
+  const playRef = useRef(play);
+  useEffect(() => {
+    playRef.current = play;
+  });
+  const canPlay = loggedIn && amountOk && !busy;
+  useEffect(() => {
+    if (!isSlot || !canPlay) return;
+    const onKey = (e: KeyboardEvent) => {
+      const t = e.target as HTMLElement | null;
+      if (e.code !== "Space" || e.repeat || t?.closest("input, textarea, select, button, a")) return;
+      e.preventDefault();
+      void playRef.current();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [isSlot, canPlay]);
+
+  // Símbolo de la última combinación de tres iguales, para resaltarla en la tabla
+  const paidSymbol =
+    isSlot && !busy && last && (last.result.multiplier ?? 0) > 1 ? last.result.reels?.[0] : undefined;
+  const elapsed = session.start ? Math.max(0, Math.floor((clock - session.start) / 1000)) : 0;
 
   const step = (delta: number) => {
     const cur = Number(euros.replace(",", ".")) || 0;
@@ -109,26 +181,18 @@ export function GamePanel({
   };
 
   return (
-    <div className="grid min-w-0 gap-4 lg:grid-cols-[minmax(0,1fr)_320px]">
+    <div className="grid min-w-0 grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_320px]">
       {/* Mesa: resultado */}
       <div className="relative min-h-[300px] overflow-hidden rounded-2xl border bg-noche">
         <GameArt game={game} className="absolute inset-0 h-full w-full opacity-25" />
-        <div className="relative flex h-full min-h-[300px] flex-col items-center justify-center gap-4 p-6 text-center">
-          {!last && (
+        <div className="relative flex h-full min-h-[300px] flex-col items-center justify-center gap-4 p-3 text-center sm:p-6">
+          {isSlot && <SlotMachine ref={slot} currency={currency} />}
+
+          {!last && !isSlot && (
             <>
               <p className="font-display text-2xl font-extrabold">{info.name}</p>
               <p className="max-w-sm text-sm text-slate-300">{info.tagline}</p>
             </>
-          )}
-
-          {last && game === "tragamonedas" && (
-            <div className="flex gap-3 rounded-2xl border-4 border-ambar/80 bg-pizarra p-3 shadow-2xl">
-              {(last.result.reels ?? []).map((s, i) => (
-                <div key={i} className="flex h-24 w-20 items-center justify-center rounded-xl bg-slate-50 sm:h-28 sm:w-24">
-                  <SlotSymbol symbol={s} className="h-16 w-16 sm:h-20 sm:w-20" />
-                </div>
-              ))}
-            </div>
           )}
 
           {last && game === "ruleta" && (
@@ -172,7 +236,7 @@ export function GamePanel({
             </div>
           )}
 
-          {last && (
+          {last && !isSlot && (
             <p
               className={
                 "rounded-full px-4 py-1.5 font-display text-lg font-extrabold " +
@@ -188,10 +252,11 @@ export function GamePanel({
           <div className="relative flex gap-1.5 overflow-x-auto border-t border-slate-800 bg-noche/80 px-3 py-2">
             {history.map((h, i) => (
               <span
-                key={i}
+                key={h.roundId ?? i}
+                title={h.roundId ? `Ronda ${h.roundId}` : undefined}
                 className={
                   "shrink-0 rounded-md px-2 py-0.5 font-mono text-xs " +
-                  (h.win > 0 ? "bg-esmeralda/15 text-esmeralda" : "bg-slate-800 text-slate-400")
+                  (h.win > h.bet ? "bg-esmeralda/15 text-esmeralda" : "bg-slate-800 text-slate-400")
                 }
               >
                 {game === "ruleta"
@@ -200,9 +265,11 @@ export function GamePanel({
                     ? Number(h.result.roll).toFixed(1)
                     : game === "crash"
                       ? `x${Number(h.result.crashPoint).toFixed(2)}`
-                      : h.win > 0
-                        ? `+${(h.win / 100).toFixed(0)}`
-                        : "—"}
+                      : h.win > h.bet
+                        ? `+${((h.win - h.bet) / 100).toFixed(2)}`
+                        : h.win === h.bet
+                          ? "±0"
+                          : `−${(h.bet / 100).toFixed(2)}`}
               </span>
             ))}
           </div>
@@ -213,7 +280,7 @@ export function GamePanel({
       <div className="flex flex-col gap-3 rounded-2xl border bg-pizarra p-4">
         <div className="flex items-center justify-between text-sm">
           <span className="text-slate-400">Saldo</span>
-          <span className="font-mono font-bold text-esmeralda">{loggedIn ? formatMoney(balance, currency) : "—"}</span>
+          <span className="font-mono font-bold text-esmeralda">{loggedIn ? formatMoney(balance - pending, currency) : "—"}</span>
         </div>
 
         <div>
@@ -345,6 +412,48 @@ export function GamePanel({
           </div>
         )}
 
+        {isSlot && (
+          <div>
+            <p className="mb-1.5 text-xs font-semibold text-slate-400">
+              Tabla de pagos para {amountOk ? formatMoney(amount, currency) : "tu apuesta"} · paga la línea central
+            </p>
+            <ul className="grid grid-cols-2 gap-1.5 text-xs">
+              {[...SLOT_SYMBOLS].reverse().map((sym) => (
+                <li
+                  key={sym}
+                  className={
+                    "flex items-center justify-between rounded-lg px-2 py-1 " +
+                    (paidSymbol === sym ? "bg-ambar/20 ring-1 ring-ambar" : "bg-noche")
+                  }
+                  title={`x${SLOT_PAY3[sym]}`}
+                >
+                  <span className="flex -space-x-1.5">
+                    {[0, 1, 2].map((i) => (
+                      <SlotSymbol key={i} symbol={sym} className="h-5 w-5" />
+                    ))}
+                  </span>
+                  <span className="text-right font-mono leading-tight">
+                    <span className="block font-bold text-ambar">
+                      {amountOk ? formatMoney(amount * SLOT_PAY3[sym], currency) : `x${SLOT_PAY3[sym]}`}
+                    </span>
+                    {amountOk && <span className="block text-[10px] text-slate-500">x{SLOT_PAY3[sym]}</span>}
+                  </span>
+                </li>
+              ))}
+              <li className="col-span-2 flex items-center justify-between rounded-lg bg-noche px-2 py-1">
+                <span className="flex items-center gap-1 text-slate-400">
+                  <span className="flex -space-x-1.5">
+                    <SlotSymbol symbol="cereza" className="h-5 w-5" />
+                    <SlotSymbol symbol="cereza" className="h-5 w-5" />
+                  </span>
+                  dos cerezas: devuelve la apuesta
+                </span>
+                <span className="font-mono font-bold text-slate-300">x{SLOT_PAY_TWO_CHERRIES}</span>
+              </li>
+            </ul>
+          </div>
+        )}
+
         {loggedIn ? (
           <button
             type="button"
@@ -364,6 +473,33 @@ export function GamePanel({
           <p role="alert" className="rounded-lg bg-red-500/10 px-3 py-2 text-xs text-red-300">
             {error}
           </p>
+        )}
+
+        {loggedIn && (
+          <div className="flex items-center justify-between rounded-lg bg-noche px-3 py-2 text-xs" aria-label="Tu sesión en esta mesa">
+            <span className="text-slate-400">
+              Sesión <span className="font-mono text-slate-200">{String(Math.floor(elapsed / 60)).padStart(2, "0")}:{String(elapsed % 60).padStart(2, "0")}</span>
+              {" · "}
+              {session.rounds} {session.rounds === 1 ? "ronda" : "rondas"}
+            </span>
+            <span className={"font-mono font-bold " + (session.net > 0 ? "text-esmeralda" : session.net < 0 ? "text-rose-400" : "text-slate-300")}>
+              {session.net > 0 ? "+" : ""}
+              {formatMoney(session.net, currency)}
+            </span>
+          </div>
+        )}
+
+        {isSlot && (
+          <details className="rounded-lg bg-noche px-3 py-2 text-xs text-slate-400">
+            <summary className="cursor-pointer font-semibold text-slate-300">Reglas del juego</summary>
+            <ul className="mt-2 list-disc space-y-1 pl-4">
+              <li>3 rodillos y una sola línea: la central. Las filas de arriba y abajo son decorativas.</li>
+              <li>RTP teórico: 95,70 %. Una de cada 18 tiradas, de media, paga más que la apuesta.</li>
+              <li>Dos cerezas devuelven la apuesta; no es un premio.</li>
+              <li>Premio máximo: x400 (tres diamantes).</li>
+              <li>El resultado se decide en nuestro servidor antes de la animación. Cada ronda dura al menos 2,5 s.</li>
+            </ul>
+          </details>
         )}
 
         <dl className="mt-auto grid grid-cols-2 gap-2 border-t border-slate-800 pt-3 text-xs">

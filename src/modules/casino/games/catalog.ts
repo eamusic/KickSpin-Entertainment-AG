@@ -63,3 +63,14 @@ export const MAX_BET = 100_000;
 export const ROULETTE_RED: ReadonlySet<number> = new Set([
   1, 3, 5, 7, 9, 12, 14, 16, 18, 19, 21, 23, 25, 27, 30, 32, 34, 36,
 ]);
+
+// Tragamonedas: símbolos, pesos sobre 100 y pagos (x apuesta) por 3 iguales. RTP teórico: 95,70 %.
+// Los usa el motor (slots.ts) y la pantalla (tabla de pagos y símbolos de relleno de los rodillos).
+export const SLOT_SYMBOLS = ["cereza", "limon", "campana", "bar", "siete", "diamante"] as const;
+export type SlotSymbolId = (typeof SLOT_SYMBOLS)[number];
+export const SLOT_WEIGHTS: Record<SlotSymbolId, number> = { cereza: 30, limon: 26, campana: 20, bar: 12, siete: 8, diamante: 4 };
+export const SLOT_PAY3: Record<SlotSymbolId, number> = { cereza: 5, limon: 12, campana: 27, bar: 60, siete: 150, diamante: 400 };
+export const SLOT_PAY_TWO_CHERRIES = 1;
+
+// Juego responsable: un giro de tragamonedas dura al menos esto (pantalla y servidor)
+export const SLOT_MIN_ROUND_MS = 2500;

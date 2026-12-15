@@ -229,6 +229,8 @@ Al llegar a 100.000 usuarios:
 - Retorno al jugador (RTP) medido por simulación: tragamonedas 95,7 %, ruleta europea 97,3 %, dados y crash 97 %.
 - Un juego nuevo = un archivo en `games/` + una entrada en `resolve()` + su ficha en `games/catalog.ts` (nombre, categoría, RTP, premio máximo), nunca lógica en la ruta ni en la pantalla. `catalog.ts` no usa nada de servidor: lo importa también el vestíbulo.
 - Vestíbulo en `/casino` (`CasinoLobby`): público, con portada, filtros por categoría y búsqueda; jugar exige sesión. Cada juego se abre en una mesa a pantalla completa (`GamePanel`, `?juego=<id>`). Las portadas son SVG propios (`components/casino/GameArt.tsx`): nunca arte ni nombres de proveedores de terceros.
+- Tragamonedas animada (`components/casino/SlotMachine.tsx`): 3×3 a la vista, solo paga la fila central; las filas de arriba y abajo son relleno al azar con los pesos reales. El resultado llega del servidor y la pantalla solo lo anima. Tabla de pagos, símbolos y pesos en `games/catalog.ts` (los comparten motor y pantalla).
+- Diseño de juego responsable (criterio UKGC): cada ronda de tragamonedas dura al menos `SLOT_MIN_ROUND_MS` (2,5 s), comprobado también en el servidor; sin turbo, sin juego automático, sin frenar los rodillos; lo que no supera la apuesta (dos cerezas) no se celebra; la mesa muestra siempre el tiempo de sesión y el neto.
 - Con dinero real haría falta certificación independiente del generador y licencia de juego. Blackjack y video póker quedan pendientes (necesitan estado de mano).
 
 ## Correo en producción (Railway)

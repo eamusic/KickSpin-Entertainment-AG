@@ -1,11 +1,12 @@
 import { randomUUID } from "node:crypto";
 import { placeBet, rollbackRound, settleRound } from "../casino.service";
+import { lastRoundAt } from "../casino.repository";
 import { playSlots } from "./slots";
 import { playRoulette, isValidRouletteBet } from "./roulette";
 import { playDice, DICE_MIN, DICE_MAX } from "./dice";
 import { playCrash, CRASH_MIN, CRASH_MAX } from "./crash";
 
-import { GAME_IDS, MAX_BET, MIN_BET, type GameId } from "./catalog";
+import { GAME_IDS, MAX_BET, MIN_BET, SLOT_MIN_ROUND_MS, type GameId } from "./catalog";
 
 export { GAME_IDS, MAX_BET, MIN_BET, type GameId };
 export const GAME_PROVIDER = "kickspin";
@@ -42,6 +43,13 @@ export async function runGame(input: { userId: string; game: string; amount: num
   const game = input.game as GameId;
   if (!Number.isInteger(amount) || amount < MIN_BET || amount > MAX_BET)
     throw new GameInputError(`La apuesta debe estar entre ${MIN_BET / 100} y ${MAX_BET / 100}`);
+
+  // Ritmo mínimo de la tragamonedas también en el servidor (no solo en la animación)
+  if (game === "tragamonedas") {
+    const last = await lastRoundAt(userId, game);
+    if (last && Date.now() - last.getTime() < SLOT_MIN_ROUND_MS - 300)
+      throw new GameInputError("Espera a que termine el giro anterior");
+  }
 
   // Se valida la jugada ANTES de cobrar: una petición inválida nunca toca la billetera
   const key = { provider: GAME_PROVIDER, providerRoundId: randomUUID() };
