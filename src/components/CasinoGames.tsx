@@ -7,17 +7,20 @@ import {
   MAX_BET,
   MIN_BET,
   ROULETTE_RED as RED,
-  SLOT_PAY3,
-  SLOT_PAY_TWO_CHERRIES,
+  SLOT_BET_STEP,
+  SLOT_PAYS,
+  SLOT_RTP,
   SLOT_SYMBOLS,
   type GameInfo,
+  type SlotLineWin,
 } from "@/modules/casino/games/catalog";
 import { GameArt, SlotSymbol } from "./casino/GameArt";
 import { SlotMachine, type SlotHandle } from "./casino/SlotMachine";
 
 // Resultado tal como lo devuelve /api/casino/play (los campos dependen del juego)
 type RoundResult = {
-  reels?: string[];
+  grid?: string[][];
+  wins?: SlotLineWin[];
   multiplier?: number;
   number?: number;
   color?: string;
@@ -43,6 +46,8 @@ const RULETA_OPTS = [
 ];
 
 const CHIPS = [1, 5, 10, 25, 100];
+// Apuestas totales de la tragamonedas (20 líneas: múltiplos de 0,20)
+const SLOT_STAKES = [0.2, 0.4, 1, 2, 4, 10, 20, 40, 100];
 
 function rouletteColor(n: number) {
   return n === 0 ? "bg-esmeralda text-noche" : RED.has(n) ? "bg-red-600 text-white" : "bg-slate-950 text-white";
@@ -62,7 +67,7 @@ export function GamePanel({
   onBalance: (b: number) => void;
 }) {
   const game = info.id;
-  const [euros, setEuros] = useState("5");
+  const [euros, setEuros] = useState(info.id === "tragamonedas" ? "1" : "5");
   const [ruletaOpt, setRuletaOpt] = useState("rojo");
   const [pleno, setPleno] = useState(7);
   const [chance, setChance] = useState(50);
@@ -84,7 +89,8 @@ export function GamePanel({
   const isSlot = game === "tragamonedas";
 
   const amount = Math.round(Number(euros.replace(",", ".")) * 100);
-  const amountOk = Number.isFinite(amount) && amount >= MIN_BET && amount <= MAX_BET;
+  const amountOk =
+    Number.isFinite(amount) && amount >= MIN_BET && amount <= MAX_BET && (!isSlot || amount % SLOT_BET_STEP === 0);
 
   async function play() {
     if (busy) return;
@@ -122,8 +128,8 @@ export function GamePanel({
       // El saldo y el resultado se muestran cuando paran los rodillos, no antes
       if (isSlot) {
         await slot.current?.stop({
-          reels: data.round.result.reels,
-          multiplier: data.round.result.multiplier ?? 0,
+          grid: data.round.result.grid,
+          wins: data.round.result.wins ?? [],
           win: data.round.win,
           bet: data.round.bet,
         });
@@ -169,9 +175,10 @@ export function GamePanel({
     return () => window.removeEventListener("keydown", onKey);
   }, [isSlot, canPlay]);
 
-  // Símbolo de la última combinación de tres iguales, para resaltarla en la tabla
-  const paidSymbol =
-    isSlot && !busy && last && (last.result.multiplier ?? 0) > 1 ? last.result.reels?.[0] : undefined;
+  // Combinaciones premiadas en la última ronda, para resaltarlas en la tabla
+  const paid = new Set(isSlot && !busy && last ? (last.result.wins ?? []).map((w) => `${w.symbol}-${w.count}`) : []);
+  const slotIdx = SLOT_STAKES.findIndex((v) => Math.round(v * 100) === amount);
+  const setSlotStake = (i: number) => setEuros(String(SLOT_STAKES[Math.max(0, Math.min(SLOT_STAKES.length - 1, i))]));
   const elapsed = session.start ? Math.max(0, Math.floor((clock - session.start) / 1000)) : 0;
 
   const step = (delta: number) => {
@@ -186,7 +193,22 @@ export function GamePanel({
       <div className="relative min-h-[300px] overflow-hidden rounded-2xl border bg-noche">
         <GameArt game={game} className="absolute inset-0 h-full w-full opacity-25" />
         <div className="relative flex h-full min-h-[300px] flex-col items-center justify-center gap-4 p-3 text-center sm:p-6">
-          {isSlot && <SlotMachine ref={slot} currency={currency} />}
+          {isSlot && (
+            <SlotMachine
+              ref={slot}
+              currency={currency}
+              loggedIn={loggedIn}
+              balance={balance - pending}
+              stake={amountOk ? amount : 0}
+              onStakeDown={() => setSlotStake(slotIdx < 0 ? 0 : slotIdx - 1)}
+              onStakeUp={() => setSlotStake(slotIdx < 0 ? 2 : slotIdx + 1)}
+              canDown={slotIdx !== 0}
+              canUp={slotIdx !== SLOT_STAKES.length - 1}
+              onSpin={() => void play()}
+              spinDisabled={busy || !amountOk}
+              busy={busy}
+            />
+          )}
 
           {!last && !isSlot && (
             <>
@@ -278,6 +300,8 @@ export function GamePanel({
 
       {/* Controles */}
       <div className="flex flex-col gap-3 rounded-2xl border bg-pizarra p-4">
+        {!isSlot && (
+        <>
         <div className="flex items-center justify-between text-sm">
           <span className="text-slate-400">Saldo</span>
           <span className="font-mono font-bold text-esmeralda">{loggedIn ? formatMoney(balance - pending, currency) : "—"}</span>
@@ -319,6 +343,8 @@ export function GamePanel({
             Entre {MIN_BET / 100} y {MAX_BET / 100} {currency} por ronda.
           </p>
         </div>
+        </>
+        )}
 
         {game === "ruleta" && (
           <div>
@@ -415,53 +441,50 @@ export function GamePanel({
         {isSlot && (
           <div>
             <p className="mb-1.5 text-xs font-semibold text-slate-400">
-              Tabla de pagos para {amountOk ? formatMoney(amount, currency) : "tu apuesta"} · paga la línea central
+              Pagos por línea con {amountOk ? formatMoney(amount, currency) : "tu apuesta"} · 20 líneas, de izquierda a derecha
             </p>
-            <ul className="grid grid-cols-2 gap-1.5 text-xs">
-              {[...SLOT_SYMBOLS].reverse().map((sym) => (
-                <li
-                  key={sym}
-                  className={
-                    "flex items-center justify-between rounded-lg px-2 py-1 " +
-                    (paidSymbol === sym ? "bg-ambar/20 ring-1 ring-ambar" : "bg-noche")
-                  }
-                  title={`x${SLOT_PAY3[sym]}`}
-                >
-                  <span className="flex -space-x-1.5">
-                    {[0, 1, 2].map((i) => (
-                      <SlotSymbol key={i} symbol={sym} className="h-5 w-5" />
+            <table className="w-full border-separate border-spacing-y-1 text-xs">
+              <thead>
+                <tr className="text-[10px] text-slate-500">
+                  <th className="text-left font-semibold">Símbolo</th>
+                  <th className="text-right font-semibold">3×</th>
+                  <th className="text-right font-semibold">4×</th>
+                  <th className="text-right font-semibold">5×</th>
+                </tr>
+              </thead>
+              <tbody>
+                {[...SLOT_SYMBOLS].reverse().map((sym) => (
+                  <tr key={sym} className="bg-noche">
+                    <td className="rounded-l-lg px-1.5 py-1">
+                      <SlotSymbol symbol={sym} className="h-6 w-6" />
+                    </td>
+                    {SLOT_PAYS[sym].map((m, i) => (
+                      <td
+                        key={i}
+                        title={`x${m} la apuesta por línea`}
+                        className={
+                          "px-1.5 py-1 text-right font-mono font-bold last:rounded-r-lg " +
+                          (paid.has(`${sym}-${i + 3}`) ? "bg-ambar text-noche" : "text-ambar")
+                        }
+                      >
+                        {amountOk ? formatMoney(Math.floor((amount * m) / 20), currency) : `x${m}`}
+                      </td>
                     ))}
-                  </span>
-                  <span className="text-right font-mono leading-tight">
-                    <span className="block font-bold text-ambar">
-                      {amountOk ? formatMoney(amount * SLOT_PAY3[sym], currency) : `x${SLOT_PAY3[sym]}`}
-                    </span>
-                    {amountOk && <span className="block text-[10px] text-slate-500">x{SLOT_PAY3[sym]}</span>}
-                  </span>
-                </li>
-              ))}
-              <li className="col-span-2 flex items-center justify-between rounded-lg bg-noche px-2 py-1">
-                <span className="flex items-center gap-1 text-slate-400">
-                  <span className="flex -space-x-1.5">
-                    <SlotSymbol symbol="cereza" className="h-5 w-5" />
-                    <SlotSymbol symbol="cereza" className="h-5 w-5" />
-                  </span>
-                  dos cerezas: devuelve la apuesta
-                </span>
-                <span className="font-mono font-bold text-slate-300">x{SLOT_PAY_TWO_CHERRIES}</span>
-              </li>
-            </ul>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
         )}
 
-        {loggedIn ? (
+        {isSlot ? null : loggedIn ? (
           <button
             type="button"
             onClick={play}
             disabled={busy || !amountOk}
             className="mt-1 h-12 rounded-xl bg-esmeralda font-display text-lg font-extrabold text-noche transition-colors hover:bg-emerald-400 disabled:opacity-50"
           >
-            {busy ? "Jugando…" : game === "tragamonedas" ? "Girar" : game === "ruleta" ? "Lanzar bola" : game === "dados" ? "Tirar" : "Despegar"}
+            {busy ? "Jugando…" : game === "ruleta" ? "Lanzar bola" : game === "dados" ? "Tirar" : "Despegar"}
           </button>
         ) : (
           <Link href="/login" className="mt-1 flex h-12 items-center justify-center rounded-xl bg-esmeralda font-display text-lg font-extrabold text-noche">
@@ -493,10 +516,12 @@ export function GamePanel({
           <details className="rounded-lg bg-noche px-3 py-2 text-xs text-slate-400">
             <summary className="cursor-pointer font-semibold text-slate-300">Reglas del juego</summary>
             <ul className="mt-2 list-disc space-y-1 pl-4">
-              <li>3 rodillos y una sola línea: la central. Las filas de arriba y abajo son decorativas.</li>
-              <li>RTP teórico: 95,70 %. Una de cada 18 tiradas, de media, paga más que la apuesta.</li>
-              <li>Dos cerezas devuelven la apuesta; no es un premio.</li>
-              <li>Premio máximo: x400 (tres diamantes).</li>
+              <li>5 rodillos, 3 filas y 20 líneas fijas. La apuesta total se reparte entre las 20 líneas.</li>
+              <li>Paga 3, 4 o 5 símbolos iguales seguidos desde el primer rodillo por la izquierda. Se suman todas las líneas premiadas.</li>
+              <li>RTP teórico: {SLOT_RTP.toLocaleString("es-ES")} %. Más o menos una de cada 4 tiradas paga más que la apuesta.</li>
+              <li>Si el premio no supera la apuesta, se indica como devolución, no como premio.</li>
+              <li>Premio máximo por línea: x1400 la apuesta por línea (cinco diamantes).</li>
+              <li>El rodillo que puede completar un siete o un diamante gira un poco más: es solo presentación; el resultado ya estaba decidido.</li>
               <li>El resultado se decide en nuestro servidor antes de la animación. Cada ronda dura al menos 2,5 s.</li>
             </ul>
           </details>

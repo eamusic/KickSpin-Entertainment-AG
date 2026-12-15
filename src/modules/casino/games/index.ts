@@ -6,7 +6,7 @@ import { playRoulette, isValidRouletteBet } from "./roulette";
 import { playDice, DICE_MIN, DICE_MAX } from "./dice";
 import { playCrash, CRASH_MIN, CRASH_MAX } from "./crash";
 
-import { GAME_IDS, MAX_BET, MIN_BET, SLOT_MIN_ROUND_MS, type GameId } from "./catalog";
+import { GAME_IDS, MAX_BET, MIN_BET, SLOT_BET_STEP, SLOT_MIN_ROUND_MS, type GameId } from "./catalog";
 
 export { GAME_IDS, MAX_BET, MIN_BET, type GameId };
 export const GAME_PROVIDER = "kickspin";
@@ -46,6 +46,8 @@ export async function runGame(input: { userId: string; game: string; amount: num
 
   // Ritmo mínimo de la tragamonedas también en el servidor (no solo en la animación)
   if (game === "tragamonedas") {
+    if (amount % SLOT_BET_STEP !== 0)
+      throw new GameInputError(`En la tragamonedas la apuesta va en múltiplos de ${SLOT_BET_STEP / 100} (20 líneas)`);
     const last = await lastRoundAt(userId, game);
     if (last && Date.now() - last.getTime() < SLOT_MIN_ROUND_MS - 300)
       throw new GameInputError("Espera a que termine el giro anterior");
