@@ -33,3 +33,83 @@
 body {
   overflow-x: clip;
 }
+
+/* Tragamonedas: efectos de premio */
+@keyframes ks-coin {
+  0% { transform: translate(-50%, -50%) rotate(0); opacity: 1; }
+  70% { opacity: 1; }
+  100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy) + 220px)) rotate(var(--rot)); opacity: 0; }
+}
+@keyframes ks-win-cell {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.7); }
+  50% { box-shadow: 0 0 22px 6px rgba(245, 158, 11, 0.55); }
+}
+@keyframes ks-win-line {
+  0%, 100% { opacity: 0.55; box-shadow: 0 0 6px rgba(245, 158, 11, 0.6); }
+  50% { opacity: 1; box-shadow: 0 0 18px rgba(245, 158, 11, 0.95); }
+}
+@keyframes ks-pop {
+  0% { transform: scale(0.6); opacity: 0; }
+  60% { transform: scale(1.12); opacity: 1; }
+  100% { transform: scale(1); }
+}
+@keyframes ks-fade { from { opacity: 0; } to { opacity: 1; } }
+.ks-fade { animation: ks-fade 0.35s ease-out both; }
+.ks-coin { animation: ks-coin 1.4s cubic-bezier(0.2, 0.7, 0.4, 1) both; }
+.ks-win-cell { animation: ks-win-cell 0.9s ease-in-out infinite; }
+.ks-win-line { animation: ks-win-line 0.9s ease-in-out infinite; }
+.ks-pop { display: inline-block; animation: ks-pop 0.5s cubic-bezier(0.3, 1.4, 0.5, 1) both; }
+/* Expectativa: rodillo que aún puede completar el premio */
+@keyframes ks-hot-reel {
+  0%, 100% { box-shadow: 0 0 0 2px #f59e0b, 0 0 18px 4px rgba(245, 158, 11, 0.6); }
+  50% { box-shadow: 0 0 0 3px #fde68a, 0 0 34px 12px rgba(245, 158, 11, 0.95); }
+}
+@keyframes ks-hot-glow {
+  0% { background-position: 0 -100%; }
+  100% { background-position: 0 200%; }
+}
+@keyframes ks-hot-cell {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; box-shadow: 0 0 16px 4px rgba(245, 158, 11, 0.8); }
+}
+@keyframes ks-pulse-text {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.12); }
+}
+.ks-hot-reel { animation: ks-hot-reel 0.45s ease-in-out infinite; z-index: 1; }
+.ks-hot-glow {
+  background: linear-gradient(180deg, transparent 0%, rgba(253, 230, 138, 0.55) 50%, transparent 100%) no-repeat;
+  background-size: 100% 40%;
+  animation: ks-hot-glow 0.5s linear infinite;
+  mix-blend-mode: screen;
+}
+.ks-hot-cell { animation: ks-hot-cell 0.45s ease-in-out infinite; }
+.ks-pulse-text { display: inline-block; animation: ks-pulse-text 0.45s ease-in-out infinite; }
+
+/* Líneas premiadas: se dibujan de izquierda a derecha */
+@keyframes ks-line-draw { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+.ks-line-draw { stroke-dasharray: 100; animation: ks-line-draw 0.45s ease-out both; filter: drop-shadow(0 0 3px currentColor); }
+
+/* Gran premio */
+@keyframes ks-rays { to { transform: translate(-50%, -50%) rotate(360deg); } }
+.ks-rays {
+  background: repeating-conic-gradient(from 0deg, rgba(245, 158, 11, 0.32) 0deg 10deg, transparent 10deg 22deg);
+  mask-image: radial-gradient(circle, #000 15%, transparent 55%);
+  animation: ks-rays 9s linear infinite;
+}
+@keyframes ks-tier {
+  0% { transform: scale(0.3) rotate(-8deg); opacity: 0; }
+  60% { transform: scale(1.2) rotate(3deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0); }
+}
+@keyframes ks-bigwin {
+  0%, 100% { transform: scale(1); filter: drop-shadow(0 4px 0 #92400e) drop-shadow(0 0 18px rgba(245, 158, 11, 0.7)); }
+  50% { transform: scale(1.06); filter: drop-shadow(0 4px 0 #92400e) drop-shadow(0 0 34px rgba(253, 230, 138, 0.95)); }
+}
+.ks-tier { display: inline-block; animation: ks-tier 0.6s cubic-bezier(0.3, 1.5, 0.5, 1) both; }
+.ks-bigwin { display: inline-block; animation: ks-bigwin 0.8s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ks-coin, .ks-win-cell, .ks-win-line, .ks-pop, .ks-hot-reel, .ks-hot-glow, .ks-hot-cell, .ks-pulse-text,
+  .ks-line-draw, .ks-rays, .ks-tier, .ks-bigwin { animation: none; }
+}

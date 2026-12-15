@@ -1,4 +1,4 @@
-import { and, eq } from "drizzle-orm";
+import { and, desc, eq } from "drizzle-orm";
 import { db } from "@/server/db";
 import { casinoRound } from "./casino.schema";
 
@@ -46,4 +46,15 @@ export async function markRolledBack(tx: Tx, id: string) {
     .where(eq(casinoRound.id, id))
     .returning();
   return rows[0];
+}
+
+// Momento de la última ronda del jugador en un juego (para el ritmo mínimo de giro)
+export async function lastRoundAt(userId: string, gameId: string) {
+  const rows = await db
+    .select({ createdAt: casinoRound.createdAt })
+    .from(casinoRound)
+    .where(and(eq(casinoRound.userId, userId), eq(casinoRound.gameId, gameId)))
+    .orderBy(desc(casinoRound.createdAt))
+    .limit(1);
+  return rows[0]?.createdAt ?? null;
 }
