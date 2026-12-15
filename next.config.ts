@@ -20,7 +20,8 @@ export default withSentryConfig(nextConfig, {
   telemetry: false,
   widenClientFileUpload: true,
   sourcemaps: {
-    // Los source maps se suben a Sentry y se borran del build: no se sirven al público
-    deleteSourcemapsAfterUpload: true,
+    // Los source maps del navegador se borran del build siempre, se hayan subido o no:
+    // nunca se sirven al público
+    delete: true,
   },
 });
