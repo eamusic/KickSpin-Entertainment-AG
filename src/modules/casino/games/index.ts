@@ -5,13 +5,10 @@ import { playRoulette, isValidRouletteBet } from "./roulette";
 import { playDice, DICE_MIN, DICE_MAX } from "./dice";
 import { playCrash, CRASH_MIN, CRASH_MAX } from "./crash";
 
-export const GAME_PROVIDER = "kickspin";
-export const GAME_IDS = ["tragamonedas", "ruleta", "dados", "crash"] as const;
-export type GameId = (typeof GAME_IDS)[number];
+import { GAME_IDS, MAX_BET, MIN_BET, type GameId } from "./catalog";
 
-// En centavos (EUR base). Los límites diarios de juego responsable se aplican aparte.
-export const MIN_BET = 100;
-export const MAX_BET = 100_000;
+export { GAME_IDS, MAX_BET, MIN_BET, type GameId };
+export const GAME_PROVIDER = "kickspin";
 
 export class GameInputError extends Error {}
 

@@ -16,7 +16,7 @@ export async function Header() {
 
   return (
     <header className="sticky top-0 z-30 border-b-2 border-b-esmeralda bg-noche">
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-2 px-4 py-3">
+      <div className="mx-auto flex max-w-[1440px] flex-wrap items-center gap-x-6 gap-y-2 px-4 py-3">
         <Link href="/" className="flex items-center gap-3">
           <Image src="/kickspin-isotipo.svg" alt="KickSpin" width={40} height={40} priority />
           <span className="leading-none">

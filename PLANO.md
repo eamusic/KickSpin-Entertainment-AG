@@ -152,6 +152,8 @@ Al llegar a 100.000 usuarios:
 - Límites iniciales: apuesta de $1.000 a $100.000, hasta 10 selecciones y cuota total máxima de 1000. Pendiente: límites por usuario y autoexclusión.
 - Mercados: hoy solo `h2h` (ganador del partido). Los mercados adicionales (córners, penaltis, tiempos) irán por el mismo esquema (`market` + `outcome`), pero su liquidación puede ser manual si el proveedor no da estadísticas.
 - Pendiente: liquidación de boletos (marcador final, pago en la billetera, anulaciones).
+- Portada de deportes en `/`: menú lateral por deporte y liga (`?deporte=` y `?liga=`), destacados, búsqueda, lista por día y boleto fijo (columna en escritorio ancho, barra inferior en móvil). El nombre de cada deporte sale de `src/lib/sports.ts` (solo presentación); los iconos son propios (`SportIcon`). Solo se muestra lo que existe de verdad: sin directo, aumentos ni mercados que el sistema no tenga.
+- Datos de prueba en local: `node --env-file=.env scripts/dev-seed-partidos.mjs` (y `--borrar`). Se niega a ejecutarse fuera de una base de datos local.
 - Comandos del día a día: ver COMANDOS.md
 
 ## Estilos
@@ -225,7 +227,8 @@ Al llegar a 100.000 usuarios:
 - Un solo punto de entrada: `runGame` (`games/index.ts`) → `placeBet` → `settleRound`; si el pago falla, `rollbackRound`. Ruta: `POST /api/casino/play`. Proveedor `kickspin`.
 - Apuesta mínima 1 y máxima 1000 (EUR, en centavos). Los límites de juego responsable se aplican dentro de `placeBet`.
 - Retorno al jugador (RTP) medido por simulación: tragamonedas 95,7 %, ruleta europea 97,3 %, dados y crash 97 %.
-- Un juego nuevo = un archivo en `games/` + una entrada en `resolve()`, nunca lógica en la ruta ni en la pantalla.
+- Un juego nuevo = un archivo en `games/` + una entrada en `resolve()` + su ficha en `games/catalog.ts` (nombre, categoría, RTP, premio máximo), nunca lógica en la ruta ni en la pantalla. `catalog.ts` no usa nada de servidor: lo importa también el vestíbulo.
+- Vestíbulo en `/casino` (`CasinoLobby`): público, con portada, filtros por categoría y búsqueda; jugar exige sesión. Cada juego se abre en una mesa a pantalla completa (`GamePanel`, `?juego=<id>`). Las portadas son SVG propios (`components/casino/GameArt.tsx`): nunca arte ni nombres de proveedores de terceros.
 - Con dinero real haría falta certificación independiente del generador y licencia de juego. Blackjack y video póker quedan pendientes (necesitan estado de mano).
 
 ## Correo en producción (Railway)
