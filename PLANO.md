@@ -241,6 +241,9 @@ Al llegar a 100.000 usuarios:
 ## Despliegue del demo (Railway)
 
 - Se despliega desde la rama `main`. El servidor siempre encendido, con `railway.json`: comprobación de salud en `/api/health` y reinicio ante fallos.
+- Configuración como código, en transición: `railway.json` (formato antiguo, Railway deja de leerlo el 2027-01-01) convive con `.railway/railway.ts` (Infrastructure as Code, generado con `railway config migrate --service agile-bravery --variables unmanaged`). Los dos describen lo mismo: comprobación de salud, `preDeploy` con las migraciones (600 s), y reinicio `ON_FAILURE` con 5 reintentos (añadido a mano: la migración automática no lo trasladó).
+- Mientras no se haga el corte (`railway config migrate cutover`), Railway sigue leyendo `railway.json`: un cambio de despliegue va en los dos archivos. Tras el corte se borra `railway.json` y los cambios se aplican con `railway config plan` y `railway config apply`, entorno por entorno (production y staging).
+- `.railway/railway.ts` necesita el paquete `railway` (SDK oficial, en `devDependencies`). Las variables quedan fuera (`variables: { managed: false }`): siguen gestionándose en Railway y nunca entran en el repositorio.
 - Las migraciones de base de datos corren una sola vez antes de arrancar (`preDeployCommand` → `scripts/migrate.mjs`, que usa `drizzle-orm`, no `drizzle-kit`). Si falla, el despliegue se detiene y la versión anterior sigue sirviendo. El script `start` es solo `next start`.
 - `NEXT_NATIVE_SWC=true` en Railway usa el compilador nativo. Sin esa variable, `next.config.ts` activa el binario WASM, necesario solo en equipos antiguos sin SSE4.2.
 - Variables de producción obligatorias: `DATABASE_URL` (referencia a Postgres), `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL`, `TRUSTED_ORIGINS`, `DEMO_MODE`, `MAIL_PROVIDER=resend`, `RESEND_API_KEY`, `MAIL_FROM`, `DEMO_ACCESS_CODE`, `NEXT_NATIVE_SWC`. Los valores van solo en Railway, nunca en el repositorio ni en el chat.
